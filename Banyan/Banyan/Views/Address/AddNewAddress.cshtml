@@ -1,0 +1,141 @@
+@model Banyan.Entities.viewModel.AddressFormViewModel
+
+@{
+    var isEdit = Model.Address.ID > 0;
+    ViewData["Title"] = isEdit ? "Edit Address" : "Add New Address";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h4 mb-0">@ViewData["Title"]</h2>
+</div>
+
+<form asp-controller="Address" asp-action="@(isEdit ? "EditAddress" : "AddNewAddress")" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Address.ID" type="hidden" />
+    <input asp-for="ClientId" type="hidden" />
+    <input asp-for="ReturnUrl" type="hidden" />
+    <input asp-for="ClientAddressType" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-semibold">Address Information</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Address.AddressLine1" class="form-label">Address Line 1</label>
+                    <input asp-for="Address.AddressLine1" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Address.AddressLine1" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Address.AddressLine2" class="form-label">Address Line 2</label>
+                    <input asp-for="Address.AddressLine2" class="form-control" maxlength="100" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Address.AddressLine1Bangla" class="form-label">Address Line 1 (Bangla)</label>
+                    <input asp-for="Address.AddressLine1Bangla" class="form-control bangla-text" maxlength="100" lang="bn" dir="ltr" spellcheck="false" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="Address.DistrictID" class="form-label">District</label>
+                    <select asp-for="Address.DistrictID" id="districtId" class="form-select">
+                        <option value="">Select district</option>
+                        @foreach (var item in Model.Districts)
+                        {
+                            <option value="@item.ID">@item.DistrictName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Address.UpazilaID" class="form-label">Upazila</label>
+                    <select asp-for="Address.UpazilaID" id="upazilaId" class="form-select">
+                        <option value="">Select upazila</option>
+                        @foreach (var item in Model.Upazilas)
+                        {
+                            <option value="@item.ID">@item.UpazilaName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Address.UnionID" class="form-label">Union</label>
+                    <select asp-for="Address.UnionID" id="unionId" class="form-select">
+                        <option value="">Select union</option>
+                        @foreach (var item in Model.Unions)
+                        {
+                            <option value="@item.ID">@item.UnionName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Address.VillageID" class="form-label">Village</label>
+                    <select asp-for="Address.VillageID" id="villageId" class="form-select">
+                        <option value="">Select village</option>
+                        @foreach (var item in Model.Villages)
+                        {
+                            <option value="@item.ID">@item.VillageName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="Address.PostOffice" class="form-label">Post Office</label>
+                    <input asp-for="Address.PostOffice" class="form-control" maxlength="50" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Address.TelephoneNo" class="form-label">Telephone</label>
+                    <input asp-for="Address.TelephoneNo" class="form-control" maxlength="15" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Address.MobileNo" class="form-label">Mobile</label>
+                    <input asp-for="Address.MobileNo" class="form-control" maxlength="15" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Address.Email" class="form-label">Email</label>
+                    <input asp-for="Address.Email" type="email" class="form-control" maxlength="30" />
+                    <span asp-validation-for="Address.Email" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <a href="@(string.IsNullOrWhiteSpace(Model.ReturnUrl) ? Url.Action("Index", "Address") : Model.ReturnUrl)" class="btn btn-outline-secondary">Back</a>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        async function loadOptions(url, targetId, placeholder) {
+            const target = document.getElementById(targetId);
+            target.innerHTML = `<option value="">${placeholder}</option>`;
+            const response = await fetch(url);
+            if (!response.ok) return;
+            const items = await response.json();
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.textContent = item.upazilaName || item.unionName || item.villageName || item.districtName;
+                target.appendChild(option);
+            });
+        }
+
+        document.getElementById('districtId').addEventListener('change', async event => {
+            document.getElementById('upazilaId').innerHTML = '<option value="">Select upazila</option>';
+            document.getElementById('unionId').innerHTML = '<option value="">Select union</option>';
+            document.getElementById('villageId').innerHTML = '<option value="">Select village</option>';
+            if (event.target.value) await loadOptions(`@Url.Action("Upazilas", "Address")?districtId=${event.target.value}`, 'upazilaId', 'Select upazila');
+        });
+
+        document.getElementById('upazilaId').addEventListener('change', async event => {
+            document.getElementById('unionId').innerHTML = '<option value="">Select union</option>';
+            document.getElementById('villageId').innerHTML = '<option value="">Select village</option>';
+            if (event.target.value) await loadOptions(`@Url.Action("Unions", "Address")?upazilaId=${event.target.value}`, 'unionId', 'Select union');
+        });
+
+        document.getElementById('unionId').addEventListener('change', async event => {
+            document.getElementById('villageId').innerHTML = '<option value="">Select village</option>';
+            if (event.target.value) await loadOptions(`@Url.Action("Villages", "Address")?unionId=${event.target.value}`, 'villageId', 'Select village');
+        });
+    </script>
+}

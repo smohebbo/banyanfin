@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/fonts/NotoSansBengali-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 html {
   font-size: 14px;
 }
@@ -19,6 +27,18 @@ html {
 
 body {
   /*margin-bottom: 60px;*/
+}
+
+.bangla-text,
+input.bangla-text,
+textarea.bangla-text {
+  font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", "SolaimanLipi", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

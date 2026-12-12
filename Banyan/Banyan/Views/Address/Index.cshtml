@@ -1,0 +1,86 @@
+@model Banyan.Entities.viewModel.AddressIndexViewModel
+
+@{
+    ViewData["Title"] = "Addresses";
+}
+
+<div class="d-flex flex-wrap gap-2 align-items-end mb-4">
+    <form asp-controller="Address" asp-action="Index" method="get" class="d-flex flex-grow-1 gap-2">
+        <div class="flex-grow-1">
+            <label for="searchTerm" class="form-label visually-hidden">Search addresses</label>
+            <input id="searchTerm" name="searchTerm" type="search" value="@Model.SearchTerm"
+                   class="form-control" maxlength="100"
+                   placeholder="Address, mobile, email, post office or address ID" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+        @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+        {
+            <a asp-controller="Address" asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        }
+    </form>
+    <a asp-controller="Address" asp-action="AddNewAddress" asp-route-returnUrl="/Address/Index" class="btn btn-primary">+ Add New Address</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Address</th>
+                <th>Bangla</th>
+                <th>District</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model.Addresses.Count == 0)
+        {
+            <tr>
+                <td colspan="7" class="text-center py-5">
+                    <p class="fw-semibold mb-1">No addresses found</p>
+                    <p class="text-muted mb-0">Try a different search term or add a new address.</p>
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var address in Model.Addresses)
+            {
+                <tr>
+                    <td>@address.ID</td>
+                    <td>
+                        @address.AddressLine1
+                        @if (!string.IsNullOrWhiteSpace(address.AddressLine2))
+                        {
+                            <br /><span class="text-muted">@address.AddressLine2</span>
+                        }
+                    </td>
+                    <td lang="bn" dir="ltr">
+                        <bdi class="bangla-text">@(address.AddressLine1Bangla ?? "—")</bdi>
+                    </td>
+                    <td>@(address.DistrictID?.ToString() ?? "—")</td>
+                    <td>@(address.MobileNo ?? "—")</td>
+                    <td>@(address.Email ?? "—")</td>
+                    <td class="text-end">
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Address" asp-action="EditAddress" asp-route-id="@address.ID" asp-route-returnUrl="/Address/Index">Edit Address</a></li>
+                                <li>
+                                    <form asp-controller="Address" asp-action="Delete" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@address.ID" />
+                                        <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Delete this address?');">Delete Address</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>

@@ -18,6 +18,7 @@
     <ProjectReference Include="..\Banyan.IOC\Banyan.IOC.csproj" />
     <ProjectReference Include="..\Banyan.Entities\Banyan.Entities.csproj" />
     <ProjectReference Include="..\Banyan.Service\Banyan.Service.csproj" />
+    <ProjectReference Include="..\Banyan.Utiltiy\Banyan.Utiltiy.csproj" />
   </ItemGroup>
 
 </Project>

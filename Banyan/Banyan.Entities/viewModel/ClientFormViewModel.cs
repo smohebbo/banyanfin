@@ -10,4 +10,5 @@ public sealed class ClientFormViewModel
     public IReadOnlyList<ClientStatus> ClientStatuses { get; set; } = Array.Empty<ClientStatus>();
     public IReadOnlyList<Profession> Professions { get; set; } = Array.Empty<Profession>();
     public IReadOnlyList<District> Districts { get; set; } = Array.Empty<District>();
+    public string? ReturnUrl { get; set; }
 }

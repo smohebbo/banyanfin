@@ -20,5 +20,7 @@ public static void RegisterMCCCULServiceInstance(this IServiceCollection service
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IClientRepository, ClientRepository>();
         services.AddScoped<IClientService, ClientService>();
+        services.AddScoped<IAddressBookRepository, AddressBookRepository>();
+        services.AddScoped<IAddressService, AddressService>();
     }
 }

@@ -102,7 +102,7 @@ namespace Banyan.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> AddNewClient(bool isInstitute = false, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> AddNewClient(bool isInstitute = false, string? returnUrl = null, CancellationToken cancellationToken = default)
         {
             if (!TryGetSession(out var userSession, out var token))
             {
@@ -111,6 +111,7 @@ namespace Banyan.Controllers
 
             var model = new ClientFormViewModel
             {
+                ReturnUrl = NormalizeClientReturnUrl(returnUrl),
                 Client = new Client
                 {
                     IsInstitute = isInstitute,
@@ -137,7 +138,7 @@ namespace Banyan.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddNewClient(Client client, CancellationToken cancellationToken)
+        public async Task<IActionResult> AddNewClient(Client client, string? returnUrl, CancellationToken cancellationToken)
         {
             if (!TryGetSession(out var userSession, out var token))
             {
@@ -146,7 +147,7 @@ namespace Banyan.Controllers
 
             if (!ModelState.IsValid)
             {
-                var invalidModel = new ClientFormViewModel { Client = client };
+                var invalidModel = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(invalidModel, cancellationToken);
                 return View(invalidModel);
             }
@@ -154,7 +155,7 @@ namespace Banyan.Controllers
             if (client.IsInstitute is null)
             {
                 ModelState.AddModelError(nameof(Client.IsInstitute), "Select Individual or Institution client type.");
-                var invalidModel = new ClientFormViewModel { Client = client };
+                var invalidModel = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(invalidModel, cancellationToken);
                 return View(invalidModel);
             }
@@ -178,12 +179,12 @@ namespace Banyan.Controllers
 
                 TempData["AlertType"] = "success";
                 TempData["AlertMessage"] = "Client created successfully.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToSafeUrl(NormalizeClientReturnUrl(returnUrl));
             }
             catch (ArgumentException exception)
             {
                 ModelState.AddModelError(string.Empty, exception.Message);
-                var invalidModel = new ClientFormViewModel { Client = client };
+                var invalidModel = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(invalidModel, cancellationToken);
                 return View(invalidModel);
             }
@@ -197,7 +198,7 @@ namespace Banyan.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> EditClient(int id, CancellationToken cancellationToken)
+        public async Task<IActionResult> EditClient(int id, string? returnUrl = null, CancellationToken cancellationToken = default)
         {
             if (id <= 0)
             {
@@ -222,7 +223,7 @@ namespace Banyan.Controllers
                 }
 
                 var client = MapResultToClient(result);
-                var model = new ClientFormViewModel { Client = client };
+                var model = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(model, cancellationToken);
                 ViewData["UserId"] = userSession.UserId;
                 return View("AddNewClient", model);
@@ -238,7 +239,7 @@ namespace Banyan.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditClient(Client client, CancellationToken cancellationToken)
+        public async Task<IActionResult> EditClient(Client client, string? returnUrl, CancellationToken cancellationToken)
         {
             if (client.ID <= 0)
             {
@@ -258,7 +259,7 @@ namespace Banyan.Controllers
                 {
                     ModelState.AddModelError(nameof(Client.IsInstitute), "Select Individual or Institution client type.");
                 }
-                var invalidModel = new ClientFormViewModel { Client = client };
+                var invalidModel = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(invalidModel, cancellationToken);
                 return View("AddNewClient", invalidModel);
             }
@@ -284,12 +285,12 @@ namespace Banyan.Controllers
 
                 TempData["AlertType"] = "success";
                 TempData["AlertMessage"] = "Client updated successfully.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToSafeUrl(NormalizeClientReturnUrl(returnUrl));
             }
             catch (ArgumentException exception)
             {
                 ModelState.AddModelError(string.Empty, exception.Message);
-                var invalidModel = new ClientFormViewModel { Client = client };
+                var invalidModel = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(invalidModel, cancellationToken);
                 return View("AddNewClient", invalidModel);
             }
@@ -300,6 +301,17 @@ namespace Banyan.Controllers
                 TempData["AlertMessage"] = "The client could not be updated. Please try again later.";
                 return RedirectToAction(nameof(Index));
             }
+        }
+
+        private string NormalizeClientReturnUrl(string? returnUrl)
+        {
+            return Url.IsLocalUrl(returnUrl) ? returnUrl! : Url.Action(nameof(Index), "Client") ?? "/Client/Index";
+        }
+
+        private IActionResult RedirectToSafeUrl(string? returnUrl)
+        {
+            var safeUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Action(nameof(Index), "Client") ?? "/Client/Index";
+            return Redirect(safeUrl!);
         }
 
         private bool TryGetSession(out UserSession userSession, out byte[] token)

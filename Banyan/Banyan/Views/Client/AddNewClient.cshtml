@@ -1,4 +1,17 @@
 @model Banyan.Entities.viewModel.ClientFormViewModel
+@using System.ComponentModel
+@using Banyan.Utiltiy.Enums
+
+@{
+    string GetEnumDescription(Enum value)
+    {
+        var member = value.GetType().GetMember(value.ToString()).FirstOrDefault();
+        var attribute = member?.GetCustomAttributes(typeof(DescriptionAttribute), false)
+            .Cast<DescriptionAttribute>()
+            .FirstOrDefault();
+        return attribute?.Description ?? value.ToString();
+    }
+}
 
 @{
     var isEdit = Model.Client.ID > 0;
@@ -12,6 +25,7 @@
 <form asp-controller="Client" asp-action="@(isEdit ? "EditClient" : "AddNewClient")" method="post">
     @Html.AntiForgeryToken()
     <input asp-for="Client.ID" type="hidden" />
+    <input asp-for="ReturnUrl" type="hidden" />
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
     <div class="card border-0 shadow-sm mb-3">
@@ -113,10 +127,37 @@
                     <div class="col-md-4"><label asp-for="Client.IndividualDetails.SpouseNameBang" class="form-label">Spouse Name Bangla</label><input asp-for="Client.IndividualDetails.SpouseNameBang" class="form-control" maxlength="50" /></div>
                     <div class="col-md-4"><label asp-for="Client.IndividualDetails.SpouseClientNo" class="form-label">Spouse Client Number</label><input asp-for="Client.IndividualDetails.SpouseClientNo" type="number" class="form-control" /></div>
                     <div class="col-md-4"><label asp-for="Client.IndividualDetails.ProfessionID" class="form-label">Profession</label><select asp-for="Client.IndividualDetails.ProfessionID" class="form-select"><option value="">Select profession</option>@foreach (var item in Model.Professions) { <option value="@item.ID">@item.Name</option> }</select></div>
-                    <div class="col-md-2"><label asp-for="Client.IndividualDetails.Gender" class="form-label">Gender</label><select asp-for="Client.IndividualDetails.Gender" class="form-select"><option value="">Select</option><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select></div>
-                    <div class="col-md-2"><label asp-for="Client.IndividualDetails.Religion" class="form-label">Religion</label><input asp-for="Client.IndividualDetails.Religion" class="form-control" maxlength="1" /></div>
+                    <div class="col-md-2">
+                        <label asp-for="Client.IndividualDetails.Gender" class="form-label">Gender</label>
+                        <select asp-for="Client.IndividualDetails.Gender" class="form-select">
+                            <option value="">Select gender</option>
+                            @foreach (var item in Enum.GetValues<Gender>())
+                            {
+                                <option value="@item">@GetEnumDescription(item)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for="Client.IndividualDetails.Religion" class="form-label">Religion</label>
+                        <select asp-for="Client.IndividualDetails.Religion" class="form-select">
+                            <option value="">Select religion</option>
+                            @foreach (var item in Enum.GetValues<Religion>())
+                            {
+                                <option value="@item">@GetEnumDescription(item)</option>
+                            }
+                        </select>
+                    </div>
                     <div class="col-md-2"><label asp-for="Client.IndividualDetails.MaritalStatus" class="form-label">Marital Status</label><input asp-for="Client.IndividualDetails.MaritalStatus" class="form-control" maxlength="1" /></div>
-                    <div class="col-md-2"><label asp-for="Client.IndividualDetails.BloodGroup" class="form-label">Blood Group</label><input asp-for="Client.IndividualDetails.BloodGroup" class="form-control" maxlength="3" /></div>
+                    <div class="col-md-2">
+                        <label asp-for="Client.IndividualDetails.BloodGroup" class="form-label">Blood Group</label>
+                        <select asp-for="Client.IndividualDetails.BloodGroup" class="form-select">
+                            <option value="">Select blood group</option>
+                            @foreach (var item in Enum.GetValues<BloodGroup>())
+                            {
+                                <option value="@GetEnumDescription(item)">@GetEnumDescription(item)</option>
+                            }
+                        </select>
+                    </div>
                     <div class="col-md-3"><label asp-for="Client.IndividualDetails.DateOfBirth" class="form-label">Date of Birth</label><input asp-for="Client.IndividualDetails.DateOfBirth" type="date" class="form-control" /></div>
                 </div>
             </div>
@@ -158,8 +199,8 @@
     </div>
 
     <div class="d-flex gap-2">
+        <a href="@(string.IsNullOrWhiteSpace(Model.ReturnUrl) ? Url.Action("Index", "Client") : Model.ReturnUrl)" class="btn btn-outline-secondary">Back</a>
         <button type="submit" class="btn btn-primary">Save</button>
-        <a asp-controller="Client" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
     </div>
 </form>
 

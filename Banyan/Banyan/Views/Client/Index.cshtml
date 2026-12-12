@@ -19,7 +19,7 @@
         <button type="submit" class="btn btn-primary">Search</button>
     </div>
     <div class="col-auto">
-        <a asp-controller="Client" asp-action="AddNewClient" class="btn btn-primary">+ Add New Client</a>
+        <a asp-controller="Client" asp-action="AddNewClient" asp-route-returnUrl="/Client/Index" class="btn btn-primary">+ Add New Client</a>
     </div>
     @if (!string.IsNullOrEmpty(Model.SearchTerm))
     {
@@ -106,10 +106,37 @@
                                     Actions
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" asp-controller="Client" asp-action="EditClient" asp-route-id="@client.ID">Edit Client</a></li>
-                                    <li><span class="dropdown-item disabled" aria-disabled="true">Details</span></li>
-                                    <li><span class="dropdown-item disabled" aria-disabled="true">Address</span></li>
-                                    <li><span class="dropdown-item disabled" aria-disabled="true">AddAddress</span></li>
+                                    <li><a class="dropdown-item" asp-controller="Client" asp-action="EditClient" asp-route-id="@client.ID" asp-route-returnUrl="/Client/Index">Edit Client</a></li>
+                                    @if (client.IsInstitute == true)
+                                    {
+                                        @if (client.AddressID.HasValue)
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Address" asp-action="EditAddress" asp-route-id="@client.AddressID" asp-route-returnUrl="/Client/Index">Address</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Address" asp-action="AddNewAddress" asp-route-clientId="@client.ID" asp-route-addressType="Institution" asp-route-returnUrl="/Client/Index">Add Address</a></li>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        @if (client.PresentAddressID.HasValue)
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Address" asp-action="EditAddress" asp-route-id="@client.PresentAddressID" asp-route-returnUrl="/Client/Index">Present Address</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Address" asp-action="AddNewAddress" asp-route-clientId="@client.ID" asp-route-addressType="Present" asp-route-returnUrl="/Client/Index">Add Present Address</a></li>
+                                        }
+                                        @if (client.PermanentAddressID.HasValue)
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Address" asp-action="EditAddress" asp-route-id="@client.PermanentAddressID" asp-route-returnUrl="/Client/Index">Permanent Address</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Address" asp-action="AddNewAddress" asp-route-clientId="@client.ID" asp-route-addressType="Permanent" asp-route-returnUrl="/Client/Index">Add Permanent Address</a></li>
+                                        }
+                                    }
                                     <li><span class="dropdown-item disabled" aria-disabled="true">Deactivate</span></li>
                                 </ul>
                             </div>

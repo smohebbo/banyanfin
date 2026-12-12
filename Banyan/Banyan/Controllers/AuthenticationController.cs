@@ -31,6 +31,22 @@ public class AuthenticationController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    public IActionResult Logout()
+    {
+        HttpContext.Session.Clear();
+
+        if (TempData.Count > 0)
+        {
+            TempData.Clear();
+        }
+
+        TempData["AlertType"] = "success";
+        TempData["AlertMessage"] = "You have been logged out successfully.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Authenticate(
         loginViewModel loginInfo,
         CancellationToken cancellationToken)
