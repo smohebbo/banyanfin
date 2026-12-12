@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -36,17 +37,18 @@ public partial class TransactionsBankInfo
     [Unicode(false)]
     public string? RoutingNumber { get; set; }
 
-    public byte? ChequeStatusID { get; set; }
+    [StringLength(10)]
+    [Unicode(false)]
+    public string Status { get; set; } = null!;
 
-    public DateOnly? ChequeStatusDate { get; set; }
+    [Column(TypeName = "smalldatetime")]
+    public DateTime StatusDate { get; set; }
+
+    public short StatusUserID { get; set; }
 
     [ForeignKey("BankID")]
     [InverseProperty("TransactionsBankInfo")]
-    public virtual Banyan.Entities.Models.coreSchema.Banks Bank { get; set; } = null!;
-
-    [ForeignKey("ChequeStatusID")]
-    [InverseProperty("TransactionsBankInfo")]
-    public virtual ChequeStatus? ChequeStatus { get; set; }
+    public virtual Banks Bank { get; set; } = null!;
 
     [ForeignKey("TransactionID")]
     [InverseProperty("TransactionsBankInfo")]

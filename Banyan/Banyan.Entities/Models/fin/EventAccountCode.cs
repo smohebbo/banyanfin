@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -26,7 +27,7 @@ public partial class EventAccountCode
     [Key]
     public byte ID { get; set; }
 
-    [StringLength(10)]
+    [StringLength(20)]
     [Unicode(false)]
     public string Code { get; set; } = null!;
 
@@ -34,10 +35,16 @@ public partial class EventAccountCode
 
     public short? ProductID { get; set; }
 
+    public byte? SubLedgerTypeID { get; set; }
+
     [ForeignKey("CoaID")]
     [InverseProperty("EventAccountCode")]
-    public virtual Banyan.Entities.Models.accSchema.ChartOfAccounts Coa { get; set; } = null!;
+    public virtual ChartOfAccounts Coa { get; set; } = null!;
 
     [InverseProperty("EventAccountCodeNavigation")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.EventLines> EventLines { get; set; } = new List<Banyan.Entities.Models.finSchema.EventLines>();
+    public virtual ICollection<EventLines> EventLines { get; set; } = new List<EventLines>();
+
+    [ForeignKey("SubLedgerTypeID")]
+    [InverseProperty("EventAccountCode")]
+    public virtual SubLedgerType? SubLedgerType { get; set; }
 }

@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -28,21 +29,11 @@ public partial class SystemControl
 
     public DateOnly CurrentBusinessDate { get; set; }
 
-    public bool IsDayOpen { get; set; }
-
-    [StringLength(20)]
-    [Unicode(false)]
-    public string BusinessDayStatus { get; set; } = null!;
-
-    public DateTimeOffset? LastDayClosedAt { get; set; }
-
-    public long CurrentBatchNumber { get; set; }
+    public DateOnly? LastBusinessDate { get; set; }
 
     public byte? FiscalYearEndingMonth { get; set; }
 
     public short? ProductID_GeneralSavings { get; set; }
 
     public short? ProductID_Share { get; set; }
-
-    public short? EventPostingRuleID_CollectionSlip { get; set; }
 }

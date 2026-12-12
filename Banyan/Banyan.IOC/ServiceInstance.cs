@@ -2,7 +2,7 @@ using System;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
-using Banyan.Data.Models;
+using Banyan.Entities.Models;
 using Banyan.Repository.Models;
 using Banyan.Service;
 
@@ -15,7 +15,9 @@ public static void RegisterMCCCULServiceInstance(this IServiceCollection service
         var connectionString = configuration.GetConnectionString("devmohebbo")
             ?? throw new InvalidOperationException("The BanyanFin database connection string is not configured.");
         services.AddDbContextPool<BanyanFinContext>(options =>
-            options.UseSqlServer(connectionString, sqlOptions => sqlOptions.UseNetTopologySuite()));
+            options.UseSqlServer(connectionString, sqlOptions => sqlOptions
+                .UseNetTopologySuite()
+                .UseHierarchyId()));
         services.AddScoped<IAuthenticationRepository, AuthenticationRepository>();
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IClientRepository, ClientRepository>();

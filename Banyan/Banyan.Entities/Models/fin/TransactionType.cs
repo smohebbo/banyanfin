@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,20 +21,27 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.finSchema;
 
-[Table("ChequeStatus", Schema = "fin")]
-public partial class ChequeStatus
+[Table("TransactionType", Schema = "fin")]
+[Index("Code", Name = "IX_TransactionType", IsUnique = true)]
+public partial class TransactionType
 {
     [Key]
     public byte ID { get; set; }
 
-    [StringLength(20)]
+    [StringLength(5)]
+    [Unicode(false)]
+    public string Code { get; set; } = null!;
+
+    [StringLength(30)]
     [Unicode(false)]
     public string? Name { get; set; }
 
     [StringLength(100)]
     [Unicode(false)]
-    public string? description { get; set; }
+    public string? Description { get; set; }
 
-    [InverseProperty("ChequeStatus")]
-    public virtual ICollection<TransactionsBankInfo> TransactionsBankInfo { get; set; } = new List<TransactionsBankInfo>();
+    public bool? IsActive { get; set; }
+
+    [InverseProperty("TransactionType")]
+    public virtual ICollection<Transactions> Transactions { get; set; } = new List<Transactions>();
 }

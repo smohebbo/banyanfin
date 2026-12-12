@@ -31,7 +31,11 @@
          "ObjectType": 0
       },
       {
-         "Name": "[acc].[ChequeBooks]",
+         "Name": "[acc].[DailyLedgerBalance]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[acc].[Frequency]",
          "ObjectType": 0
       },
       {
@@ -43,7 +47,7 @@
          "ObjectType": 0
       },
       {
-         "Name": "[acc].[JournalSubsidy]",
+         "Name": "[acc].[JournalLineSubLedger]",
          "ObjectType": 0
       },
       {
@@ -55,7 +59,11 @@
          "ObjectType": 0
       },
       {
-         "Name": "[acc].[SubsidyAccounts]",
+         "Name": "[acc].[SubLedger]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[acc].[SubLedgerType]",
          "ObjectType": 0
       },
       {
@@ -96,6 +104,14 @@
       },
       {
          "Name": "[ad].[Village2]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[chq].[ChequeBooks]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[chq].[Cheques]",
          "ObjectType": 0
       },
       {
@@ -147,14 +163,6 @@
          "ObjectType": 0
       },
       {
-         "Name": "[core].[Parties]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[core].[PartyType]",
-         "ObjectType": 0
-      },
-      {
          "Name": "[core].[Policy]",
          "ObjectType": 0
       },
@@ -179,11 +187,7 @@
          "ObjectType": 0
       },
       {
-         "Name": "[core].[TransactionType]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[fin].[ChequeStatus]",
+         "Name": "[fin].[ClientAccountInterestAccrual]",
          "ObjectType": 0
       },
       {
@@ -224,6 +228,14 @@
       },
       {
          "Name": "[fin].[PaymentMethods]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[fin].[SavingsAccountTransactionType]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[fin].[SavingsWithdrawal]",
          "ObjectType": 0
       },
       {
@@ -463,6 +475,18 @@
          "ObjectType": 1
       },
       {
+         "Name": "[chq].[ChequeBookActivate]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[chq].[ChequeBookIssue]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[chq].[ChequeBookReceive]",
+         "ObjectType": 1
+      },
+      {
          "Name": "[cl].[Client_Create_private]",
          "ObjectType": 1
       },
@@ -552,10 +576,6 @@
       },
       {
          "Name": "[fin].[Disbursement_Create]",
-         "ObjectType": 1
-      },
-      {
-         "Name": "[history].[CreateHistoryTable]",
          "ObjectType": 1
       },
       {

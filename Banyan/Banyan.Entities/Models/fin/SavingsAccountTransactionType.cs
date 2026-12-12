@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -18,27 +19,28 @@ using Banyan.Entities.Models.savSchema;
 using Banyan.Entities.Models.secSchema;
 
 
-namespace Banyan.Entities.Models.accSchema;
+namespace Banyan.Entities.Models.finSchema;
 
-[Table("SubsidyAccounts", Schema = "acc")]
-public partial class SubsidyAccounts
+[Table("SavingsAccountTransactionType", Schema = "fin")]
+public partial class SavingsAccountTransactionType
 {
     [Key]
-    public int ID { get; set; }
+    public byte ID { get; set; }
 
-    public int? ChartOfAccountID { get; set; }
+    [StringLength(30)]
+    [Unicode(false)]
+    public string Name { get; set; } = null!;
 
     [StringLength(100)]
     [Unicode(false)]
-    public string? Name { get; set; }
-
-    [StringLength(200)]
-    [Unicode(false)]
     public string? Description { get; set; }
+
+    [StringLength(1)]
+    [Unicode(false)]
+    public string? DrCr { get; set; }
 
     public bool? IsActive { get; set; }
 
-    [ForeignKey("ChartOfAccountID")]
-    [InverseProperty("SubsidyAccounts")]
-    public virtual ChartOfAccounts? ChartOfAccount { get; set; }
+    [InverseProperty("TransactionType")]
+    public virtual ICollection<ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<ClientAccountTransaction>();
 }

@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -79,10 +80,10 @@ public partial class SavingsProducts
     public virtual RecurringDepositProducts? RecurringDepositProducts { get; set; }
 
     [InverseProperty("SavingsProduct")]
-    public virtual ICollection<Banyan.Entities.Models.savSchema.SavingsAccounts> SavingsAccounts { get; set; } = new List<Banyan.Entities.Models.savSchema.SavingsAccounts>();
+    public virtual ICollection<SavingsAccounts> SavingsAccounts { get; set; } = new List<SavingsAccounts>();
 
     [InverseProperty("SavingsProduct")]
-    public virtual ICollection<Banyan.Entities.Models.savSchema.SavingsApplication> SavingsApplication { get; set; } = new List<Banyan.Entities.Models.savSchema.SavingsApplication>();
+    public virtual ICollection<SavingsApplication> SavingsApplication { get; set; } = new List<SavingsApplication>();
 
     [ForeignKey("SavingsProductTypeID")]
     [InverseProperty("SavingsProducts")]

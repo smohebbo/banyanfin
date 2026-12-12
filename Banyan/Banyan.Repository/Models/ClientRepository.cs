@@ -1,5 +1,5 @@
 using System.Data;
-using Banyan.Data.Models;
+using Banyan.Entities.Models;
 using Banyan.Entities.Models.adSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Utiltiy;

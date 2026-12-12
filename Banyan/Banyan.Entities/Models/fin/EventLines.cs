@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -34,7 +35,7 @@ public partial class EventLines
 
     public byte? EventAccountCodeID { get; set; }
 
-    [StringLength(10)]
+    [StringLength(20)]
     [Unicode(false)]
     public string? EventAccountCode { get; set; }
 
@@ -104,21 +105,21 @@ public partial class EventLines
 
     [ForeignKey("LoanProductTypeID")]
     [InverseProperty("EventLines")]
-    public virtual Banyan.Entities.Models.prodSchema.LoanProductType? LoanProductType { get; set; }
+    public virtual LoanProductType? LoanProductType { get; set; }
 
     [ForeignKey("ParentCoaID")]
     [InverseProperty("EventLines")]
-    public virtual Banyan.Entities.Models.accSchema.ChartOfAccounts? ParentCoa { get; set; }
+    public virtual ChartOfAccounts? ParentCoa { get; set; }
 
     [ForeignKey("ProductID")]
     [InverseProperty("EventLines")]
-    public virtual Banyan.Entities.Models.prodSchema.Products? Product { get; set; }
+    public virtual Products? Product { get; set; }
 
     [ForeignKey("ProductTypeID")]
     [InverseProperty("EventLines")]
-    public virtual Banyan.Entities.Models.prodSchema.ProductType? ProductType { get; set; }
+    public virtual ProductType? ProductType { get; set; }
 
     [ForeignKey("SavingsProductTypeID")]
     [InverseProperty("EventLines")]
-    public virtual Banyan.Entities.Models.prodSchema.SavingsProductType? SavingsProductType { get; set; }
+    public virtual SavingsProductType? SavingsProductType { get; set; }
 }

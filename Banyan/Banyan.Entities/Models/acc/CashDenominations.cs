@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,6 +21,9 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.accSchema;
 
+/// <summary>
+/// At day close, count the number of BDT notes like 1,2,5,10,20,50,100,500,1000 in the cash box
+/// </summary>
 [Table("CashDenominations", Schema = "acc")]
 public partial class CashDenominations
 {

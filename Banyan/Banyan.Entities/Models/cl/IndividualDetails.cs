@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -110,7 +111,7 @@ public partial class IndividualDetails
 
     [ForeignKey("BirthPlaceDistrictID")]
     [InverseProperty("IndividualDetails")]
-    public virtual Banyan.Entities.Models.adSchema.District? BirthPlaceDistrict { get; set; }
+    public virtual District? BirthPlaceDistrict { get; set; }
 
     [ForeignKey("ClientID")]
     [InverseProperty("IndividualDetails")]
@@ -142,11 +143,11 @@ public partial class IndividualDetails
 
     [ForeignKey("PermanentAddressID")]
     [InverseProperty("IndividualDetailsPermanentAddress")]
-    public virtual Banyan.Entities.Models.adSchema.AddressBook? PermanentAddress { get; set; }
+    public virtual AddressBook? PermanentAddress { get; set; }
 
     [ForeignKey("PresentAddressID")]
     [InverseProperty("IndividualDetailsPresentAddress")]
-    public virtual Banyan.Entities.Models.adSchema.AddressBook? PresentAddress { get; set; }
+    public virtual AddressBook? PresentAddress { get; set; }
 
     [ForeignKey("ProfessionID")]
     [InverseProperty("IndividualDetails")]

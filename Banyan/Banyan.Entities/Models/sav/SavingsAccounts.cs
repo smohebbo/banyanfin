@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -38,11 +39,17 @@ public partial class SavingsAccounts
 
     public DateOnly? BlockExpiresOn { get; set; }
 
+    [InverseProperty("ClientAccount")]
+    public virtual ICollection<ChequeBooks> ChequeBooks { get; set; } = new List<ChequeBooks>();
+
     [ForeignKey("ClientAccountID")]
     [InverseProperty("SavingsAccounts")]
-    public virtual Banyan.Entities.Models.clSchema.ClientAccounts ClientAccount { get; set; } = null!;
+    public virtual ClientAccounts ClientAccount { get; set; } = null!;
 
     [ForeignKey("SavingsProductID")]
     [InverseProperty("SavingsAccounts")]
-    public virtual Banyan.Entities.Models.prodSchema.SavingsProducts? SavingsProduct { get; set; }
+    public virtual SavingsProducts? SavingsProduct { get; set; }
+
+    [InverseProperty("SavingsAccount")]
+    public virtual ICollection<SavingsWithdrawal> SavingsWithdrawal { get; set; } = new List<SavingsWithdrawal>();
 }

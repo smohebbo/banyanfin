@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,23 +21,29 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.accSchema;
 
-[Keyless]
-[Table("JournalSubsidy", Schema = "acc")]
-[Index("JournalID", "JournalLineID", "SubsidyAccountID", Name = "IX_JournalSubsidy", IsUnique = true)]
-public partial class JournalSubsidy
+[Table("JournalLineSubLedger", Schema = "acc")]
+[Index("JournalLineID", "SubLedgerID", Name = "IX_JournalLineSubLedger", IsUnique = true)]
+public partial class JournalLineSubLedger
 {
-    public int JournalID { get; set; }
+    [Key]
+    public int ID { get; set; }
 
     public int JournalLineID { get; set; }
 
-    public int SubsidyAccountID { get; set; }
+    public byte? SubLedgerTypeID { get; set; }
+
+    public int SubLedgerID { get; set; }
+
+    public int CoaID { get; set; }
 
     [Column(TypeName = "decimal(18, 2)")]
-    public decimal? Amount { get; set; }
+    public decimal Amount { get; set; }
 
-    [ForeignKey("JournalLineID")]
-    public virtual JournalLines JournalLine { get; set; } = null!;
+    [StringLength(50)]
+    [Unicode(false)]
+    public string? Note { get; set; }
 
-    [ForeignKey("SubsidyAccountID")]
-    public virtual SubsidyAccounts SubsidyAccount { get; set; } = null!;
+    [ForeignKey("SubLedgerID")]
+    [InverseProperty("JournalLineSubLedger")]
+    public virtual SubLedger SubLedger { get; set; } = null!;
 }

@@ -8,6 +8,7 @@ public class UserSession
     public required int ID { get; set; }
     public required string Token { get; set; }
     public required string SecretKey { get; set; }
+    public byte RoleId { get; set; }
     public RolePrivilege? RolePrivileges { get; set; }
 
 }

@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -77,21 +78,21 @@ public partial class CollectionSlips
 
     [ForeignKey("BankID")]
     [InverseProperty("CollectionSlips")]
-    public virtual Banyan.Entities.Models.coreSchema.Banks? Bank { get; set; }
+    public virtual Banks? Bank { get; set; }
 
     [ForeignKey("ClientID")]
     [InverseProperty("CollectionSlips")]
-    public virtual Banyan.Entities.Models.clSchema.Client Client { get; set; } = null!;
+    public virtual Client Client { get; set; } = null!;
 
     [InverseProperty("CollectionSlip")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<Banyan.Entities.Models.finSchema.ClientAccountTransaction>();
+    public virtual ICollection<ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<ClientAccountTransaction>();
 
     [InverseProperty("CollectionSlip")]
     public virtual ICollection<CollectionSlipLines> CollectionSlipLines { get; set; } = new List<CollectionSlipLines>();
 
     [ForeignKey("MFSID")]
     [InverseProperty("CollectionSlips")]
-    public virtual Banyan.Entities.Models.coreSchema.MFS? MFS { get; set; }
+    public virtual MFS? MFS { get; set; }
 
     [ForeignKey("PaymentMethodID")]
     [InverseProperty("CollectionSlips")]

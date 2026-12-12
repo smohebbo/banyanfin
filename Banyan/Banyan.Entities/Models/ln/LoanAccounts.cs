@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -34,7 +35,7 @@ public partial class LoanAccounts
     [Column(TypeName = "decimal(10, 0)")]
     public decimal? DisbursedAmount { get; set; }
 
-    [Column(TypeName = "decimal(4, 4)")]
+    [Column(TypeName = "decimal(5, 3)")]
     public decimal InterestRate { get; set; }
 
     public int? FirstDisbursementID { get; set; }
@@ -60,12 +61,12 @@ public partial class LoanAccounts
 
     [ForeignKey("ClientAccountID")]
     [InverseProperty("LoanAccounts")]
-    public virtual Banyan.Entities.Models.clSchema.ClientAccounts ClientAccount { get; set; } = null!;
+    public virtual ClientAccounts ClientAccount { get; set; } = null!;
 
     [InverseProperty("LoanAccount")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.Disbursement> Disbursement { get; set; } = new List<Banyan.Entities.Models.finSchema.Disbursement>();
+    public virtual ICollection<Disbursement> Disbursement { get; set; } = new List<Disbursement>();
 
     [ForeignKey("LoanProductID")]
     [InverseProperty("LoanAccounts")]
-    public virtual Banyan.Entities.Models.prodSchema.LoanProducts LoanProduct { get; set; } = null!;
+    public virtual LoanProducts LoanProduct { get; set; } = null!;
 }

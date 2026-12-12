@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -43,7 +44,7 @@ public partial class DepositAccount
 
     [ForeignKey("ClientID")]
     [InverseProperty("DepositAccount")]
-    public virtual Banyan.Entities.Models.clSchema.Client Client { get; set; } = null!;
+    public virtual Client Client { get; set; } = null!;
 
     [ForeignKey("ProductID")]
     [InverseProperty("DepositAccount")]

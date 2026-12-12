@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -40,5 +41,5 @@ public partial class SubscriptionType
     public virtual ICollection<Client> Client { get; set; } = new List<Client>();
 
     [InverseProperty("ClientType")]
-    public virtual ICollection<Banyan.Entities.Models.prodSchema.ProductEligibleClientType> ProductEligibleClientType { get; set; } = new List<Banyan.Entities.Models.prodSchema.ProductEligibleClientType>();
+    public virtual ICollection<ProductEligibleClientType> ProductEligibleClientType { get; set; } = new List<ProductEligibleClientType>();
 }

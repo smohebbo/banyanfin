@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -47,7 +48,7 @@ public partial class ClientAccountTransaction
     public decimal? BalanceBefore { get; set; }
 
     /// <summary>
-    /// For Loan, this is the Principal amount
+    /// For Loan, this is the Principal amount. For Debit transactions (Withdrawal), the amount will be signed (negative) numbmer (-Amount). For Credit transactions (Deposits), the amount will be unsigned (positive) number (Amount)
     /// </summary>
     [Column(TypeName = "decimal(12, 2)")]
     public decimal? Amount { get; set; }
@@ -85,11 +86,11 @@ public partial class ClientAccountTransaction
 
     [ForeignKey("ProductID")]
     [InverseProperty("ClientAccountTransaction")]
-    public virtual Banyan.Entities.Models.prodSchema.Products Product { get; set; } = null!;
+    public virtual Products Product { get; set; } = null!;
 
     [ForeignKey("ProductTypeID")]
     [InverseProperty("ClientAccountTransaction")]
-    public virtual Banyan.Entities.Models.prodSchema.ProductType ProductType { get; set; } = null!;
+    public virtual ProductType ProductType { get; set; } = null!;
 
     [ForeignKey("TransactionID")]
     [InverseProperty("ClientAccountTransaction")]
@@ -97,5 +98,5 @@ public partial class ClientAccountTransaction
 
     [ForeignKey("TransactionTypeID")]
     [InverseProperty("ClientAccountTransaction")]
-    public virtual Banyan.Entities.Models.coreSchema.TransactionType TransactionType { get; set; } = null!;
+    public virtual SavingsAccountTransactionType TransactionType { get; set; } = null!;
 }

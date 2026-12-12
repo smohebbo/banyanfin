@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,6 +21,9 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.accSchema;
 
+/// <summary>
+/// List of accounts of the organization
+/// </summary>
 [Table("ChartOfAccounts", Schema = "acc")]
 [Index("AccountCode", Name = "UQ_ChartOfAccounts_Code", IsUnique = true)]
 public partial class ChartOfAccounts
@@ -49,17 +53,16 @@ public partial class ChartOfAccounts
 
     public bool AllowsDirectPosting { get; set; }
 
-    [StringLength(30)]
-    [Unicode(false)]
-    public string? SubsidiaryLedger { get; set; }
-
     public bool IsActive { get; set; }
 
     [InverseProperty("Coa")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.EventAccountCode> EventAccountCode { get; set; } = new List<Banyan.Entities.Models.finSchema.EventAccountCode>();
+    public virtual ICollection<DailyLedgerBalance> DailyLedgerBalance { get; set; } = new List<DailyLedgerBalance>();
+
+    [InverseProperty("Coa")]
+    public virtual ICollection<EventAccountCode> EventAccountCode { get; set; } = new List<EventAccountCode>();
 
     [InverseProperty("ParentCoa")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.EventLines> EventLines { get; set; } = new List<Banyan.Entities.Models.finSchema.EventLines>();
+    public virtual ICollection<EventLines> EventLines { get; set; } = new List<EventLines>();
 
     [InverseProperty("ParentAccount")]
     public virtual ICollection<ChartOfAccounts> InverseParentAccount { get; set; } = new List<ChartOfAccounts>();
@@ -70,7 +73,4 @@ public partial class ChartOfAccounts
     [ForeignKey("ParentAccountID")]
     [InverseProperty("InverseParentAccount")]
     public virtual ChartOfAccounts? ParentAccount { get; set; }
-
-    [InverseProperty("ChartOfAccount")]
-    public virtual ICollection<SubsidyAccounts> SubsidyAccounts { get; set; } = new List<SubsidyAccounts>();
 }

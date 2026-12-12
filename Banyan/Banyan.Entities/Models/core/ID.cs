@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -21,12 +22,12 @@ using Banyan.Entities.Models.secSchema;
 namespace Banyan.Entities.Models.coreSchema;
 
 /// <summary>
-/// 	/*Rules
-/// 	1. Don&apos;t use #,@,[,] in the format string
-/// 	2. user &apos;\&apos; before special character if you want to keep it as is
-/// 	3. for date part use [d as the prefix and end with d] as postfix. i.e [ddd-MM-yyyyd]
-/// 	4. for integer serial number use [i as the prefix and end with i] as postfix i.e [i000000i] for six digit serial number
-/// 	*/
+/// Rules\n
+/// 1. Don&apos;t use #,@,[,] in the format string\n
+/// 2. user &apos;\&apos; before special character if you want to keep it as is\n
+/// 3. for date part use [d as the prefix and end with d] as postfix. i.e [ddd-MM-yyyyd]\n
+/// 4. for integer serial number use [i as the prefix and end with i] as postfix i.e [i000000i] for six digit serial number\n
+/// 5. [code]= any code supplied by user at generation time. like S=Savings; L=Loan etc.\n
 /// </summary>
 [Table("ID", Schema = "core")]
 public partial class ID

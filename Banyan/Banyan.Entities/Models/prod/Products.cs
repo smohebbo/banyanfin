@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -28,7 +29,7 @@ public partial class Products
 
     [StringLength(30)]
     [Unicode(false)]
-    public string? Name { get; set; }
+    public string Name { get; set; } = null!;
 
     [StringLength(10)]
     [Unicode(false)]
@@ -38,9 +39,9 @@ public partial class Products
     [Unicode(false)]
     public string? Description { get; set; }
 
-    public byte? ProductTypeID { get; set; }
+    public byte ProductTypeID { get; set; }
 
-    public bool? IsEmployeeProduct { get; set; }
+    public bool IsEmployeeProduct { get; set; }
 
     [Column(TypeName = "decimal(5, 0)")]
     public decimal? YearlyCharge { get; set; }
@@ -51,25 +52,37 @@ public partial class Products
     [Column(TypeName = "decimal(5, 0)")]
     public decimal? ClosingCharge { get; set; }
 
-    public bool? IsActive { get; set; }
+    public byte InterestCalculationFrequencyID { get; set; }
 
-    public DateOnly? EffectiveFrom { get; set; }
+    public byte InterestAccrualFrequencyID { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateOnly EffectiveFrom { get; set; }
 
     public DateOnly? EffectiveTo { get; set; }
 
-    public short? UserID { get; set; }
+    public short UserID { get; set; }
 
     [Column(TypeName = "smalldatetime")]
-    public DateTime? SetDate { get; set; }
+    public DateTime SetDate { get; set; }
 
     [InverseProperty("LoanProduct")]
-    public virtual ICollection<Banyan.Entities.Models.lnSchema.Applications> Applications { get; set; } = new List<Banyan.Entities.Models.lnSchema.Applications>();
+    public virtual ICollection<Applications> Applications { get; set; } = new List<Applications>();
 
     [InverseProperty("Product")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<Banyan.Entities.Models.finSchema.ClientAccountTransaction>();
+    public virtual ICollection<ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<ClientAccountTransaction>();
 
     [InverseProperty("Product")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.EventLines> EventLines { get; set; } = new List<Banyan.Entities.Models.finSchema.EventLines>();
+    public virtual ICollection<EventLines> EventLines { get; set; } = new List<EventLines>();
+
+    [ForeignKey("InterestAccrualFrequencyID")]
+    [InverseProperty("ProductsInterestAccrualFrequency")]
+    public virtual Frequency InterestAccrualFrequency { get; set; } = null!;
+
+    [ForeignKey("InterestCalculationFrequencyID")]
+    [InverseProperty("ProductsInterestCalculationFrequency")]
+    public virtual Frequency InterestCalculationFrequency { get; set; } = null!;
 
     [InverseProperty("Product")]
     public virtual LoanProducts? LoanProducts { get; set; }
@@ -79,7 +92,7 @@ public partial class Products
 
     [ForeignKey("ProductTypeID")]
     [InverseProperty("Products")]
-    public virtual ProductType? ProductType { get; set; }
+    public virtual ProductType ProductType { get; set; } = null!;
 
     [InverseProperty("Product")]
     public virtual SavingsProducts? SavingsProducts { get; set; }

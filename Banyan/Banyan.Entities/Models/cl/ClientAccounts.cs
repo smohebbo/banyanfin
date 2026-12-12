@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -53,6 +54,9 @@ public partial class ClientAccounts
     [Column(TypeName = "decimal(12, 2)")]
     public decimal? InterestBalance { get; set; }
 
+    [Column(TypeName = "decimal(5, 2)")]
+    public decimal? InterestRate { get; set; }
+
     public short UserID { get; set; }
 
     [Column(TypeName = "smalldatetime")]
@@ -72,28 +76,45 @@ public partial class ClientAccounts
 
     public DateOnly? LastClientAccountTransactionDate { get; set; }
 
+    public DateOnly? LastInterestAccrualFromDate { get; set; }
+
+    public DateOnly? LastInterestAccrualToDate { get; set; }
+
+    [Column(TypeName = "decimal(18, 6)")]
+    public decimal? LastInterestAccrualAmount { get; set; }
+
+    public short IntAccrualCount { get; set; }
+
+    /// <summary>
+    /// There are 360 days in a Year(30 days * 12 months). This field will keeps track how many days the interest has been calculated for. it progress as the ClientAccountInterestAccrual records calculated interest for number of days. It will continue until it reaches the 360 days where the year ends. it will not generate any more interest for the remaining calendar days. the value resets to 0 once a year is closed.
+    /// </summary>
+    public short NoOfDaysInterestAccruedForCurrentYear { get; set; }
+
     public DateTime? LastHistoryDate { get; set; }
 
     [ForeignKey("AccountStatusID")]
-    public virtual Banyan.Entities.Models.accSchema.AccountStatus AccountStatus { get; set; } = null!;
+    [InverseProperty("ClientAccounts")]
+    public virtual AccountStatus AccountStatus { get; set; } = null!;
 
     [ForeignKey("ClientID")]
     [InverseProperty("ClientAccounts")]
     public virtual Client Client { get; set; } = null!;
 
     [InverseProperty("ClientAccount")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<Banyan.Entities.Models.finSchema.ClientAccountTransaction>();
+    public virtual ICollection<ClientAccountInterestAccrual> ClientAccountInterestAccrual { get; set; } = new List<ClientAccountInterestAccrual>();
+
+    [InverseProperty("ClientAccount")]
+    public virtual ICollection<ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<ClientAccountTransaction>();
 
     [InverseProperty("ClientAccount")]
     public virtual ICollection<CollectionSlipLines> CollectionSlipLines { get; set; } = new List<CollectionSlipLines>();
 
     [InverseProperty("ClientAccount")]
-    public virtual Banyan.Entities.Models.lnSchema.LoanAccounts? LoanAccounts { get; set; }
+    public virtual LoanAccounts? LoanAccounts { get; set; }
 
     [InverseProperty("ClientAccount")]
-    public virtual Banyan.Entities.Models.savSchema.SavingsAccounts? SavingsAccounts { get; set; }
+    public virtual SavingsAccounts? SavingsAccounts { get; set; }
 
     [InverseProperty("ClientAccount")]
     public virtual ICollection<Transactions> Transactions { get; set; } = new List<Transactions>();
-
 }

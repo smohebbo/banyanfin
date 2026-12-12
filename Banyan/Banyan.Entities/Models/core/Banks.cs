@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -33,8 +34,8 @@ public partial class Banks
     public bool? IsActive { get; set; }
 
     [InverseProperty("Bank")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.CollectionSlips> CollectionSlips { get; set; } = new List<Banyan.Entities.Models.finSchema.CollectionSlips>();
+    public virtual ICollection<CollectionSlips> CollectionSlips { get; set; } = new List<CollectionSlips>();
 
     [InverseProperty("Bank")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.TransactionsBankInfo> TransactionsBankInfo { get; set; } = new List<Banyan.Entities.Models.finSchema.TransactionsBankInfo>();
+    public virtual ICollection<TransactionsBankInfo> TransactionsBankInfo { get; set; } = new List<TransactionsBankInfo>();
 }

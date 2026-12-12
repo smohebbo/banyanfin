@@ -1,15 +1,18 @@
-using Banyan.Data.Models;
-using Banyan.Entities.Models.adSchema;
+using AdAddressBook = Banyan.Entities.Models.adSchema.AddressBook;
+using District = Banyan.Entities.Models.adSchema.District;
+using Upazila = Banyan.Entities.Models.adSchema.Upazila;
+using Union = Banyan.Entities.Models.adSchema.Union;
+using Village = Banyan.Entities.Models.adSchema.Village;
 using Microsoft.EntityFrameworkCore;
 
 namespace Banyan.Repository.Models;
 
 public interface IAddressBookRepository
 {
-    Task<IReadOnlyList<AddressBook>> GetAllAsync(string? searchTerm, CancellationToken cancellationToken = default);
-    Task<AddressBook?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
-    Task<int> AddAsync(AddressBook address, CancellationToken cancellationToken = default);
-    Task<AddressBook?> UpdateAsync(AddressBook address, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<AdAddressBook>> GetAllAsync(string? searchTerm, CancellationToken cancellationToken = default);
+    Task<AdAddressBook?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+    Task<int> AddAsync(AdAddressBook address, CancellationToken cancellationToken = default);
+    Task<AdAddressBook?> UpdateAsync(AdAddressBook address, CancellationToken cancellationToken = default);
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<District>> GetDistrictsAsync(CancellationToken cancellationToken = default);
@@ -20,14 +23,14 @@ public interface IAddressBookRepository
 
 public sealed class AddressBookRepository : IAddressBookRepository
 {
-    private readonly BanyanFinContext _context;
+    private readonly Banyan.Entities.Models.BanyanFinContext _context;
 
-    public AddressBookRepository(BanyanFinContext context)
+    public AddressBookRepository(Banyan.Entities.Models.BanyanFinContext context)
     {
         _context = context;
     }
 
-    public async Task<IReadOnlyList<AddressBook>> GetAllAsync(string? searchTerm, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<AdAddressBook>> GetAllAsync(string? searchTerm, CancellationToken cancellationToken = default)
     {
         var query = _context.AddressBook.AsNoTracking();
         var filter = searchTerm?.Trim();
@@ -48,36 +51,22 @@ public sealed class AddressBookRepository : IAddressBookRepository
         return await query.OrderBy(address => address.AddressLine1).ThenBy(address => address.ID).ToArrayAsync(cancellationToken);
     }
 
-    public async Task<AddressBook?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<AdAddressBook?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var results = await _context.Procedures.AddressBook_GetAsync(id, cancellationToken: cancellationToken);
-        var result = results.FirstOrDefault();
-        return result is null ? null : new AddressBook
-        {
-            ID = result.ID,
-            AddressLine1 = result.AddressLine1,
-            AddressLine2 = result.AddressLine2,
-            AddressLine1Bangla = result.AddressLine1Bangla,
-            DistrictID = result.DistrictID,
-            UpazilaID = result.UpazilaID,
-            UnionID = result.UnionID,
-            VillageID = result.VillageID,
-            PostOffice = result.PostOffice,
-            TelephoneNo = result.TelephoneNo,
-            MobileNo = result.MobileNo,
-            Email = result.Email
-        };
+        return await _context.AddressBook
+            .AsNoTracking()
+            .FirstOrDefaultAsync(address => address.ID == id, cancellationToken);
     }
 
-    public async Task<int> AddAsync(AddressBook address, CancellationToken cancellationToken = default)
+    public async Task<int> AddAsync(AdAddressBook address, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(address);
-        var id = new Banyan.Entities.Models.OutputParameter<int?>();
-        await _context.Procedures.AddressBook_CreateAsync(new[] { address }, id, cancellationToken: cancellationToken);
-        return id.Value ?? 0;
+        _context.AddressBook.Add(address);
+        await _context.SaveChangesAsync(cancellationToken);
+        return address.ID;
     }
 
-    public async Task<AddressBook?> UpdateAsync(AddressBook address, CancellationToken cancellationToken = default)
+    public async Task<AdAddressBook?> UpdateAsync(AdAddressBook address, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(address);
         if (address.ID <= 0)
@@ -92,24 +81,9 @@ public sealed class AddressBookRepository : IAddressBookRepository
         }
 
         var submitted = MergeUpdateValues(existing, address);
-        var results = await _context.Procedures.AddressBook_UpdateAsync(new[] { submitted }, cancellationToken: cancellationToken);
-        var result = results.FirstOrDefault();
-
-        return result is null ? submitted : new AddressBook
-        {
-            ID = result.ID,
-            AddressLine1 = result.AddressLine1,
-            AddressLine2 = result.AddressLine2,
-            AddressLine1Bangla = result.AddressLine1Bangla,
-            DistrictID = result.DistrictID,
-            UpazilaID = result.UpazilaID,
-            UnionID = result.UnionID,
-            VillageID = result.VillageID,
-            PostOffice = result.PostOffice,
-            TelephoneNo = result.TelephoneNo,
-            MobileNo = result.MobileNo,
-            Email = result.Email
-        };
+        _context.AddressBook.Update(submitted);
+        await _context.SaveChangesAsync(cancellationToken);
+        return submitted;
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
@@ -119,8 +93,15 @@ public sealed class AddressBookRepository : IAddressBookRepository
             throw new ArgumentOutOfRangeException(nameof(id), "A valid address ID is required.");
         }
 
-        await _context.Procedures.AddressBook_DeleteAsync(id, cancellationToken: cancellationToken);
-        return !await _context.AddressBook.AsNoTracking().AnyAsync(address => address.ID == id, cancellationToken);
+        var address = await _context.AddressBook.FirstOrDefaultAsync(item => item.ID == id, cancellationToken);
+        if (address is null)
+        {
+            return false;
+        }
+
+        _context.AddressBook.Remove(address);
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
     }
 
     public async Task<IReadOnlyList<District>> GetDistrictsAsync(CancellationToken cancellationToken = default)
@@ -156,9 +137,9 @@ public sealed class AddressBookRepository : IAddressBookRepository
         return await query.OrderBy(item => item.VillageName).ToArrayAsync(cancellationToken);
     }
 
-    private static AddressBook MergeUpdateValues(AddressBook existing, AddressBook submitted)
+    private static AdAddressBook MergeUpdateValues(AdAddressBook existing, AdAddressBook submitted)
     {
-        return new AddressBook
+        return new AdAddressBook
         {
             ID = submitted.ID,
             AddressLine1 = string.IsNullOrWhiteSpace(submitted.AddressLine1) ? existing.AddressLine1 : submitted.AddressLine1,

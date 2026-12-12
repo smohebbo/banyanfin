@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -76,7 +77,10 @@ public partial class Client
     public DateTime? LastHistoryDate { get; set; }
 
     [InverseProperty("Client")]
-    public virtual ICollection<Banyan.Entities.Models.lnSchema.Applications> Applications { get; set; } = new List<Banyan.Entities.Models.lnSchema.Applications>();
+    public virtual ICollection<Applications> Applications { get; set; } = new List<Applications>();
+
+    [InverseProperty("IssuedToClientNavigation")]
+    public virtual ICollection<ChequeBooks> ChequeBooks { get; set; } = new List<ChequeBooks>();
 
     [InverseProperty("Client")]
     public virtual ICollection<ClientAccounts> ClientAccounts { get; set; } = new List<ClientAccounts>();
@@ -86,10 +90,10 @@ public partial class Client
     public virtual ClientStatus? ClientStatus { get; set; }
 
     [InverseProperty("Client")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.CollectionSlips> CollectionSlips { get; set; } = new List<Banyan.Entities.Models.finSchema.CollectionSlips>();
+    public virtual ICollection<CollectionSlips> CollectionSlips { get; set; } = new List<CollectionSlips>();
 
     [InverseProperty("Client")]
-    public virtual ICollection<Banyan.Entities.Models.prodSchema.DepositAccount> DepositAccount { get; set; } = new List<Banyan.Entities.Models.prodSchema.DepositAccount>();
+    public virtual ICollection<DepositAccount> DepositAccount { get; set; } = new List<DepositAccount>();
 
     [InverseProperty("Client")]
     public virtual IndividualDetails? IndividualDetails { get; set; }
@@ -98,7 +102,7 @@ public partial class Client
     public virtual InstitutionDetails? InstitutionDetails { get; set; }
 
     [InverseProperty("Client")]
-    public virtual ICollection<Banyan.Entities.Models.savSchema.SavingsApplication> SavingsApplication { get; set; } = new List<Banyan.Entities.Models.savSchema.SavingsApplication>();
+    public virtual ICollection<SavingsApplication> SavingsApplication { get; set; } = new List<SavingsApplication>();
 
     [ForeignKey("SubscriptionTypeID")]
     [InverseProperty("Client")]

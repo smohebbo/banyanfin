@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,6 +21,9 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.accSchema;
 
+/// <summary>
+/// Indicates whether a Client&apos;s Account (loan, savings, dps etc.) is Active, Dorman, Closed
+/// </summary>
 [Table("AccountStatus", Schema = "acc")]
 public partial class AccountStatus
 {
@@ -32,5 +36,6 @@ public partial class AccountStatus
 
     public bool? IsActive { get; set; }
 
-    public virtual ICollection<Banyan.Entities.Models.clSchema.ClientAccounts> ClientAccounts { get; set; } = new List<Banyan.Entities.Models.clSchema.ClientAccounts>();
+    [InverseProperty("AccountStatus")]
+    public virtual ICollection<ClientAccounts> ClientAccounts { get; set; } = new List<ClientAccounts>();
 }

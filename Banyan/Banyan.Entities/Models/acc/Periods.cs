@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -35,6 +36,9 @@ public partial class Periods
 
     public DateOnly PeriodEnd { get; set; }
 
+    /// <summary>
+    /// At the end of DayClose, the period will be locked. No transaction can happen with locked period. A new period opens with Unlocked state
+    /// </summary>
     public bool IsLocked { get; set; }
 
     public DateTime OpenedDate { get; set; }

@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -96,7 +97,7 @@ public partial class Employee
     public virtual EmployeePF? EmployeePF { get; set; }
 
     [InverseProperty("Employee")]
-    public virtual Banyan.Entities.Models.lnSchema.EmployeeRoles? EmployeeRoles { get; set; }
+    public virtual EmployeeRoles? EmployeeRoles { get; set; }
 
     [InverseProperty("Employee")]
     public virtual ICollection<EmployeeSalary> EmployeeSalary { get; set; } = new List<EmployeeSalary>();
@@ -122,9 +123,9 @@ public partial class Employee
 
     [ForeignKey("PermanentAddressID")]
     [InverseProperty("EmployeePermanentAddress")]
-    public virtual Banyan.Entities.Models.adSchema.AddressBook? PermanentAddress { get; set; }
+    public virtual AddressBook? PermanentAddress { get; set; }
 
     [ForeignKey("PresentAddressID")]
     [InverseProperty("EmployeePresentAddress")]
-    public virtual Banyan.Entities.Models.adSchema.AddressBook? PresentAddress { get; set; }
+    public virtual AddressBook? PresentAddress { get; set; }
 }

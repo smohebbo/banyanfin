@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Banyan.Entities.Models;
 
-namespace Banyan.Data.Models
+namespace Banyan.Entities.Models
 {
     public partial class BanyanFinContext
     {
@@ -30,7 +30,7 @@ namespace Banyan.Data.Models
         }
 
         [DbFunction("SystemControlValue", "core")]
-        public static string SystemControlValue(string FieldName)
+        public static string? SystemControlValue(string FieldName)
         {
             throw new NotSupportedException("This method can only be called from Entity Framework Core queries");
         }

@@ -7,15 +7,122 @@ using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
 using Banyan.Entities.Models.lnSchema;
 using Banyan.Entities.Models.coreSchema;
-using Banyan.Entities.Models.finSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
+using Banyan.Entities.Models.finSchema;
 using Banyan.Entities.Models.prodSchema;
 using Banyan.Entities.Models.hrSchema;
 using Banyan.Entities.Models.savSchema;
 using Banyan.Entities.Models.memSchema;
 using Banyan.Entities.Models.secSchema;
+using AccountStatus = Banyan.Entities.Models.accSchema.AccountStatus;
+using AddressBook = Banyan.Entities.Models.adSchema.AddressBook;
+using ApplicationComments = Banyan.Entities.Models.lnSchema.ApplicationComments;
+using Applications = Banyan.Entities.Models.lnSchema.Applications;
+using ApplicationStatus = Banyan.Entities.Models.lnSchema.ApplicationStatus;
+using Banks = Banyan.Entities.Models.coreSchema.Banks;
+using CashDenominations = Banyan.Entities.Models.accSchema.CashDenominations;
+using ChartOfAccounts = Banyan.Entities.Models.accSchema.ChartOfAccounts;
+using ChequeBookReceiveBatch = Banyan.Entities.Models.chqSchema.ChequeBookReceiveBatch;
+using ChequeBooks = Banyan.Entities.Models.chqSchema.ChequeBooks;
+using Cheques = Banyan.Entities.Models.chqSchema.Cheques;
+using Client = Banyan.Entities.Models.clSchema.Client;
+using ClientAccountInterestAccrual = Banyan.Entities.Models.finSchema.ClientAccountInterestAccrual;
+using ClientAccounts = Banyan.Entities.Models.clSchema.ClientAccounts;
+using ClientAccountTransaction = Banyan.Entities.Models.finSchema.ClientAccountTransaction;
+using ClientAccountTransactionLoan = Banyan.Entities.Models.finSchema.ClientAccountTransactionLoan;
+using ClientStatus = Banyan.Entities.Models.clSchema.ClientStatus;
+using CollectionSlipLines = Banyan.Entities.Models.finSchema.CollectionSlipLines;
+using CollectionSlips = Banyan.Entities.Models.finSchema.CollectionSlips;
+using Country = Banyan.Entities.Models.adSchema.Country;
+using CumulativeFixedDepositProducts = Banyan.Entities.Models.prodSchema.CumulativeFixedDepositProducts;
+using DailyLedgerBalance = Banyan.Entities.Models.accSchema.DailyLedgerBalance;
+using Department = Banyan.Entities.Models.hrSchema.Department;
+using DepositAccount = Banyan.Entities.Models.prodSchema.DepositAccount;
+using Designation = Banyan.Entities.Models.hrSchema.Designation;
+using Disbursement = Banyan.Entities.Models.finSchema.Disbursement;
+using District = Banyan.Entities.Models.adSchema.District;
+using Division = Banyan.Entities.Models.adSchema.Division;
+using Employee = Banyan.Entities.Models.hrSchema.Employee;
+using EmployeeGratuity = Banyan.Entities.Models.hrSchema.EmployeeGratuity;
+using EmployeePF = Banyan.Entities.Models.hrSchema.EmployeePF;
+using EmployeeRoles = Banyan.Entities.Models.lnSchema.EmployeeRoles;
+using EmployeeSalary = Banyan.Entities.Models.hrSchema.EmployeeSalary;
+using EventAccountCode = Banyan.Entities.Models.finSchema.EventAccountCode;
+using EventLines = Banyan.Entities.Models.finSchema.EventLines;
+using EventLog = Banyan.Entities.Models.coreSchema.EventLog;
+using Events = Banyan.Entities.Models.finSchema.Events;
+using EventTypes = Banyan.Entities.Models.finSchema.EventTypes;
+using Frequency = Banyan.Entities.Models.accSchema.Frequency;
+using GradeBand = Banyan.Entities.Models.hrSchema.GradeBand;
+using GuaranteeType = Banyan.Entities.Models.prodSchema.GuaranteeType;
+using ID = Banyan.Entities.Models.coreSchema.ID;
+using IndividualDetails = Banyan.Entities.Models.clSchema.IndividualDetails;
+using InstitutionDetails = Banyan.Entities.Models.clSchema.InstitutionDetails;
+using InsurancePolicy = Banyan.Entities.Models.prodSchema.InsurancePolicy;
+using JobGrade = Banyan.Entities.Models.hrSchema.JobGrade;
+using JobStatus = Banyan.Entities.Models.hrSchema.JobStatus;
+using Jobtype = Banyan.Entities.Models.hrSchema.Jobtype;
+using JointAccount = Banyan.Entities.Models.prodSchema.JointAccount;
+using JointAccounts = Banyan.Entities.Models.savSchema.JointAccounts;
+using Journal = Banyan.Entities.Models.accSchema.Journal;
+using JournalLines = Banyan.Entities.Models.accSchema.JournalLines;
+using JournalLineSubLedger = Banyan.Entities.Models.accSchema.JournalLineSubLedger;
+using JournalType = Banyan.Entities.Models.accSchema.JournalType;
+using LoanAccounts = Banyan.Entities.Models.lnSchema.LoanAccounts;
+using LoanAgeWiseLimit = Banyan.Entities.Models.prodSchema.LoanAgeWiseLimit;
+using LoanClass = Banyan.Entities.Models.lnSchema.LoanClass;
+using LoanExternalGuarantorPolicy = Banyan.Entities.Models.prodSchema.LoanExternalGuarantorPolicy;
+using LoanProductEligibleGuaranteeType = Banyan.Entities.Models.prodSchema.LoanProductEligibleGuaranteeType;
+using LoanProducts = Banyan.Entities.Models.prodSchema.LoanProducts;
+using LoanProductSlabs = Banyan.Entities.Models.prodSchema.LoanProductSlabs;
+using LoanProductType = Banyan.Entities.Models.prodSchema.LoanProductType;
+using LoanPurposes = Banyan.Entities.Models.lnSchema.LoanPurposes;
+using Mauza = Banyan.Entities.Models.adSchema.Mauza;
+using MemberInfo = Banyan.Entities.Models.memSchema.MemberInfo;
+using MFS = Banyan.Entities.Models.coreSchema.MFS;
+using Modules = Banyan.Entities.Models.coreSchema.Modules;
+using Nominee = Banyan.Entities.Models.prodSchema.Nominee;
+using NonCumulativeFixedDepositProducts = Banyan.Entities.Models.prodSchema.NonCumulativeFixedDepositProducts;
+using PauraShavaArea = Banyan.Entities.Models.adSchema.PauraShavaArea;
+using PaymentMethods = Banyan.Entities.Models.finSchema.PaymentMethods;
+using Periods = Banyan.Entities.Models.accSchema.Periods;
+using Policy = Banyan.Entities.Models.coreSchema.Policy;
+using PolicyType = Banyan.Entities.Models.coreSchema.PolicyType;
+using Privilege = Banyan.Entities.Models.secSchema.Privilege;
+using ProductEligibleClientType = Banyan.Entities.Models.prodSchema.ProductEligibleClientType;
+using Products = Banyan.Entities.Models.prodSchema.Products;
+using ProductType = Banyan.Entities.Models.prodSchema.ProductType;
+using Profession = Banyan.Entities.Models.clSchema.Profession;
+using Projects = Banyan.Entities.Models.coreSchema.Projects;
+using ProjectType = Banyan.Entities.Models.coreSchema.ProjectType;
+using RecurringDepositProducts = Banyan.Entities.Models.prodSchema.RecurringDepositProducts;
+using Relation = Banyan.Entities.Models.coreSchema.Relation;
+using Role = Banyan.Entities.Models.secSchema.Role;
+using RolePrivilege = Banyan.Entities.Models.secSchema.RolePrivilege;
+using Roles = Banyan.Entities.Models.lnSchema.Roles;
+using SavingsAccounts = Banyan.Entities.Models.savSchema.SavingsAccounts;
+using SavingsAccountTransactionType = Banyan.Entities.Models.finSchema.SavingsAccountTransactionType;
+using SavingsApplication = Banyan.Entities.Models.savSchema.SavingsApplication;
+using SavingsProducts = Banyan.Entities.Models.prodSchema.SavingsProducts;
+using SavingsProductType = Banyan.Entities.Models.prodSchema.SavingsProductType;
+using SavingsWithdrawal = Banyan.Entities.Models.finSchema.SavingsWithdrawal;
+using SubLedger = Banyan.Entities.Models.accSchema.SubLedger;
+using SubLedgerType = Banyan.Entities.Models.accSchema.SubLedgerType;
+using SubscriptionType = Banyan.Entities.Models.clSchema.SubscriptionType;
+using SystemControl = Banyan.Entities.Models.coreSchema.SystemControl;
+using Transactions = Banyan.Entities.Models.finSchema.Transactions;
+using TransactionsBankInfo = Banyan.Entities.Models.finSchema.TransactionsBankInfo;
+using TransactionStatus = Banyan.Entities.Models.finSchema.TransactionStatus;
+using TransactionType = Banyan.Entities.Models.finSchema.TransactionType;
+using TrialBalance = Banyan.Entities.Models.accSchema.TrialBalance;
+using Union = Banyan.Entities.Models.adSchema.Union;
+using Upazila = Banyan.Entities.Models.adSchema.Upazila;
+using Users = Banyan.Entities.Models.secSchema.Users;
+using Village = Banyan.Entities.Models.adSchema.Village;
+using Village2 = Banyan.Entities.Models.adSchema.Village2;
 
-namespace Banyan.Data.Models;
+namespace Banyan.Entities.Models;
 
 public partial class BanyanFinContext : DbContext
 {
@@ -28,230 +135,243 @@ public partial class BanyanFinContext : DbContext
     {
     }
 
-    public virtual DbSet<AccountStatus> AccountStatus { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.AccountStatus> AccountStatus { get; set; }
 
-    public virtual DbSet<AddressBook> AddressBook { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.adSchema.AddressBook> AddressBook { get; set; }
 
-    public virtual DbSet<ApplicationComments> ApplicationComments { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.ApplicationComments> ApplicationComments { get; set; }
 
-    public virtual DbSet<ApplicationStatus> ApplicationStatus { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.ApplicationStatus> ApplicationStatus { get; set; }
 
-    public virtual DbSet<Applications> Applications { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.Applications> Applications { get; set; }
 
-    public virtual DbSet<Banks> Banks { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.Banks> Banks { get; set; }
 
-    public virtual DbSet<CashDenominations> CashDenominations { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.CashDenominations> CashDenominations { get; set; }
 
-    public virtual DbSet<ChartOfAccounts> ChartOfAccounts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.ChartOfAccounts> ChartOfAccounts { get; set; }
 
-    public virtual DbSet<ChequeBooks> ChequeBooks { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.chqSchema.ChequeBooks> ChequeBooks { get; set; }
 
-    public virtual DbSet<ChequeStatus> ChequeStatus { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.chqSchema.Cheques> Cheques { get; set; }
 
-    public virtual DbSet<Client> Client { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.clSchema.Client> Client { get; set; }
 
-    public virtual DbSet<ClientAccountTransaction> ClientAccountTransaction { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.ClientAccountInterestAccrual> ClientAccountInterestAccrual { get; set; }
 
-    public virtual DbSet<ClientAccountTransactionLoan> ClientAccountTransactionLoan { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.ClientAccountTransaction> ClientAccountTransaction { get; set; }
 
-    public virtual DbSet<ClientAccounts> ClientAccounts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.ClientAccountTransactionLoan> ClientAccountTransactionLoan { get; set; }
 
-    public virtual DbSet<ClientStatus> ClientStatus { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.clSchema.ClientAccounts> ClientAccounts { get; set; }
 
-    public virtual DbSet<CollectionSlipLines> CollectionSlipLines { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.clSchema.ClientStatus> ClientStatus { get; set; }
 
-    public virtual DbSet<CollectionSlips> CollectionSlips { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.CollectionSlipLines> CollectionSlipLines { get; set; }
 
-    public virtual DbSet<Country> Country { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.CollectionSlips> CollectionSlips { get; set; }
 
-    public virtual DbSet<CumulativeFixedDepositProducts> CumulativeFixedDepositProducts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.adSchema.Country> Country { get; set; }
 
-    public virtual DbSet<Department> Department { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.CumulativeFixedDepositProducts> CumulativeFixedDepositProducts { get; set; }
 
-    public virtual DbSet<DepositAccount> DepositAccount { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.DailyLedgerBalance> DailyLedgerBalance { get; set; }
 
-    public virtual DbSet<Designation> Designation { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.Department> Department { get; set; }
 
-    public virtual DbSet<Disbursement> Disbursement { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.DepositAccount> DepositAccount { get; set; }
 
-    public virtual DbSet<District> District { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.Designation> Designation { get; set; }
 
-    public virtual DbSet<Division> Division { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.Disbursement> Disbursement { get; set; }
 
-    public virtual DbSet<Employee> Employee { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.adSchema.District> District { get; set; }
 
-    public virtual DbSet<EmployeeGratuity> EmployeeGratuity { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.adSchema.Division> Division { get; set; }
 
-    public virtual DbSet<EmployeePF> EmployeePF { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.Employee> Employee { get; set; }
 
-    public virtual DbSet<EmployeeRoles> EmployeeRoles { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.EmployeeGratuity> EmployeeGratuity { get; set; }
 
-    public virtual DbSet<EmployeeSalary> EmployeeSalary { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.EmployeePF> EmployeePF { get; set; }
 
-    public virtual DbSet<EventAccountCode> EventAccountCode { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.EmployeeRoles> EmployeeRoles { get; set; }
 
-    public virtual DbSet<EventLines> EventLines { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.EmployeeSalary> EmployeeSalary { get; set; }
 
-    public virtual DbSet<EventLog> EventLog { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.EventAccountCode> EventAccountCode { get; set; }
 
-    public virtual DbSet<EventTypes> EventTypes { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.EventLines> EventLines { get; set; }
 
-    public virtual DbSet<Events> Events { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.EventLog> EventLog { get; set; }
 
-    public virtual DbSet<GradeBand> GradeBand { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.EventTypes> EventTypes { get; set; }
 
-    public virtual DbSet<GuaranteeType> GuaranteeType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.Events> Events { get; set; }
 
-    public virtual DbSet<ID> ID { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.Frequency> Frequency { get; set; }
 
-    public virtual DbSet<IndividualDetails> IndividualDetails { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.GradeBand> GradeBand { get; set; }
 
-    public virtual DbSet<InstitutionDetails> InstitutionDetails { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.GuaranteeType> GuaranteeType { get; set; }
 
-    public virtual DbSet<InsurancePolicy> InsurancePolicy { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.ID> ID { get; set; }
 
-    public virtual DbSet<JobGrade> JobGrade { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.clSchema.IndividualDetails> IndividualDetails { get; set; }
 
-    public virtual DbSet<JobStatus> JobStatus { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.clSchema.InstitutionDetails> InstitutionDetails { get; set; }
 
-    public virtual DbSet<Jobtype> Jobtype { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.InsurancePolicy> InsurancePolicy { get; set; }
 
-    public virtual DbSet<JointAccount> JointAccount { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.JobGrade> JobGrade { get; set; }
 
-    public virtual DbSet<JointAccounts> JointAccounts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.JobStatus> JobStatus { get; set; }
 
-    public virtual DbSet<Journal> Journal { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.hrSchema.Jobtype> Jobtype { get; set; }
 
-    public virtual DbSet<JournalLines> JournalLines { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.JointAccount> JointAccount { get; set; }
 
-    public virtual DbSet<JournalSubsidy> JournalSubsidy { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.savSchema.JointAccounts> JointAccounts { get; set; }
 
-    public virtual DbSet<JournalType> JournalType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.Journal> Journal { get; set; }
 
-    public virtual DbSet<LoanAccounts> LoanAccounts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.JournalLineSubLedger> JournalLineSubLedger { get; set; }
 
-    public virtual DbSet<LoanAgeWiseLimit> LoanAgeWiseLimit { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.JournalLines> JournalLines { get; set; }
 
-    public virtual DbSet<LoanClass> LoanClass { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.JournalType> JournalType { get; set; }
 
-    public virtual DbSet<LoanExternalGuarantorPolicy> LoanExternalGuarantorPolicy { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.LoanAccounts> LoanAccounts { get; set; }
 
-    public virtual DbSet<LoanProductEligibleGuaranteeType> LoanProductEligibleGuaranteeType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.LoanAgeWiseLimit> LoanAgeWiseLimit { get; set; }
 
-    public virtual DbSet<LoanProductSlabs> LoanProductSlabs { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.LoanClass> LoanClass { get; set; }
 
-    public virtual DbSet<LoanProductType> LoanProductType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.LoanExternalGuarantorPolicy> LoanExternalGuarantorPolicy { get; set; }
 
-    public virtual DbSet<LoanProducts> LoanProducts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.LoanProductEligibleGuaranteeType> LoanProductEligibleGuaranteeType { get; set; }
 
-    public virtual DbSet<LoanPurposes> LoanPurposes { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.LoanProductSlabs> LoanProductSlabs { get; set; }
 
-    public virtual DbSet<MFS> MFS { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.LoanProductType> LoanProductType { get; set; }
 
-    public virtual DbSet<Mauza> Mauza { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.LoanProducts> LoanProducts { get; set; }
 
-    public virtual DbSet<MemberInfo> MemberInfo { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.LoanPurposes> LoanPurposes { get; set; }
 
-    public virtual DbSet<Modules> Modules { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.MFS> MFS { get; set; }
 
-    public virtual DbSet<Nominee> Nominee { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.adSchema.Mauza> Mauza { get; set; }
 
-    public virtual DbSet<NonCumulativeFixedDepositProducts> NonCumulativeFixedDepositProducts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.memSchema.MemberInfo> MemberInfo { get; set; }
 
-    public virtual DbSet<Parties> Parties { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.Modules> Modules { get; set; }
 
-    public virtual DbSet<PartyType> PartyType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.Nominee> Nominee { get; set; }
 
-    public virtual DbSet<PauraShavaArea> PauraShavaArea { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.NonCumulativeFixedDepositProducts> NonCumulativeFixedDepositProducts { get; set; }
 
-    public virtual DbSet<PaymentMethods> PaymentMethods { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.adSchema.PauraShavaArea> PauraShavaArea { get; set; }
 
-    public virtual DbSet<Periods> Periods { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.PaymentMethods> PaymentMethods { get; set; }
 
-    public virtual DbSet<Policy> Policy { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.Periods> Periods { get; set; }
 
-    public virtual DbSet<PolicyType> PolicyType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.Policy> Policy { get; set; }
 
-    public virtual DbSet<Privilege> Privilege { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.PolicyType> PolicyType { get; set; }
 
-    public virtual DbSet<ProductEligibleClientType> ProductEligibleClientType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.secSchema.Privilege> Privilege { get; set; }
 
-    public virtual DbSet<ProductType> ProductType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.ProductEligibleClientType> ProductEligibleClientType { get; set; }
 
-    public virtual DbSet<Products> Products { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.ProductType> ProductType { get; set; }
 
-    public virtual DbSet<Profession> Profession { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.Products> Products { get; set; }
 
-    public virtual DbSet<ProjectType> ProjectType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.clSchema.Profession> Profession { get; set; }
 
-    public virtual DbSet<Projects> Projects { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.ProjectType> ProjectType { get; set; }
 
-    public virtual DbSet<RecurringDepositProducts> RecurringDepositProducts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.Projects> Projects { get; set; }
 
-    public virtual DbSet<Relation> Relation { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.RecurringDepositProducts> RecurringDepositProducts { get; set; }
 
-    public virtual DbSet<Role> Role { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.Relation> Relation { get; set; }
 
-    public virtual DbSet<RolePrivilege> RolePrivilege { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.secSchema.Role> Role { get; set; }
 
-    public virtual DbSet<Roles> Roles { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.secSchema.RolePrivilege> RolePrivilege { get; set; }
 
-    public virtual DbSet<SavingsAccounts> SavingsAccounts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.lnSchema.Roles> Roles { get; set; }
 
-    public virtual DbSet<SavingsApplication> SavingsApplication { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.SavingsAccountTransactionType> SavingsAccountTransactionType { get; set; }
 
-    public virtual DbSet<SavingsProductType> SavingsProductType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.savSchema.SavingsAccounts> SavingsAccounts { get; set; }
 
-    public virtual DbSet<SavingsProducts> SavingsProducts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.savSchema.SavingsApplication> SavingsApplication { get; set; }
 
-    public virtual DbSet<SubscriptionType> SubscriptionType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.SavingsProductType> SavingsProductType { get; set; }
 
-    public virtual DbSet<SubsidyAccounts> SubsidyAccounts { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.prodSchema.SavingsProducts> SavingsProducts { get; set; }
 
-    public virtual DbSet<SystemControl> SystemControl { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.SavingsWithdrawal> SavingsWithdrawal { get; set; }
 
-    public virtual DbSet<TransactionStatus> TransactionStatus { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.SubLedger> SubLedger { get; set; }
 
-    public virtual DbSet<TransactionType> TransactionType { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.SubLedgerType> SubLedgerType { get; set; }
 
-    public virtual DbSet<TransactionType1> TransactionType1 { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.clSchema.SubscriptionType> SubscriptionType { get; set; }
 
-    public virtual DbSet<Transactions> Transactions { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.coreSchema.SystemControl> SystemControl { get; set; }
 
-    public virtual DbSet<TransactionsBankInfo> TransactionsBankInfo { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.TransactionStatus> TransactionStatus { get; set; }
 
-    public virtual DbSet<TrialBalance> TrialBalance { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.TransactionType> TransactionType { get; set; }
 
-    public virtual DbSet<Union> Union { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.Transactions> Transactions { get; set; }
 
-    public virtual DbSet<Upazila> Upazila { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.finSchema.TransactionsBankInfo> TransactionsBankInfo { get; set; }
 
-    public virtual DbSet<Users> Users { get; set; }
+    public virtual DbSet<Banyan.Entities.Models.accSchema.TrialBalance> TrialBalance { get; set; }
 
-    public virtual DbSet<Village> Village { get; set; }
-    
+    public virtual DbSet<Banyan.Entities.Models.adSchema.Union> Union { get; set; }
+
+    public virtual DbSet<Banyan.Entities.Models.adSchema.Upazila> Upazila { get; set; }
+
+    public virtual DbSet<Banyan.Entities.Models.secSchema.Users> Users { get; set; }
+
+    public virtual DbSet<Banyan.Entities.Models.adSchema.Village> Village { get; set; }
+
+    public virtual DbSet<Banyan.Entities.Models.adSchema.Village2> Village2 { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<AddressBook>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.AccountStatus>(entity =>
+        {
+            entity.ToTable("AccountStatus", "acc", tb => tb.HasComment("Indicates whether a Client's Account (loan, savings, dps etc.) is Active, Dorman, Closed"));
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.AddressBook>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK_Address");
 
             entity.HasOne(d => d.Union).WithMany(p => p.AddressBook).HasConstraintName("FK_AddressBook_Union");
         });
 
-        modelBuilder.Entity<ApplicationComments>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.ApplicationComments>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Applicat__3214EC279975B6EB");
 
             entity.HasOne(d => d.Application).WithMany(p => p.ApplicationComments).HasConstraintName("FK__Applicati__Appli__34FEAF52");
         });
 
-        modelBuilder.Entity<ApplicationStatus>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.ApplicationStatus>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__LoanAppi__3214EC27E32CD945");
         });
 
-        modelBuilder.Entity<Applications>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.Applications>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__LoanAppl__3214EC2757BBDD95");
 
@@ -276,14 +396,23 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__LoanAppli__LoanA__69527C00");
         });
 
-        modelBuilder.Entity<Banks>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.Banks>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Banks__3214EC27C9C03C2A");
         });
 
-        modelBuilder.Entity<ChartOfAccounts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.CashDenominations>(entity =>
         {
-            entity.ToTable("ChartOfAccounts", "acc", tb => tb.HasTrigger("trg_ChartOfAccounts_MaintainLevel"));
+            entity.ToTable("CashDenominations", "acc", tb => tb.HasComment("At day close, count the number of BDT notes like 1,2,5,10,20,50,100,500,1000 in the cash box"));
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.ChartOfAccounts>(entity =>
+        {
+            entity.ToTable("ChartOfAccounts", "acc", tb =>
+                {
+                    tb.HasComment("List of accounts of the organization");
+                    tb.HasTrigger("trg_ChartOfAccounts_MaintainLevel");
+                });
 
             entity.Property(e => e.AccountLevel).HasDefaultValue((byte)1, "DF_ChartOfAccounts_AccountLevel");
             entity.Property(e => e.AllowsDirectPosting).HasDefaultValue(true, "DF_ChartOfAccounts_AllowsDirectPosting");
@@ -293,17 +422,29 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.ParentAccount).WithMany(p => p.InverseParentAccount).HasConstraintName("FK_ChartOfAccounts_Parent");
         });
 
-        modelBuilder.Entity<ChequeBooks>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.chqSchema.ChequeBooks>(entity =>
         {
-            entity.Property(e => e.Status).HasDefaultValue("InStock", "DF_ChequeBooks_Status");
+            entity.HasKey(e => e.ID).HasName("PK__ChequeBo__3214EC27BCE6E304");
+
+            entity.ToTable("ChequeBooks", "chq", tb => tb.HasComment("List of all Chequebooks(In stock/Issued/Lost/Destroyed). This is the inventory of chequebooks. Whenever a book is issued to a client, the book gets updated with the recipient."));
+
+            entity.Property(e => e.Status).HasDefaultValue("Received", "DF_ChequeBooks_Status");
+
+            entity.HasOne(d => d.ClientAccount).WithMany(p => p.ChequeBooks).HasConstraintName("FK__ChequeBoo__Clien__78008E0A");
+
+            entity.HasOne(d => d.IssuedToClientNavigation).WithMany(p => p.ChequeBooks).HasConstraintName("FK__ChequeBoo__Issue__770C69D1");
         });
 
-        modelBuilder.Entity<ChequeStatus>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.chqSchema.Cheques>(entity =>
         {
-            entity.HasKey(e => e.ID).HasName("PK__ChequeSt__3214EC273AFADD8C");
+            entity.HasKey(e => e.ID).HasName("PK__Cheques__3214EC27B0B32048");
+
+            entity.ToTable("Cheques", "chq", tb => tb.HasComment("All the individual cheque leaves. this is the inventory of the all the cheques in store/issued/destroyed/cancelled etc. Whenever a cheque is presented, it gets updated with amount and status"));
+
+            entity.Property(e => e.Status).HasDefaultValue("Unused", "DF__Cheques__Status__19CB9629");
         });
 
-        modelBuilder.Entity<Client>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.clSchema.Client>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Client__3214EC2717FFBAA5");
 
@@ -314,11 +455,22 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.SubscriptionType).WithMany(p => p.Client).HasConstraintName("FK_Client_ClientType");
         });
 
-        modelBuilder.Entity<ClientAccountTransaction>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.ClientAccountInterestAccrual>(entity =>
+        {
+            entity.HasKey(e => e.ID).HasName("PK__AccountC__3214EC278BAA84FA");
+
+            entity.ToTable("ClientAccountInterestAccrual", "fin", tb => tb.HasTrigger("TR_ClientAccountInterestAccrual_Immutable"));
+
+            entity.HasOne(d => d.ClientAccount).WithMany(p => p.ClientAccountInterestAccrual)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__AccountCa__Clien__60E81E88");
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.ClientAccountTransaction>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__ClientAc__3214EC2739DCB1BD");
 
-            entity.Property(e => e.Amount).HasComment("For Loan, this is the Principal amount");
+            entity.Property(e => e.Amount).HasComment("For Loan, this is the Principal amount. For Debit transactions (Withdrawal), the amount will be signed (negative) numbmer (-Amount). For Credit transactions (Deposits), the amount will be unsigned (positive) number (Amount)");
             entity.Property(e => e.BalanceAfter).HasComment("For Loan this is Principal Closing Balance");
             entity.Property(e => e.BalanceBefore).HasComment("For loan, this is Principal Opening Balance");
             entity.Property(e => e.DrCr).IsFixedLength();
@@ -346,7 +498,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__ClientAcc__Trans__31190FD5");
         });
 
-        modelBuilder.Entity<ClientAccountTransactionLoan>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.ClientAccountTransactionLoan>(entity =>
         {
             entity.HasKey(e => e.ClientAccountTransactionID).HasName("PK__LoanColl__3214EC2749C51061");
 
@@ -357,7 +509,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_ClientAccountTransactionLoan_ClientAccountTransaction");
         });
 
-        modelBuilder.Entity<ClientAccounts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.clSchema.ClientAccounts>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__ClientAc__3214EC276D75D40E");
 
@@ -365,6 +517,7 @@ public partial class BanyanFinContext : DbContext
 
             entity.Property(e => e.IsVerified).HasDefaultValue(false, "DF_ClientAccounts_IsVerified");
             entity.Property(e => e.LastClientAccountTransactionID).HasComment("This only contain Key to the ClientAccountTransaction. Disbursement is not covered here.");
+            entity.Property(e => e.NoOfDaysInterestAccruedForCurrentYear).HasComment("There are 360 days in a Year(30 days * 12 months). This field will keeps track how many days the interest has been calculated for. it progress as the ClientAccountInterestAccrual records calculated interest for number of days. It will continue until it reaches the 360 days where the year ends. it will not generate any more interest for the remaining calendar days. the value resets to 0 once a year is closed.");
             entity.Property(e => e.OpeningDate).HasComment("For Loan, First Disbursement Date is the opening date");
 
             entity.HasOne(d => d.AccountStatus).WithMany(p => p.ClientAccounts)
@@ -376,12 +529,12 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__ClientAcc__Clien__02A839AF");
         });
 
-        modelBuilder.Entity<ClientStatus>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.clSchema.ClientStatus>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__MemberSt__3214EC27529D0A5A");
         });
 
-        modelBuilder.Entity<CollectionSlipLines>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.CollectionSlipLines>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Collecti__3214EC27F58A5932");
 
@@ -394,14 +547,13 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.EventLine).WithMany(p => p.CollectionSlipLines).HasConstraintName("FK_CollectionSlipLines_EventPostingRuleLines");
         });
 
-        modelBuilder.Entity<CollectionSlips>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.CollectionSlips>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Collecti__3214EC2766130AA4");
 
             entity.Property(e => e.CollectionDate).HasComment("Business Date/ Accounting Date");
 
-            entity.HasOne(d => d.Bank).WithMany(p => p.CollectionSlips)
-                .HasConstraintName("FK_CollectionSlipMaster_Banks");
+            entity.HasOne(d => d.Bank).WithMany(p => p.CollectionSlips).HasConstraintName("FK_CollectionSlipMaster_Banks");
 
             entity.HasOne(d => d.Client).WithMany(p => p.CollectionSlips)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -416,14 +568,14 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_CollectionSlips_TransactionStatus");
         });
 
-        modelBuilder.Entity<Country>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.Country>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.HR_Code).IsFixedLength();
             entity.Property(e => e.ISO2).IsFixedLength();
         });
 
-        modelBuilder.Entity<CumulativeFixedDepositProducts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.CumulativeFixedDepositProducts>(entity =>
         {
             entity.HasKey(e => e.ProductID).HasName("PK__Cumulati__B40CC6EDC0520D81");
 
@@ -434,14 +586,35 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_CumulativeFixedDepositProducts_Products");
         });
 
-        modelBuilder.Entity<Department>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.DailyLedgerBalance>(entity =>
+        {
+            entity.ToTable("DailyLedgerBalance", "acc", tb =>
+                {
+                    tb.HasComment("Balances are signed Debit - Credit for every account, whatever its normal balance(Dr/Cr). That makes roll-ups plain sums, and the whole table nets to zero for any date. Reports flip the sign for display using NormalBalance, the same way the reconciliation view does.\\nOnly postable accounts get rows. \\nThe key is (BalanceDate, AccountID). It’s append-only in date order, so no page splits.");
+                    tb.HasTrigger("TR_DailyLedgerBalance_AppendOnly");
+                });
+
+            entity.Property(e => e.BusinessDate).HasComment("Closed Business Date.");
+            entity.Property(e => e.CoaID).HasComment("Postable accounts only. ");
+            entity.Property(e => e.ClosingBalance)
+                .HasComputedColumnSql("(([OpeningBalance]+[DebitTotal])-[CreditTotal])", true)
+                .HasComment("ClosingBalance is computed. A row can’t disagree with itself, and Day Close never has to maintain a fourth number.");
+            entity.Property(e => e.OpeningBalance).HasComment("Previous closing; Debit - Credit. ");
+            entity.Property(e => e.SetDate).HasDefaultValueSql("(getdate())", "DF_DailyLedgerBalance_SetDate");
+
+            entity.HasOne(d => d.Coa).WithMany(p => p.DailyLedgerBalance)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_DailyLedgerBalance_Account");
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.Department>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Departme__3214EC27BD3F85E8");
 
             entity.Property(e => e.ID).ValueGeneratedOnAdd();
         });
 
-        modelBuilder.Entity<DepositAccount>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.DepositAccount>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__DepositA__3214EC27F0048278");
 
@@ -456,23 +629,27 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_DepositAccount_Products");
         });
 
-        modelBuilder.Entity<Designation>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.Designation>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedOnAdd();
         });
 
-        modelBuilder.Entity<Disbursement>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.Disbursement>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Disburse__3214EC27589C0B4D");
 
             entity.HasOne(d => d.Journal).WithMany(p => p.Disbursement).HasConstraintName("FK_Disbursement_JournalEntries");
 
-            entity.HasOne(d => d.LoanAccount).WithMany(p => p.Disbursement).HasConstraintName("FK__Disbursem__LoanA__66F53242");
+            entity.HasOne(d => d.LoanAccount).WithMany(p => p.Disbursement)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__Disbursem__LoanA__66F53242");
 
-            entity.HasOne(d => d.Transaction).WithMany(p => p.Disbursement).HasConstraintName("FK_Disbursement_Transactions");
+            entity.HasOne(d => d.Transaction).WithMany(p => p.Disbursement)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Disbursement_Transactions");
         });
 
-        modelBuilder.Entity<District>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.District>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.Account_DistrictID).IsFixedLength();
@@ -484,7 +661,7 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.Division).WithMany(p => p.District).HasConstraintName("FK_District_Division");
         });
 
-        modelBuilder.Entity<Division>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.Division>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.DivisionCode).IsFixedLength();
@@ -493,7 +670,7 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.Country).WithMany(p => p.Division).HasConstraintName("FK_Division_Country");
         });
 
-        modelBuilder.Entity<Employee>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.Employee>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Employee__3214EC27624E9F9E");
 
@@ -520,14 +697,12 @@ public partial class BanyanFinContext : DbContext
 
             entity.HasOne(d => d.Manager).WithMany(p => p.InverseManager).HasConstraintName("FK_Employee_Manager");
 
-            entity.HasOne(d => d.PermanentAddress).WithMany(p => p.EmployeePermanentAddress)
-                .HasConstraintName("FK_Employee_AddressBook1");
+            entity.HasOne(d => d.PermanentAddress).WithMany(p => p.EmployeePermanentAddress).HasConstraintName("FK_Employee_AddressBook1");
 
-            entity.HasOne(d => d.PresentAddress).WithMany(p => p.EmployeePresentAddress)
-                .HasConstraintName("FK_Employee_AddressBook");
+            entity.HasOne(d => d.PresentAddress).WithMany(p => p.EmployeePresentAddress).HasConstraintName("FK_Employee_AddressBook");
         });
 
-        modelBuilder.Entity<EmployeeGratuity>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.EmployeeGratuity>(entity =>
         {
             entity.HasKey(e => e.EmployeeID).HasName("PK__Employee__7AD04FF1A0C3C19F");
 
@@ -539,7 +714,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_EmployeeGratuity_Employee");
         });
 
-        modelBuilder.Entity<EmployeePF>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.EmployeePF>(entity =>
         {
             entity.HasKey(e => e.EmployeeID).HasName("PK__Employee__7AD04FF188BACA12");
 
@@ -551,7 +726,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_EmployeePF_Employee");
         });
 
-        modelBuilder.Entity<EmployeeRoles>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.EmployeeRoles>(entity =>
         {
             entity.HasKey(e => e.EmployeeID).HasName("PK__Employee__7AD04FF1F483031E");
 
@@ -564,7 +739,7 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.Role).WithMany(p => p.EmployeeRoles).HasConstraintName("FK__EmployeeR__RoleI__322242A7");
         });
 
-        modelBuilder.Entity<EmployeeSalary>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.EmployeeSalary>(entity =>
         {
             entity.Property(e => e.GrossSalary).HasComputedColumnSql("(((([Basic]+[HouseRent])+[Medical])+[Conveyance])+[SpecialAllowances])", false);
 
@@ -573,14 +748,16 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_EmployeeSalary_Employee");
         });
 
-        modelBuilder.Entity<EventAccountCode>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.EventAccountCode>(entity =>
         {
             entity.HasOne(d => d.Coa).WithMany(p => p.EventAccountCode)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_EventAccountCode_ChartOfAccounts");
+
+            entity.HasOne(d => d.SubLedgerType).WithMany(p => p.EventAccountCode).HasConstraintName("FK_EventAccountCode_SubLedgerType");
         });
 
-        modelBuilder.Entity<EventLines>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.EventLines>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__EventPos__3214EC2774C77640");
 
@@ -598,8 +775,7 @@ public partial class BanyanFinContext : DbContext
 
             entity.HasOne(d => d.LoanProductType).WithMany(p => p.EventLines).HasConstraintName("FK_EventPostingRuleLines_LoanProductType");
 
-            entity.HasOne(d => d.ParentCoa).WithMany(p => p.EventLines)
-                .HasConstraintName("FK_EventPostingRuleLines_ChartOfAccounts");
+            entity.HasOne(d => d.ParentCoa).WithMany(p => p.EventLines).HasConstraintName("FK_EventPostingRuleLines_ChartOfAccounts");
 
             entity.HasOne(d => d.Product).WithMany(p => p.EventLines).HasConstraintName("FK_EventPostingRuleLines_Products");
 
@@ -608,19 +784,19 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.SavingsProductType).WithMany(p => p.EventLines).HasConstraintName("FK_EventPostingRuleLines_SavingsProductType");
         });
 
-        modelBuilder.Entity<EventLog>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.EventLog>(entity =>
         {
             entity.HasKey(e => e.LogDate).HasName("PK__EventLog__4E007DF31110E4E3");
         });
 
-        modelBuilder.Entity<EventTypes>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.EventTypes>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Accounti__3214EC2785EE27FC");
 
             entity.ToTable("EventTypes", "fin", tb => tb.HasComment("The catalog of event types, such as cash deposit or loan disbursement."));
         });
 
-        modelBuilder.Entity<Events>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.Events>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Financia__3214EC274081E5B5");
 
@@ -633,27 +809,32 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__Financial__Finan__1BC8ED34");
         });
 
-        modelBuilder.Entity<GradeBand>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.Frequency>(entity =>
+        {
+            entity.HasKey(e => e.ID).HasName("PK__Frequenc__3214EC2726C157AB");
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.GradeBand>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK_GradeType");
         });
 
-        modelBuilder.Entity<GuaranteeType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.GuaranteeType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__LoanGuar__3214EC27A29BC55E");
         });
 
-        modelBuilder.Entity<ID>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.ID>(entity =>
         {
             entity.HasKey(e => e.DomainName).HasName("PK__ID__64C17FF1AE47C749");
 
-            entity.ToTable("ID", "core", tb => tb.HasComment("	/*Rules\r\n	1. Don't use #,@,[,] in the format string\r\n	2. user '\\' before special character if you want to keep it as is\r\n	3. for date part use [d as the prefix and end with d] as postfix. i.e [ddd-MM-yyyyd]\r\n	4. for integer serial number use [i as the prefix and end with i] as postfix i.e [i000000i] for six digit serial number\r\n	*/"));
+            entity.ToTable("ID", "core", tb => tb.HasComment("Rules\\n\r\n1. Don't use #,@,[,] in the format string\\n\r\n2. user '\\' before special character if you want to keep it as is\\n\r\n3. for date part use [d as the prefix and end with d] as postfix. i.e [ddd-MM-yyyyd]\\n\r\n4. for integer serial number use [i as the prefix and end with i] as postfix i.e [i000000i] for six digit serial number\\n\r\n5. [code]= any code supplied by user at generation time. like S=Savings; L=Loan etc.\\n"));
 
             entity.Property(e => e.LastUpdated).HasDefaultValueSql("(sysdatetime())", "DF__ID__LastUpdated__715DB21C");
             entity.Property(e => e.ResetAt).HasDefaultValue("Never", "DF__ID__ResetAt__6F7569AA");
         });
 
-        modelBuilder.Entity<IndividualDetails>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.clSchema.IndividualDetails>(entity =>
         {
             entity.ToTable("IndividualDetails", "cl", tb => tb.HasTrigger("tr_IndividualDetails_Delete"));
 
@@ -674,61 +855,64 @@ public partial class BanyanFinContext : DbContext
 
             entity.HasOne(d => d.MotherClientNoNavigation).WithMany(p => p.InverseMotherClientNoNavigation).HasConstraintName("FK_IndividualDetails_IndividualDetails1");
 
-            entity.HasOne(d => d.PermanentAddress).WithMany(p => p.IndividualDetailsPermanentAddress)
-                .HasConstraintName("FK_IndividualDetails_AddressBook1");
+            entity.HasOne(d => d.PermanentAddress).WithMany(p => p.IndividualDetailsPermanentAddress).HasConstraintName("FK_IndividualDetails_AddressBook1");
 
-            entity.HasOne(d => d.PresentAddress).WithMany(p => p.IndividualDetailsPresentAddress)
-                .HasConstraintName("FK_IndividualDetails_AddressBook");
+            entity.HasOne(d => d.PresentAddress).WithMany(p => p.IndividualDetailsPresentAddress).HasConstraintName("FK_IndividualDetails_AddressBook");
 
             entity.HasOne(d => d.Profession).WithMany(p => p.IndividualDetails).HasConstraintName("FK_IndividualDetails_Profession");
 
             entity.HasOne(d => d.SpouseClientNoNavigation).WithMany(p => p.InverseSpouseClientNoNavigation).HasConstraintName("FK_IndividualDetails_IndividualDetails2");
         });
 
-        modelBuilder.Entity<InstitutionDetails>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.clSchema.InstitutionDetails>(entity =>
         {
             entity.ToTable("InstitutionDetails", "cl", tb => tb.HasTrigger("tr_InstitutionDetails_Delete"));
 
             entity.Property(e => e.ClientID).ValueGeneratedNever();
 
-            entity.HasOne(d => d.Address).WithMany(p => p.InstitutionDetails)
-                .HasConstraintName("FK_InstitutionDetails_AddressBook");
+            entity.HasOne(d => d.Address).WithMany(p => p.InstitutionDetails).HasConstraintName("FK_InstitutionDetails_AddressBook");
 
             entity.HasOne(d => d.Client).WithOne(p => p.InstitutionDetails)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_InstitutionDetails_Client");
         });
 
-        modelBuilder.Entity<InsurancePolicy>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.InsurancePolicy>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Insuranc__3214EC273C803BF3");
         });
 
-        modelBuilder.Entity<JobGrade>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.JobGrade>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__JobGrade__3214EC27CC283919");
 
             entity.HasOne(d => d.GradeBand).WithMany(p => p.JobGrade).HasConstraintName("FK_JobGrade_GradeBand");
         });
 
-        modelBuilder.Entity<JobStatus>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.JobStatus>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__JobStatu__3214EC2732E21237");
         });
 
-        modelBuilder.Entity<Jobtype>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.hrSchema.Jobtype>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Jobtype__3214EC273FCD938B");
         });
 
-        modelBuilder.Entity<JointAccount>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.JointAccount>(entity =>
         {
             entity.HasOne(d => d.Product).WithMany().HasConstraintName("FK_JointAccount_Products");
         });
 
-        modelBuilder.Entity<Journal>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.Journal>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK_JournalEntries");
+
+            entity.ToTable("Journal", "acc", tb =>
+                {
+                    tb.HasComment("Journal Entry Header");
+                    tb.HasTrigger("TR_Journal_Immutable");
+                });
 
             entity.HasOne(d => d.JournalType).WithMany(p => p.Journal)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -738,16 +922,30 @@ public partial class BanyanFinContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Journal_Modules");
 
-            entity.HasOne(d => d.Transaction).WithMany(p => p.Journal)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Journal_Transactions");
+            entity.HasOne(d => d.Transaction).WithMany(p => p.Journal).HasConstraintName("FK_Journal_Transactions");
         });
 
-        modelBuilder.Entity<JournalLines>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.JournalLineSubLedger>(entity =>
+        {
+            entity.ToTable("JournalLineSubLedger", "acc", tb => tb.HasTrigger("TR_JournalLineSubLedger_Immutable"));
+
+            entity.HasOne(d => d.SubLedger).WithMany(p => p.JournalLineSubLedger)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JournalLineSubLedger_SubLedger");
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.JournalLines>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK_JournalEntryLines");
 
-            entity.ToTable("JournalLines", "acc", tb => tb.HasTrigger("trg_EnforceDoubleEntry"));
+            entity.ToTable("JournalLines", "acc", tb =>
+                {
+                    tb.HasComment("Journal - account entries");
+                    tb.HasTrigger("TR_JournalLines_Immutable");
+                    tb.HasTrigger("trg_EnforceDoubleEntry");
+                });
+
+            entity.Property(e => e.HasSubLedger).HasComment("This indicates whether this line have entries in acc.JournalLineSubLedger or not");
 
             entity.HasOne(d => d.Coa).WithMany(p => p.JournalLines)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -760,23 +958,12 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.SourceModule).WithMany(p => p.JournalLines).HasConstraintName("FK_JournalLines_Modules");
         });
 
-        modelBuilder.Entity<JournalSubsidy>(entity =>
-        {
-            entity.HasOne(d => d.JournalLine).WithMany()
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_JournalSubsidy_JournalLines");
-
-            entity.HasOne(d => d.SubsidyAccount).WithMany()
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__JournalSu__Subsi__259C7031");
-        });
-
-        modelBuilder.Entity<JournalType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.JournalType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__JournalT__3214EC27EB59111B");
         });
 
-        modelBuilder.Entity<LoanAccounts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.LoanAccounts>(entity =>
         {
             entity.HasKey(e => e.ClientAccountID).HasName("PK__LoanAcco__3214EC2791576E99");
 
@@ -792,7 +979,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__LoanAccou__LoanP__6418C597");
         });
 
-        modelBuilder.Entity<LoanAgeWiseLimit>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.LoanAgeWiseLimit>(entity =>
         {
             entity.HasKey(e => new { e.LoanProductID, e.AgeFrom }).HasName("PK__LoanAgeW__23E61C91C4FD8775");
 
@@ -801,12 +988,12 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_LoanAgeWiseLimit_LoanProducts");
         });
 
-        modelBuilder.Entity<LoanClass>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.LoanClass>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__LoanClas__3214EC27316B1A27");
         });
 
-        modelBuilder.Entity<LoanExternalGuarantorPolicy>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.LoanExternalGuarantorPolicy>(entity =>
         {
             entity.HasKey(e => new { e.LoanProductID, e.MaxLoanAmount }).HasName("PK__External__DF375A0BD4F2B53D");
 
@@ -815,7 +1002,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_LoanExternalGuarantorPolicy_LoanProducts");
         });
 
-        modelBuilder.Entity<LoanProductEligibleGuaranteeType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.LoanProductEligibleGuaranteeType>(entity =>
         {
             entity.HasKey(e => new { e.LoanProductID, e.GuaranteeTypeID }).HasName("PK__LoanProd__F0BDFC4365428C4C");
 
@@ -828,7 +1015,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_LoanProductEligibleGuaranteeType_LoanProducts");
         });
 
-        modelBuilder.Entity<LoanProductSlabs>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.LoanProductSlabs>(entity =>
         {
             entity.HasKey(e => new { e.LoanProductID, e.SlabNo }).HasName("PK__LoanProd__0FA1A8D164917321");
 
@@ -839,14 +1026,14 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_LoanProductSlabs_LoanProducts");
         });
 
-        modelBuilder.Entity<LoanProductType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.LoanProductType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__LoanProd__3214EC27BEBF48CB");
 
             entity.HasOne(d => d.ProductType).WithMany(p => p.LoanProductType).HasConstraintName("FK_LoanProductType_ProductType");
         });
 
-        modelBuilder.Entity<LoanProducts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.LoanProducts>(entity =>
         {
             entity.HasKey(e => e.ProductID).HasName("PK__LoanProd__B40CC6ED4377E9EE");
 
@@ -871,12 +1058,12 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_LoanProducts_Products");
         });
 
-        modelBuilder.Entity<LoanPurposes>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.LoanPurposes>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__LoanPurp__3214EC27B89CE883");
         });
 
-        modelBuilder.Entity<Mauza>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.Mauza>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.DistrictCode).IsFixedLength();
@@ -889,7 +1076,7 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.Union).WithMany(p => p.Mauza).HasConstraintName("FK_Mauza_Union");
         });
 
-        modelBuilder.Entity<MemberInfo>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.memSchema.MemberInfo>(entity =>
         {
             entity.ToTable("MemberInfo", "mem", tb => tb.HasTrigger("tr_MemberInfo_StatusHistory"));
 
@@ -910,17 +1097,17 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.SpouseMemNoNavigation).WithMany(p => p.InverseSpouseMemNoNavigation).HasConstraintName("FK_MemberInfo_MemberInfo2");
         });
 
-        modelBuilder.Entity<Modules>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.Modules>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Modules__3214EC2720EE5BA6");
         });
 
-        modelBuilder.Entity<Nominee>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.Nominee>(entity =>
         {
             entity.Property(e => e.NomineeID).ValueGeneratedNever();
         });
 
-        modelBuilder.Entity<NonCumulativeFixedDepositProducts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.NonCumulativeFixedDepositProducts>(entity =>
         {
             entity.HasKey(e => e.ProductID).HasName("PK__NonCumul__B40CC6ED2516C67D");
 
@@ -931,24 +1118,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_NonCumulativeFixedDepositProducts_Products");
         });
 
-        modelBuilder.Entity<Parties>(entity =>
-        {
-            entity.HasKey(e => e.ID).HasName("PK__Parties__3214EC271CA31F35");
-
-            entity.HasOne(d => d.Address).WithMany(p => p.Parties)
-                .HasConstraintName("FK__Parties__Address__6ABBA185");
-
-            entity.HasOne(d => d.PartyType).WithMany(p => p.Parties)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Parties__PartyTy__69C77D4C");
-        });
-
-        modelBuilder.Entity<PartyType>(entity =>
-        {
-            entity.HasKey(e => e.ID).HasName("PK__PartyTyp__3214EC27ECD21901");
-        });
-
-        modelBuilder.Entity<PauraShavaArea>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.PauraShavaArea>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.DistrictCode).IsFixedLength();
@@ -959,21 +1129,22 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.Upazila).WithMany(p => p.PauraShavaArea).HasConstraintName("FK_PauraShavaArea_Upazila");
         });
 
-        modelBuilder.Entity<PaymentMethods>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.PaymentMethods>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__PaymentM__3214EC27748A36FD");
         });
 
-        modelBuilder.Entity<Periods>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.Periods>(entity =>
         {
             entity.HasIndex(e => e.PeriodType, "UX_Periods_OneOpenDayAtATime")
                 .IsUnique()
                 .HasFilter("([PeriodType]='Day' AND [IsLocked]=(0))");
 
+            entity.Property(e => e.IsLocked).HasComment("At the end of DayClose, the period will be locked. No transaction can happen with locked period. A new period opens with Unlocked state");
             entity.Property(e => e.OpenedDate).HasDefaultValueSql("(sysutcdatetime())", "DF_Periods_OpenedAtUtc");
         });
 
-        modelBuilder.Entity<Policy>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.Policy>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Policy__3214EC27E952D26C");
 
@@ -982,19 +1153,19 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.PolicyType).WithMany(p => p.Policy).HasConstraintName("FK_Policy_PolicyType");
         });
 
-        modelBuilder.Entity<PolicyType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.PolicyType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__PolicyTy__3214EC273B3D5CF5");
         });
 
-        modelBuilder.Entity<Privilege>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.secSchema.Privilege>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Privileg__3214EC275FDFEB57");
 
             entity.Property(e => e.ID).ValueGeneratedNever();
         });
 
-        modelBuilder.Entity<ProductEligibleClientType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.ProductEligibleClientType>(entity =>
         {
             entity.HasKey(e => new { e.ProductID, e.ClientTypeID }).HasName("PK_Eligibity");
 
@@ -1011,22 +1182,32 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_ProductEligibleClientType_Products");
         });
 
-        modelBuilder.Entity<ProductType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.ProductType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__ProductT__3214EC279516015F");
         });
 
-        modelBuilder.Entity<Products>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.Products>(entity =>
         {
-            entity.HasOne(d => d.ProductType).WithMany(p => p.Products).HasConstraintName("FK_Products_ProductType");
+            entity.HasOne(d => d.InterestAccrualFrequency).WithMany(p => p.ProductsInterestAccrualFrequency)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Products_Frequency1");
+
+            entity.HasOne(d => d.InterestCalculationFrequency).WithMany(p => p.ProductsInterestCalculationFrequency)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Products_Frequency");
+
+            entity.HasOne(d => d.ProductType).WithMany(p => p.Products)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Products_ProductType");
         });
 
-        modelBuilder.Entity<ProjectType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.ProjectType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__ProjectT__3214EC27A67B62CB");
         });
 
-        modelBuilder.Entity<Projects>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.Projects>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Projects__3214EC27AA8DC677");
 
@@ -1035,7 +1216,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__Projects__Projec__6F8056A2");
         });
 
-        modelBuilder.Entity<RecurringDepositProducts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.RecurringDepositProducts>(entity =>
         {
             entity.Property(e => e.ProductID).ValueGeneratedNever();
             entity.Property(e => e.BonusAmount).HasComment("An amount to be credited in addition to interest if paid within stipulated timeframe each month");
@@ -1048,7 +1229,7 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_RecurringDepositProducts_Products");
         });
 
-        modelBuilder.Entity<RolePrivilege>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.secSchema.RolePrivilege>(entity =>
         {
             entity.HasOne(d => d.Privilege).WithMany(p => p.RolePrivilege)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -1059,12 +1240,19 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK_RolePrivilege_Role");
         });
 
-        modelBuilder.Entity<Roles>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.lnSchema.Roles>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Roles__3214EC27D061DEC8");
         });
 
-        modelBuilder.Entity<SavingsAccounts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.SavingsAccountTransactionType>(entity =>
+        {
+            entity.HasKey(e => e.ID).HasName("PK__SavingsT__3214EC27874FEF4A");
+
+            entity.Property(e => e.DrCr).IsFixedLength();
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.savSchema.SavingsAccounts>(entity =>
         {
             entity.Property(e => e.ClientAccountID).ValueGeneratedNever();
 
@@ -1075,7 +1263,7 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.SavingsProduct).WithMany(p => p.SavingsAccounts).HasConstraintName("FK_SavingsAccounts_SavingsProducts");
         });
 
-        modelBuilder.Entity<SavingsApplication>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.savSchema.SavingsApplication>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__SavingsA__3214EC279B48B72E");
 
@@ -1088,14 +1276,14 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__SavingsAp__Savin__11B57315");
         });
 
-        modelBuilder.Entity<SavingsProductType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.SavingsProductType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__ProductT__3214EC2770676A07");
 
             entity.HasOne(d => d.ProductType).WithMany(p => p.SavingsProductType).HasConstraintName("FK_SavingsProductType_ProductType");
         });
 
-        modelBuilder.Entity<SavingsProducts>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.prodSchema.SavingsProducts>(entity =>
         {
             entity.HasKey(e => e.ProductID).HasName("PK__Products__3214EC2772A7E7DD");
 
@@ -1114,60 +1302,68 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.SavingsProductType).WithMany(p => p.SavingsProducts).HasConstraintName("FK_SavingsProducts_SavingsProductType");
         });
 
-        modelBuilder.Entity<SubscriptionType>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.SavingsWithdrawal>(entity =>
+        {
+            entity.HasKey(e => e.ID).HasName("PK__SavingsW__3214EC272A5D0926");
+
+            entity.HasOne(d => d.Journal).WithMany(p => p.SavingsWithdrawal).HasConstraintName("FK__SavingsWi__Journ__1C3DEE80");
+
+            entity.HasOne(d => d.SavingsAccount).WithMany(p => p.SavingsWithdrawal)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__SavingsWi__Savin__1A55A60E");
+
+            entity.HasOne(d => d.Transaction).WithMany(p => p.SavingsWithdrawal)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__SavingsWi__Trans__1B49CA47");
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.SubLedger>(entity =>
+        {
+            entity.HasKey(e => e.ID).HasName("PK__Parties__3214EC271CA31F35");
+
+            entity.HasOne(d => d.Address).WithMany(p => p.SubLedger).HasConstraintName("FK__Parties__Address__6ABBA185");
+
+            entity.HasOne(d => d.SubLedgerType).WithMany(p => p.SubLedger)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__Parties__PartyTy__69C77D4C");
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.SubLedgerType>(entity =>
+        {
+            entity.HasKey(e => e.ID).HasName("PK__PartyTyp__3214EC27ECD21901");
+        });
+
+        modelBuilder.Entity<Banyan.Entities.Models.clSchema.SubscriptionType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__ClientTy__3214EC27BF749EB4");
         });
 
-        modelBuilder.Entity<SubsidyAccounts>(entity =>
-        {
-            entity.HasKey(e => e.ID).HasName("PK__SubsidyA__3214EC272294A1FF");
-
-            entity.HasOne(d => d.ChartOfAccount).WithMany(p => p.SubsidyAccounts).HasConstraintName("FK__SubsidyAc__Chart__23B427BF");
-        });
-
-        modelBuilder.Entity<SystemControl>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.coreSchema.SystemControl>(entity =>
         {
             entity.Property(e => e.ID).HasDefaultValue((byte)1, "DF__SystemContro__ID__6F556E19");
-            entity.Property(e => e.BusinessDayStatus).HasDefaultValue("OPEN", "DF__SystemCon__Busin__713DB68B");
-            entity.Property(e => e.CurrentBatchNumber).HasDefaultValue(1000L, "DF__SystemCon__Curre__7231DAC4");
-            entity.Property(e => e.IsDayOpen).HasDefaultValue(true, "DF__SystemCon__IsDay__70499252");
         });
 
-        modelBuilder.Entity<TransactionStatus>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.TransactionStatus>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Transact__3214EC270934A86A");
         });
 
-        modelBuilder.Entity<TransactionType>(entity =>
-        {
-            entity.HasKey(e => e.ID).HasName("PK__SavingsT__3214EC27874FEF4A");
-
-            entity.Property(e => e.DrCr).IsFixedLength();
-        });
-
-        modelBuilder.Entity<TransactionType1>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.TransactionType>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Transact__3214EC277AA3A552");
         });
 
-        modelBuilder.Entity<Transactions>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.Transactions>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Transact__3214EC27F8C83AA5");
+
+            entity.Property(e => e.Amount).HasComment("");
 
             entity.HasOne(d => d.ClientAccount).WithMany(p => p.Transactions).HasConstraintName("FK__Transacti__Clien__056F97C1");
 
             entity.HasOne(d => d.Event).WithMany(p => p.Transactions)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__Transacti__Event__02932B16");
-
-            entity.HasOne(d => d.Party).WithMany(p => p.Transactions)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Transactions_Parties");
-
-            entity.HasOne(d => d.PartyType).WithMany(p => p.Transactions)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Transacti__Party__047B7388");
 
             entity.HasOne(d => d.PaymentMethod).WithMany(p => p.Transactions)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -1186,29 +1382,25 @@ public partial class BanyanFinContext : DbContext
                 .HasConstraintName("FK__Transacti__Trans__019F06DD");
         });
 
-        modelBuilder.Entity<TransactionsBankInfo>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.finSchema.TransactionsBankInfo>(entity =>
         {
-            entity.HasKey(e => e.TransactionID).HasName("PK__Transact__55433A4B5B882C7B");
-
             entity.Property(e => e.TransactionID).ValueGeneratedNever();
 
             entity.HasOne(d => d.Bank).WithMany(p => p.TransactionsBankInfo)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Transacti__BankI__0B287117");
-
-            entity.HasOne(d => d.ChequeStatus).WithMany(p => p.TransactionsBankInfo).HasConstraintName("FK__Transacti__Chequ__0C1C9550");
+                .HasConstraintName("FK__Transacti__BankI__1D9C270D");
 
             entity.HasOne(d => d.Transaction).WithOne(p => p.TransactionsBankInfo)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Transacti__Trans__0A344CDE");
+                .HasConstraintName("FK__Transacti__Trans__1CA802D4");
         });
 
-        modelBuilder.Entity<TrialBalance>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.accSchema.TrialBalance>(entity =>
         {
             entity.ToView("TrialBalance", "acc");
         });
 
-        modelBuilder.Entity<Union>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.Union>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.DistrictCode).IsFixedLength();
@@ -1220,7 +1412,7 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.Upazila).WithMany(p => p.Union).HasConstraintName("FK_Union_Upazila");
         });
 
-        modelBuilder.Entity<Upazila>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.Upazila>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.Account_DistrictID).IsFixedLength();
@@ -1239,14 +1431,14 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.District).WithMany(p => p.Upazila).HasConstraintName("FK_Upazila_District");
         });
 
-        modelBuilder.Entity<Users>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.secSchema.Users>(entity =>
         {
             entity.HasKey(e => e.ID).HasName("PK__Users__3214EC27E1007C4D");
 
             entity.Property(e => e.ID).ValueGeneratedNever();
         });
 
-        modelBuilder.Entity<Village>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.Village>(entity =>
         {
             entity.Property(e => e.ID).ValueGeneratedNever();
             entity.Property(e => e.DistrictCode).IsFixedLength();
@@ -1260,7 +1452,7 @@ public partial class BanyanFinContext : DbContext
             entity.HasOne(d => d.Mauza).WithMany(p => p.Village).HasConstraintName("FK_Village_Mauza");
         });
 
-        modelBuilder.Entity<Village2>(entity =>
+        modelBuilder.Entity<Banyan.Entities.Models.adSchema.Village2>(entity =>
         {
             entity.Property(e => e.Id).ValueGeneratedOnAdd();
         });
@@ -1269,8 +1461,5 @@ public partial class BanyanFinContext : DbContext
         OnModelCreatingPartial(modelBuilder);
     }
 
-
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
-
-
 }

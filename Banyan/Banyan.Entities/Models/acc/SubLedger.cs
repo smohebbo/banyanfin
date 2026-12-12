@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -18,15 +19,23 @@ using Banyan.Entities.Models.savSchema;
 using Banyan.Entities.Models.secSchema;
 
 
-namespace Banyan.Entities.Models.coreSchema;
+namespace Banyan.Entities.Models.accSchema;
 
-[Table("PartyType", Schema = "core")]
-public partial class PartyType
+[Table("SubLedger", Schema = "acc")]
+public partial class SubLedger
 {
     [Key]
-    public byte ID { get; set; }
+    public int ID { get; set; }
 
-    [StringLength(20)]
+    public byte SubLedgerTypeID { get; set; }
+
+    [StringLength(50)]
+    [Unicode(false)]
+    public string? SourceTable { get; set; }
+
+    public int? SourceRecordID { get; set; }
+
+    [StringLength(50)]
     [Unicode(false)]
     public string? Name { get; set; }
 
@@ -34,11 +43,18 @@ public partial class PartyType
     [Unicode(false)]
     public string? Description { get; set; }
 
+    public int? AddressID { get; set; }
+
     public bool? IsActive { get; set; }
 
-    [InverseProperty("PartyType")]
-    public virtual ICollection<Parties> Parties { get; set; } = new List<Parties>();
+    [ForeignKey("AddressID")]
+    [InverseProperty("SubLedger")]
+    public virtual AddressBook? Address { get; set; }
 
-    [InverseProperty("PartyType")]
-    public virtual ICollection<Transactions> Transactions { get; set; } = new List<Transactions>();
+    [InverseProperty("SubLedger")]
+    public virtual ICollection<JournalLineSubLedger> JournalLineSubLedger { get; set; } = new List<JournalLineSubLedger>();
+
+    [ForeignKey("SubLedgerTypeID")]
+    [InverseProperty("SubLedger")]
+    public virtual SubLedgerType SubLedgerType { get; set; } = null!;
 }

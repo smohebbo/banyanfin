@@ -34,11 +34,6 @@ body>.container-fluid>.row {
     /* height: calc(100vh - 200px); */
     min-height: 0;
 }
-.min-vh-100 {
-    /* min-height: 100vh!important; */
-}
-
-
 body > .container-fluid > .row > aside {
   height: calc(100vh - 100px);
   min-height: 0;

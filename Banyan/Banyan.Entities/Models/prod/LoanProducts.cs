@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -142,14 +143,14 @@ public partial class LoanProducts
     public decimal? MinShareBalanceRequired { get; set; }
 
     [InverseProperty("LoanProductNavigation")]
-    public virtual ICollection<Banyan.Entities.Models.lnSchema.Applications> Applications { get; set; } = new List<Banyan.Entities.Models.lnSchema.Applications>();
+    public virtual ICollection<Applications> Applications { get; set; } = new List<Applications>();
 
     [ForeignKey("InsurancePolicyID")]
     [InverseProperty("LoanProducts")]
     public virtual InsurancePolicy? InsurancePolicy { get; set; }
 
     [InverseProperty("LoanProduct")]
-    public virtual ICollection<Banyan.Entities.Models.lnSchema.LoanAccounts> LoanAccounts { get; set; } = new List<Banyan.Entities.Models.lnSchema.LoanAccounts>();
+    public virtual ICollection<LoanAccounts> LoanAccounts { get; set; } = new List<LoanAccounts>();
 
     [InverseProperty("LoanProduct")]
     public virtual ICollection<LoanAgeWiseLimit> LoanAgeWiseLimit { get; set; } = new List<LoanAgeWiseLimit>();

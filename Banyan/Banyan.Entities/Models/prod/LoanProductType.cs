@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -41,7 +42,7 @@ public partial class LoanProductType
     public bool? IsActive { get; set; }
 
     [InverseProperty("LoanProductType")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.EventLines> EventLines { get; set; } = new List<Banyan.Entities.Models.finSchema.EventLines>();
+    public virtual ICollection<EventLines> EventLines { get; set; } = new List<EventLines>();
 
     [InverseProperty("LoanProductType")]
     public virtual ICollection<LoanProducts> LoanProducts { get; set; } = new List<LoanProducts>();

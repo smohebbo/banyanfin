@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -18,20 +19,15 @@ using Banyan.Entities.Models.savSchema;
 using Banyan.Entities.Models.secSchema;
 
 
-namespace Banyan.Entities.Models.finSchema;
+namespace Banyan.Entities.Models.accSchema;
 
-[Table("TransactionType", Schema = "fin")]
-[Index("Code", Name = "IX_TransactionType", IsUnique = true)]
-public partial class TransactionType1
+[Table("SubLedgerType", Schema = "acc")]
+public partial class SubLedgerType
 {
     [Key]
     public byte ID { get; set; }
 
-    [StringLength(5)]
-    [Unicode(false)]
-    public string Code { get; set; } = null!;
-
-    [StringLength(30)]
+    [StringLength(20)]
     [Unicode(false)]
     public string? Name { get; set; }
 
@@ -41,6 +37,9 @@ public partial class TransactionType1
 
     public bool? IsActive { get; set; }
 
-    [InverseProperty("TransactionType")]
-    public virtual ICollection<Transactions> Transactions { get; set; } = new List<Transactions>();
+    [InverseProperty("SubLedgerType")]
+    public virtual ICollection<EventAccountCode> EventAccountCode { get; set; } = new List<EventAccountCode>();
+
+    [InverseProperty("SubLedgerType")]
+    public virtual ICollection<SubLedger> SubLedger { get; set; } = new List<SubLedger>();
 }

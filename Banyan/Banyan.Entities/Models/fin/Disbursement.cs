@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -26,31 +27,31 @@ public partial class Disbursement
     [Key]
     public int ID { get; set; }
 
-    public int? LoanAccountID { get; set; }
+    public int LoanAccountID { get; set; }
 
-    public long? TransactionID { get; set; }
+    public long TransactionID { get; set; }
 
-    public DateOnly? DisbursementDate { get; set; }
+    public DateOnly DisbursementDate { get; set; }
 
     [Column(TypeName = "decimal(10, 0)")]
-    public decimal? DisbursementAmount { get; set; }
+    public decimal Amount { get; set; }
 
     public int? JournalID { get; set; }
 
-    public short? UserID { get; set; }
+    public short UserID { get; set; }
 
     [Column(TypeName = "smalldatetime")]
-    public DateTime? SetDate { get; set; }
+    public DateTime SetDate { get; set; }
 
     [ForeignKey("JournalID")]
     [InverseProperty("Disbursement")]
-    public virtual Banyan.Entities.Models.accSchema.Journal? Journal { get; set; }
+    public virtual Journal? Journal { get; set; }
 
     [ForeignKey("LoanAccountID")]
     [InverseProperty("Disbursement")]
-    public virtual Banyan.Entities.Models.lnSchema.LoanAccounts? LoanAccount { get; set; }
+    public virtual LoanAccounts LoanAccount { get; set; } = null!;
 
     [ForeignKey("TransactionID")]
     [InverseProperty("Disbursement")]
-    public virtual Banyan.Entities.Models.finSchema.Transactions? Transaction { get; set; }
+    public virtual Transactions Transaction { get; set; } = null!;
 }

@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -42,10 +43,6 @@ public partial class Transactions
     [Unicode(false)]
     public string? ReferenceNo { get; set; }
 
-    public byte PartyTypeID { get; set; }
-
-    public int PartyID { get; set; }
-
     public int? ClientAccountID { get; set; }
 
     public short? ProjectID { get; set; }
@@ -74,10 +71,10 @@ public partial class Transactions
     public virtual ClientAccounts? ClientAccount { get; set; }
 
     [InverseProperty("Transaction")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<Banyan.Entities.Models.finSchema.ClientAccountTransaction>();
+    public virtual ICollection<ClientAccountTransaction> ClientAccountTransaction { get; set; } = new List<ClientAccountTransaction>();
 
     [InverseProperty("Transaction")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.Disbursement> Disbursement { get; set; } = new List<Banyan.Entities.Models.finSchema.Disbursement>();
+    public virtual ICollection<Disbursement> Disbursement { get; set; } = new List<Disbursement>();
 
     [ForeignKey("EventID")]
     [InverseProperty("Transactions")]
@@ -86,14 +83,6 @@ public partial class Transactions
     [InverseProperty("Transaction")]
     public virtual ICollection<Journal> Journal { get; set; } = new List<Journal>();
 
-    [ForeignKey("PartyID")]
-    [InverseProperty("Transactions")]
-    public virtual Parties Party { get; set; } = null!;
-
-    [ForeignKey("PartyTypeID")]
-    [InverseProperty("Transactions")]
-    public virtual PartyType PartyType { get; set; } = null!;
-
     [ForeignKey("PaymentMethodID")]
     [InverseProperty("Transactions")]
     public virtual PaymentMethods PaymentMethod { get; set; } = null!;
@@ -101,6 +90,9 @@ public partial class Transactions
     [ForeignKey("ProjectID")]
     [InverseProperty("Transactions")]
     public virtual Projects? Project { get; set; }
+
+    [InverseProperty("Transaction")]
+    public virtual ICollection<SavingsWithdrawal> SavingsWithdrawal { get; set; } = new List<SavingsWithdrawal>();
 
     [ForeignKey("SourceModuleID")]
     [InverseProperty("Transactions")]
@@ -112,7 +104,7 @@ public partial class Transactions
 
     [ForeignKey("TransactionTypeID")]
     [InverseProperty("Transactions")]
-    public virtual TransactionType1 TransactionType { get; set; } = null!;
+    public virtual TransactionType TransactionType { get; set; } = null!;
 
     [InverseProperty("Transaction")]
     public virtual TransactionsBankInfo? TransactionsBankInfo { get; set; }

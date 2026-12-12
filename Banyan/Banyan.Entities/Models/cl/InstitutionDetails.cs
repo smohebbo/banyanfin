@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -46,7 +47,7 @@ public partial class InstitutionDetails
 
     [ForeignKey("AddressID")]
     [InverseProperty("InstitutionDetails")]
-    public virtual Banyan.Entities.Models.adSchema.AddressBook? Address { get; set; }
+    public virtual AddressBook? Address { get; set; }
 
     [ForeignKey("ClientID")]
     [InverseProperty("InstitutionDetails")]

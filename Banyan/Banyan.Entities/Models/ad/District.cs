@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -79,7 +80,7 @@ public partial class District
     public virtual Division? Division { get; set; }
 
     [InverseProperty("BirthPlaceDistrict")]
-    public virtual ICollection<Banyan.Entities.Models.clSchema.IndividualDetails> IndividualDetails { get; set; } = new List<Banyan.Entities.Models.clSchema.IndividualDetails>();
+    public virtual ICollection<IndividualDetails> IndividualDetails { get; set; } = new List<IndividualDetails>();
 
     [InverseProperty("District")]
     public virtual ICollection<Upazila> Upazila { get; set; } = new List<Upazila>();

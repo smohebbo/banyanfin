@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,21 +21,22 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.accSchema;
 
+/// <summary>
+/// Journal Entry Header
+/// </summary>
 [Table("Journal", Schema = "acc")]
 public partial class Journal
 {
     [Key]
     public int ID { get; set; }
 
-    public long TransactionID { get; set; }
+    public long? TransactionID { get; set; }
 
     [StringLength(20)]
     [Unicode(false)]
     public string? JournalNo { get; set; }
 
-    public int? PartyID { get; set; }
-
-    public DateOnly AccountingDate { get; set; }
+    public DateOnly BusinessDate { get; set; }
 
     [StringLength(300)]
     public string? Description { get; set; }
@@ -65,7 +67,7 @@ public partial class Journal
     public DateTime? PostedDate { get; set; }
 
     [InverseProperty("Journal")]
-    public virtual ICollection<Banyan.Entities.Models.finSchema.Disbursement> Disbursement { get; set; } = new List<Banyan.Entities.Models.finSchema.Disbursement>();
+    public virtual ICollection<Disbursement> Disbursement { get; set; } = new List<Disbursement>();
 
     [InverseProperty("Journal")]
     public virtual ICollection<JournalLines> JournalLines { get; set; } = new List<JournalLines>();
@@ -74,11 +76,14 @@ public partial class Journal
     [InverseProperty("Journal")]
     public virtual JournalType JournalType { get; set; } = null!;
 
+    [InverseProperty("Journal")]
+    public virtual ICollection<SavingsWithdrawal> SavingsWithdrawal { get; set; } = new List<SavingsWithdrawal>();
+
     [ForeignKey("SourceModuleID")]
     [InverseProperty("Journal")]
     public virtual Modules SourceModule { get; set; } = null!;
 
     [ForeignKey("TransactionID")]
     [InverseProperty("Journal")]
-    public virtual Transactions Transaction { get; set; } = null!;
+    public virtual Transactions? Transaction { get; set; }
 }

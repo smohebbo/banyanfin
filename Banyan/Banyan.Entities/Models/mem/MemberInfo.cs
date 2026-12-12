@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -153,7 +154,7 @@ public partial class MemberInfo
 
     [ForeignKey("MemberStatusID")]
     [InverseProperty("MemberInfo")]
-    public virtual Banyan.Entities.Models.clSchema.ClientStatus? MemberStatus { get; set; }
+    public virtual ClientStatus? MemberStatus { get; set; }
 
     [ForeignKey("MotherMemNo")]
     [InverseProperty("InverseMotherMemNoNavigation")]
@@ -161,7 +162,7 @@ public partial class MemberInfo
 
     [ForeignKey("ProfessionID")]
     [InverseProperty("MemberInfo")]
-    public virtual Banyan.Entities.Models.clSchema.Profession? Profession { get; set; }
+    public virtual Profession? Profession { get; set; }
 
     [ForeignKey("SpouseMemNo")]
     [InverseProperty("InverseSpouseMemNoNavigation")]

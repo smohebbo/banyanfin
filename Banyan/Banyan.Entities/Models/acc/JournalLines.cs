@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,6 +21,9 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.accSchema;
 
+/// <summary>
+/// Journal - account entries
+/// </summary>
 [Table("JournalLines", Schema = "acc")]
 [Index("JournalID", "SlNo", Name = "IX_JournalLines", IsUnique = true)]
 public partial class JournalLines
@@ -50,6 +54,13 @@ public partial class JournalLines
     [StringLength(200)]
     [Unicode(false)]
     public string? Note { get; set; }
+
+    /// <summary>
+    /// This indicates whether this line have entries in acc.JournalLineSubLedger or not
+    /// </summary>
+    public bool HasSubLedger { get; set; }
+
+    public bool DailyLedgerUpdated { get; set; }
 
     [ForeignKey("CoaID")]
     [InverseProperty("JournalLines")]

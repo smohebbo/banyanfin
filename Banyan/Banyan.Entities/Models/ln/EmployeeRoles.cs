@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -34,7 +35,7 @@ public partial class EmployeeRoles
 
     [ForeignKey("EmployeeID")]
     [InverseProperty("EmployeeRoles")]
-    public virtual Banyan.Entities.Models.hrSchema.Employee Employee { get; set; } = null!;
+    public virtual Employee Employee { get; set; } = null!;
 
     [ForeignKey("RoleID")]
     [InverseProperty("EmployeeRoles")]

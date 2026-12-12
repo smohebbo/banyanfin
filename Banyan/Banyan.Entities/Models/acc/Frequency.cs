@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -20,23 +21,23 @@ using Banyan.Entities.Models.secSchema;
 
 namespace Banyan.Entities.Models.accSchema;
 
-[Table("ChequeBooks", Schema = "acc")]
-public partial class ChequeBooks
+[Table("Frequency", Schema = "acc")]
+public partial class Frequency
 {
     [Key]
-    public int ID { get; set; }
+    public byte ID { get; set; }
 
     [StringLength(20)]
     [Unicode(false)]
-    public string StartNumber { get; set; } = null!;
+    public string Name { get; set; } = null!;
 
-    [StringLength(20)]
-    [Unicode(false)]
-    public string EndNumber { get; set; } = null!;
+    public short? IntervalDays { get; set; }
 
-    public DateOnly ReceivedDate { get; set; }
+    public bool IsActive { get; set; }
 
-    [StringLength(20)]
-    [Unicode(false)]
-    public string Status { get; set; } = null!;
+    [InverseProperty("InterestAccrualFrequency")]
+    public virtual ICollection<Products> ProductsInterestAccrualFrequency { get; set; } = new List<Products>();
+
+    [InverseProperty("InterestCalculationFrequency")]
+    public virtual ICollection<Products> ProductsInterestCalculationFrequency { get; set; } = new List<Products>();
 }

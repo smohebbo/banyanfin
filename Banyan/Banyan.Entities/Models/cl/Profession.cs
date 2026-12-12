@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -33,8 +34,8 @@ public partial class Profession
     public bool IsActive { get; set; }
 
     [InverseProperty("Profession")]
-    public virtual ICollection<Banyan.Entities.Models.clSchema.IndividualDetails> IndividualDetails { get; set; } = new List<Banyan.Entities.Models.clSchema.IndividualDetails>();
+    public virtual ICollection<IndividualDetails> IndividualDetails { get; set; } = new List<IndividualDetails>();
 
     [InverseProperty("Profession")]
-    public virtual ICollection<Banyan.Entities.Models.memSchema.MemberInfo> MemberInfo { get; set; } = new List<Banyan.Entities.Models.memSchema.MemberInfo>();
+    public virtual ICollection<MemberInfo> MemberInfo { get; set; } = new List<MemberInfo>();
 }

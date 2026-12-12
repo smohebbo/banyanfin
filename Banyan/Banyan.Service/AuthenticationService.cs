@@ -24,23 +24,24 @@ public sealed class AuthenticationService : IAuthenticationService
         loginViewModel loginViewModel,
         CancellationToken cancellationToken = default)
     {
-        var token = await _authenticationRepository.Authenticate(
+        var authentication = await _authenticationRepository.Authenticate(
             loginViewModel.UserId,
             loginViewModel.Password,
             loginViewModel.SecretKey,
             cancellationToken);
 
-        if (token is not { Length: > 0 })
+        if (authentication is null)
         {
             return null;
         }
 
         return new UserSession
         {
-            ID = 1,
+            ID = authentication.UserId,
             UserId = loginViewModel.UserId,
-            Token = Convert.ToBase64String(token),
+            Token = Convert.ToBase64String(authentication.Token),
             SecretKey = loginViewModel.SecretKey,
+            RoleId = authentication.RoleId,
             RolePrivileges = null
         };
     }

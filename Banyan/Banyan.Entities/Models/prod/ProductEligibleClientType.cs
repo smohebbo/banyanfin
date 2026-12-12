@@ -7,6 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Banyan.Entities.Models.accSchema;
 using Banyan.Entities.Models.adSchema;
+using Banyan.Entities.Models.chqSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.Models.coreSchema;
 using Banyan.Entities.Models.finSchema;
@@ -34,13 +35,13 @@ public partial class ProductEligibleClientType
 
     [ForeignKey("ClientTypeID")]
     [InverseProperty("ProductEligibleClientType")]
-    public virtual Banyan.Entities.Models.clSchema.SubscriptionType ClientType { get; set; } = null!;
+    public virtual SubscriptionType ClientType { get; set; } = null!;
 
     [ForeignKey("ProductID")]
     [InverseProperty("ProductEligibleClientType")]
-    public virtual Banyan.Entities.Models.prodSchema.Products Product { get; set; } = null!;
+    public virtual Products Product { get; set; } = null!;
 
     [ForeignKey("ProductID")]
     [InverseProperty("ProductEligibleClientType")]
-    public virtual Banyan.Entities.Models.prodSchema.SavingsProducts ProductNavigation { get; set; } = null!;
+    public virtual SavingsProducts ProductNavigation { get; set; } = null!;
 }
