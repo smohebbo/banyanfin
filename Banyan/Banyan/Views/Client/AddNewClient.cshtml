@@ -47,16 +47,16 @@
         <div class="card-header bg-white fw-semibold">Basic Information</div>
         <div class="card-body">
             <div class="row g-3">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label asp-for="Client.ClientName" class="form-label" id="clientNameLabel">Client Name</label>
                     <input asp-for="Client.ClientName" class="form-control" maxlength="100" />
                     <span asp-validation-for="Client.ClientName" class="text-danger"></span>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label asp-for="Client.ClientNameBangla" class="form-label">Name in Bangla</label>
                     <input asp-for="Client.ClientNameBangla" class="form-control" maxlength="100" />
                 </div>
-                <div class="col-md-6 individual-field">
+                <div class="col-md-4 individual-field">
                     <label asp-for="Client.ClientLastName" class="form-label">Last Name</label>
                     <input asp-for="Client.ClientLastName" class="form-control" maxlength="50" />
                 </div>
@@ -188,8 +188,8 @@
             <div class="card-header bg-white fw-semibold">Institution Details</div>
             <div class="card-body">
                 <div class="row g-3">
-                    <div class="col-md-6"><label asp-for="Client.InstitutionDetails.SignatoryName1" class="form-label">Signatory Name 1</label><input asp-for="Client.InstitutionDetails.SignatoryName1" class="form-control" maxlength="100" /></div>
-                    <div class="col-md-6"><label asp-for="Client.InstitutionDetails.SignatoryName2" class="form-label">Signatory Name 2</label><input asp-for="Client.InstitutionDetails.SignatoryName2" class="form-control" maxlength="100" /></div>
+                    <div class="col-md-4"><label asp-for="Client.InstitutionDetails.SignatoryName1" class="form-label">Signatory Name 1</label><input asp-for="Client.InstitutionDetails.SignatoryName1" class="form-control" maxlength="100" /></div>
+                    <div class="col-md-4"><label asp-for="Client.InstitutionDetails.SignatoryName2" class="form-label">Signatory Name 2</label><input asp-for="Client.InstitutionDetails.SignatoryName2" class="form-control" maxlength="100" /></div>
                     <div class="col-md-4"><label asp-for="Client.InstitutionDetails.AddressID" class="form-label">Address ID</label><input asp-for="Client.InstitutionDetails.AddressID" type="number" class="form-control" /></div>
                     <div class="col-md-4"><label asp-for="Client.InstitutionDetails.TradelicenseNo" class="form-label">Trade License Number</label><input asp-for="Client.InstitutionDetails.TradelicenseNo" class="form-control" maxlength="50" /></div>
                     <div class="col-md-4"><label asp-for="Client.InstitutionDetails.RegNo" class="form-label">Registration Number</label><input asp-for="Client.InstitutionDetails.RegNo" class="form-control" maxlength="50" /></div>

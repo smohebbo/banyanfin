@@ -25,8 +25,28 @@ html {
   min-height: 100%;
 }
 
-body {
-  /*margin-bottom: 60px;*/
+body > .container-fluid > .row {
+  height: 100%;
+  min-height: 0;
+}
+
+body > .container-fluid > .row > aside {
+  height: calc(100vh - 100px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+body > .container-fluid > .row > aside > nav {
+  height: 100%;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+body > .container-fluid > .row > aside > nav > .overflow-auto {
+  min-height: 0;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
 }
 
 .bangla-text,
