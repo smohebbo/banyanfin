@@ -246,22 +246,46 @@ public sealed class AddressController : Controller
 
     [HttpGet]
     public async Task<IActionResult> Upazilas(int districtId, CancellationToken cancellationToken)
-        => Json(await _addressService.GetUpazilasAsync(districtId, cancellationToken));
+    {
+        if (districtId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var items = await _addressService.GetUpazilasAsync(districtId, cancellationToken);
+        return Json(items.Select(item => new { id = item.ID, name = item.UpazilaName }));
+    }
 
     [HttpGet]
     public async Task<IActionResult> Unions(int upazilaId, CancellationToken cancellationToken)
-        => Json(await _addressService.GetUnionsAsync(upazilaId, cancellationToken));
+    {
+        if (upazilaId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var items = await _addressService.GetUnionsAsync(upazilaId, cancellationToken);
+        return Json(items.Select(item => new { id = item.ID, name = item.UnionName }));
+    }
 
     [HttpGet]
     public async Task<IActionResult> Villages(int unionId, CancellationToken cancellationToken)
-        => Json(await _addressService.GetVillagesAsync(unionId, cancellationToken));
+    {
+        if (unionId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var items = await _addressService.GetVillagesAsync(unionId, cancellationToken);
+        return Json(items.Select(item => new { id = item.ID, name = item.VillageName }));
+    }
 
     private async Task LoadLookupsAsync(AddressFormViewModel model, CancellationToken cancellationToken)
     {
         model.Districts = await _addressService.GetDistrictsAsync(cancellationToken);
-        model.Upazilas = await _addressService.GetUpazilasAsync(model.Address.DistrictID, cancellationToken);
-        model.Unions = await _addressService.GetUnionsAsync(model.Address.UpazilaID, cancellationToken);
-        model.Villages = await _addressService.GetVillagesAsync(model.Address.UnionID, cancellationToken);
+        model.Upazilas = Array.Empty<Banyan.Entities.Models.adSchema.Upazila>();
+        model.Unions = Array.Empty<Banyan.Entities.Models.adSchema.Union>();
+        model.Villages = Array.Empty<Banyan.Entities.Models.adSchema.Village>();
     }
 
     private string NormalizeAddressReturnUrl(string? returnUrl, int? clientId)

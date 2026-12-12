@@ -20,13 +20,19 @@
     </form>
     <a asp-controller="Address" asp-action="AddNewAddress" asp-route-returnUrl="/Address/Index" class="btn btn-primary">+ Add New Address</a>
 </div>
-
+<div>
+    Mohebbo
+</div>
+<div class="bangla-text">
+    বাংলাদেশ একটি সুন্দর দেশ।
+    আমার সোনার বাংলা।
+    আমি তোমায় ভালোবাসি।
+</div>
 <div class="table-responsive">
     <table class="table table-striped table-hover align-middle">
         <thead class="table-light">
             <tr>
                 <th>ID</th>
-                <th>Address</th>
                 <th>Bangla</th>
                 <th>District</th>
                 <th>Mobile</th>
@@ -50,13 +56,7 @@
             {
                 <tr>
                     <td>@address.ID</td>
-                    <td>
-                        @address.AddressLine1
-                        @if (!string.IsNullOrWhiteSpace(address.AddressLine2))
-                        {
-                            <br /><span class="text-muted">@address.AddressLine2</span>
-                        }
-                    </td>
+                    
                     <td lang="bn" dir="ltr">
                         <bdi class="bangla-text">@(address.AddressLine1Bangla ?? "—")</bdi>
                     </td>

@@ -1,9 +1,9 @@
 @font-face {
-  font-family: "Noto Sans Bengali";
-  src: url("/fonts/NotoSansBengali-Regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+    font-family: 'Noto Sans Bengali';
+    src: url('../fonts/NotoSansBengali-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 html {
@@ -29,6 +29,15 @@ body > .container-fluid > .row {
   height: 100%;
   min-height: 0;
 }
+
+body>.container-fluid>.row {
+    /* height: calc(100vh - 200px); */
+    min-height: 0;
+}
+.min-vh-100 {
+    /* min-height: 100vh!important; */
+}
+
 
 body > .container-fluid > .row > aside {
   height: calc(100vh - 100px);
