@@ -1,4 +1,24 @@
-﻿<header class="bg-dark text-white" style="height: 60px;">
+﻿@using System.Text.Json
+@using Banyan.Entities.viewModel
+@{
+    var loginUserId = string.Empty;
+    var serializedSession = Context.Session.GetString("_userSession");
+
+    if (!string.IsNullOrWhiteSpace(serializedSession))
+    {
+        try
+        {
+            var userSession = JsonSerializer.Deserialize<UserSession>(serializedSession);
+            loginUserId = userSession?.UserId?.Trim() ?? string.Empty;
+        }
+        catch (JsonException)
+        {
+            Context.Session.Remove("_userSession");
+        }
+    }
+}
+
+<header class="bg-dark text-white" style="height: 60px;">
     <div class="container-fluid h-100">
         <div class="d-flex align-items-center justify-content-between h-100 px-3">
 
@@ -36,7 +56,7 @@
 
                     @* User Name *@
                     <span class="d-none d-md-inline fw-semibold">
-                        John Doe
+                        @(string.IsNullOrWhiteSpace(loginUserId) ? "User" : loginUserId)
                     </span>
 
                     <span class="dropdown-toggle"></span>

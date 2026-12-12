@@ -1,6 +1,8 @@
 using System.Data;
 using Banyan.Data.Models;
+using Banyan.Entities.Models.adSchema;
 using Banyan.Entities.Models.clSchema;
+using Banyan.Utiltiy;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -9,11 +11,14 @@ namespace Banyan.Repository.Models;
 
 public interface IClientRepository
 {
-    Task<IReadOnlyList<Client_GetResult>> GetAllAsync(
-        byte[] token,
-        string secretKey,
-        int sessionId,
-        CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Client_GetResult>> GetAllAsync(byte[] token, string secretKey, int sessionId, CancellationToken cancellationToken = default);
+    Task<int> AddAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default);
+    Task<bool> UpdateAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default);
+    Task<Client_GetResult?> GetByIdAsync(byte[] token, string secretKey, int clientId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ClientStatus>> GetClientStatusesAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Profession>> GetProfessionsAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<District>> GetDistrictsAsync(CancellationToken cancellationToken = default);
 }
 
 public sealed class ClientRepository : IClientRepository
@@ -91,6 +96,108 @@ public sealed class ClientRepository : IClientRepository
         }
     }
 
+    public async Task<int> AddAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default)
+    {
+        var id = new Banyan.Entities.Models.OutputParameter<int?>();
+        if (client.IsInstitute == true)
+        {
+            await _context.Procedures.ClientInstitution_CreateAsync(token, secretKey, new[] { MapInstitution(client) }, id, cancellationToken: cancellationToken);
+        }
+        else
+        {
+            await _context.Procedures.ClientIndividual_CreateAsync(token, secretKey, new[] { MapIndividual(client) }, id, cancellationToken: cancellationToken);
+        }
+        return id.Value ?? 0;
+    }
+
+    public async Task<bool> UpdateAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default)
+    {
+        if (client.ID <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(client), "A valid client ID is required for update.");
+        }
+
+        if (client.IsInstitute == true)
+        {
+            var results = await _context.Procedures.ClientInstitution_UpdateAsync(token, secretKey, new[] { MapInstitution(client) }, cancellationToken: cancellationToken);
+            return results.Count > 0;
+        }
+
+        var resultsIndividual = await _context.Procedures.ClientIndividual_UpdateAsync(token, secretKey, new[] { MapIndividual(client) }, cancellationToken: cancellationToken);
+        return resultsIndividual.Count > 0;
+    }
+
+    public async Task<Client_GetResult?> GetByIdAsync(byte[] token, string secretKey, int clientId, CancellationToken cancellationToken = default)
+    {
+        var individual = await _context.Procedures.Client_GetAsync(token, secretKey, clientId, isInstitute: false, cancellationToken: cancellationToken);
+        var match = individual.FirstOrDefault(client => client.ID == clientId);
+        if (match is not null)
+        {
+            return match;
+        }
+
+        var institution = await _context.Procedures.Client_GetAsync(token, secretKey, clientId, isInstitute: true, cancellationToken: cancellationToken);
+        return institution.FirstOrDefault(client => client.ID == clientId);
+    }
+
+    public async Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.SubscriptionType.AsNoTracking().Where(item => item.IsActive == true).OrderBy(item => item.Name).ToArrayAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ClientStatus>> GetClientStatusesAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.ClientStatus.AsNoTracking().Where(item => item.IsActive == true).OrderBy(item => item.Name).ToArrayAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Profession>> GetProfessionsAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Profession.AsNoTracking().Where(item => item.IsActive).OrderBy(item => item.Name).ToArrayAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<District>> GetDistrictsAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.District.AsNoTracking().OrderBy(item => item.DistrictName).ToArrayAsync(cancellationToken);
+    }
+
+    private static Banyan.Entities.Models.Individual MapIndividual(Client client)
+    {
+        var details = client.IndividualDetails;
+        return new Banyan.Entities.Models.Individual
+        {
+            ID = client.ID, ClientName = client.ClientName, ClientNameBangla = client.ClientNameBangla,
+            ClientLastName = client.ClientLastName, MobileNo = client.MobileNo, EmailID = client.EmailID,
+            SubscriptionTypeID = client.SubscriptionTypeID, SubscriptionTypeEffectiveDate = client.SubscriptionTypeEffectiveDate,
+            MemberNo = client.MemberNo, IntroducerMemNo = client.IntroducerMemNo, ClientStatusID = client.ClientStatusID,
+            ClientStatusEffectiveDate = client.ClientStatusEffectiveDate, IDIssueDate = client.IDIssueDate, IsVerified = client.IsVerified,
+            FatherName = details?.FatherName, FatherNameBang = details?.FatherNameBang, FatherClientNo = details?.FatherClientNo,
+            MotherName = details?.MotherName, MotherNameBang = details?.MotherNameBang, MotherClientNo = details?.MotherClientNo,
+            SpouseName = details?.SpouseName, SpouseNameBang = details?.SpouseNameBang, SpouseClientNo = details?.SpouseClientNo,
+            ProfessionID = details?.ProfessionID, Gender = details?.Gender, Religion = details?.Religion,
+            MaritalStatus = details?.MaritalStatus, BloodGroup = details?.BloodGroup, DateOfBirth = details?.DateOfBirth,
+            PresentAddressID = details?.PresentAddressID, PermanentAddressID = details?.PermanentAddressID,
+            EmployerName = details?.EmployerName, EmployerAddressID = details?.EmployerAddressID, NID = details?.NID,
+            PassportNo = details?.PassportNo, TIN = details?.TIN, BirthPlaceDistrictID = details?.BirthPlaceDistrictID,
+            EducationalQualification = details?.EducationalQualification, BirthCertificateNo = details?.BirthCertificateNo,
+            GuardianClientIDIfAssociate = details?.GuardianClientIDIfAssociate
+        };
+    }
+
+    private static Banyan.Entities.Models.Institution MapInstitution(Client client)
+    {
+        var details = client.InstitutionDetails;
+        return new Banyan.Entities.Models.Institution
+        {
+            ID = client.ID, ClientName = client.ClientName, ClientNameBangla = client.ClientNameBangla,
+            MobileNo = client.MobileNo, EmailID = client.EmailID, SubscriptionTypeID = client.SubscriptionTypeID,
+            SubscriptionTypeEffectiveDate = client.SubscriptionTypeEffectiveDate, MemberNo = client.MemberNo,
+            IntroducerMemNo = client.IntroducerMemNo, ClientStatusID = client.ClientStatusID,
+            ClientStatusEffectiveDate = client.ClientStatusEffectiveDate, IDIssueDate = client.IDIssueDate,
+            IsVerified = client.IsVerified, SignatoryName1 = details?.SignatoryName1, SignatoryName2 = details?.SignatoryName2,
+            AddressID = details?.AddressID, TradelicenseNo = details?.TradelicenseNo, RegNo = details?.RegNo
+        };
+    }
+
     private static Client_GetResult MapClient(
         SqlDataReader reader,
         IReadOnlyDictionary<string, int> ordinals)
@@ -151,12 +258,7 @@ public sealed class ClientRepository : IClientRepository
         IReadOnlyDictionary<string, int> ordinals,
         string columnName)
     {
-        if (!ordinals.TryGetValue(columnName, out var ordinal) || reader.IsDBNull(ordinal))
-        {
-            throw new InvalidOperationException($"The [cl].[Client_Get] result is missing required column '{columnName}'.");
-        }
-
-        return reader.GetFieldValue<T>(ordinal);
+        return reader.ReadRequired<T>(ordinals, columnName);
     }
 
     private static T? ReadNullable<T>(
@@ -165,9 +267,7 @@ public sealed class ClientRepository : IClientRepository
         string columnName)
         where T : struct
     {
-        return ordinals.TryGetValue(columnName, out var ordinal) && !reader.IsDBNull(ordinal)
-            ? reader.GetFieldValue<T>(ordinal)
-            : null;
+        return reader.ReadNullable<T>(ordinals, columnName);
     }
 
     private static string? ReadNullableString(
@@ -175,9 +275,7 @@ public sealed class ClientRepository : IClientRepository
         IReadOnlyDictionary<string, int> ordinals,
         string columnName)
     {
-        return ordinals.TryGetValue(columnName, out var ordinal) && !reader.IsDBNull(ordinal)
-            ? reader.GetString(ordinal)
-            : null;
+        return reader.ReadNullableString(ordinals, columnName);
     }
 
     private static DateOnly? ReadNullableDate(
@@ -185,8 +283,6 @@ public sealed class ClientRepository : IClientRepository
         IReadOnlyDictionary<string, int> ordinals,
         string columnName)
     {
-        return ordinals.TryGetValue(columnName, out var ordinal) && !reader.IsDBNull(ordinal)
-            ? DateOnly.FromDateTime(reader.GetDateTime(ordinal))
-            : null;
+        return reader.ReadNullableDate(ordinals, columnName);
     }
 }

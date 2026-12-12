@@ -10,6 +10,45 @@ namespace Banyan.Entities.Models
 {
     public partial class Individual
     {
-        
+        public int ID { get; set; }
+        public string? ClientName { get; set; }
+        public string? ClientNameBangla { get; set; }
+        public string? ClientLastName { get; set; }
+        public string? MobileNo { get; set; }
+        public string? EmailID { get; set; }
+        public byte? SubscriptionTypeID { get; set; }
+        public DateOnly? SubscriptionTypeEffectiveDate { get; set; }
+        public int? MemberNo { get; set; }
+        public int? IntroducerMemNo { get; set; }
+        public byte? ClientStatusID { get; set; }
+        public DateOnly? ClientStatusEffectiveDate { get; set; }
+        public DateOnly? IDIssueDate { get; set; }
+        public bool? IsVerified { get; set; }
+        public string? FatherName { get; set; }
+        public string? FatherNameBang { get; set; }
+        public int? FatherClientNo { get; set; }
+        public string? MotherName { get; set; }
+        public string? MotherNameBang { get; set; }
+        public int? MotherClientNo { get; set; }
+        public string? SpouseName { get; set; }
+        public string? SpouseNameBang { get; set; }
+        public int? SpouseClientNo { get; set; }
+        public byte? ProfessionID { get; set; }
+        public string? Gender { get; set; }
+        public string? Religion { get; set; }
+        public string? MaritalStatus { get; set; }
+        public string? BloodGroup { get; set; }
+        public DateTime? DateOfBirth { get; set; }
+        public int? PresentAddressID { get; set; }
+        public int? PermanentAddressID { get; set; }
+        public string? EmployerName { get; set; }
+        public int? EmployerAddressID { get; set; }
+        public string? NID { get; set; }
+        public string? PassportNo { get; set; }
+        public string? TIN { get; set; }
+        public int? BirthPlaceDistrictID { get; set; }
+        public string? EducationalQualification { get; set; }
+        public string? BirthCertificateNo { get; set; }
+        public int? GuardianClientIDIfAssociate { get; set; }
     }
 }

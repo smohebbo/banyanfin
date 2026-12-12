@@ -18,6 +18,9 @@
     <div class="col-auto">
         <button type="submit" class="btn btn-primary">Search</button>
     </div>
+    <div class="col-auto">
+        <a asp-controller="Client" asp-action="AddNewClient" class="btn btn-primary">+ Add New Client</a>
+    </div>
     @if (!string.IsNullOrEmpty(Model.SearchTerm))
     {
         <div class="col-auto">
@@ -26,8 +29,8 @@
     }
 </form>
 
-<div class="table-responsive">
-    <table class="table table-striped table-hover align-middle">
+<div class="table-responsive" style="height: calc(100vh - 290px);">
+    <table class="table table-striped table-hover align-middle" >
         <caption class="visually-hidden">Client directory search results</caption>
         <thead class="table-light">
             <tr>
@@ -103,7 +106,7 @@
                                     Actions
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><span class="dropdown-item disabled" aria-disabled="true">Edit</span></li>
+                                    <li><a class="dropdown-item" asp-controller="Client" asp-action="EditClient" asp-route-id="@client.ID">Edit Client</a></li>
                                     <li><span class="dropdown-item disabled" aria-disabled="true">Details</span></li>
                                     <li><span class="dropdown-item disabled" aria-disabled="true">Address</span></li>
                                     <li><span class="dropdown-item disabled" aria-disabled="true">AddAddress</span></li>
@@ -118,6 +121,4 @@
     </table>
 </div>
 
-<p class="small text-muted mt-3">
-    Client management actions are disabled because corresponding client and address endpoints are not present in this application.
-</p>
+

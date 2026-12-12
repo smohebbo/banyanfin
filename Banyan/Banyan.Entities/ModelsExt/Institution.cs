@@ -10,6 +10,23 @@ namespace Banyan.Entities.Models
 {
     public partial class Institution
     {
-
+        public int ID { get; set; }
+        public string? ClientName { get; set; }
+        public string? ClientNameBangla { get; set; }
+        public string? MobileNo { get; set; }
+        public string? EmailID { get; set; }
+        public byte? SubscriptionTypeID { get; set; }
+        public DateOnly? SubscriptionTypeEffectiveDate { get; set; }
+        public int? MemberNo { get; set; }
+        public int? IntroducerMemNo { get; set; }
+        public byte? ClientStatusID { get; set; }
+        public DateOnly? ClientStatusEffectiveDate { get; set; }
+        public DateOnly? IDIssueDate { get; set; }
+        public bool? IsVerified { get; set; }
+        public string? SignatoryName1 { get; set; }
+        public string? SignatoryName2 { get; set; }
+        public int? AddressID { get; set; }
+        public string? TradelicenseNo { get; set; }
+        public string? RegNo { get; set; }
     }
 }

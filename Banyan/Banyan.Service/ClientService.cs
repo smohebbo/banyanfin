@@ -1,4 +1,5 @@
 using System.Globalization;
+using Banyan.Entities.Models.adSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Repository.Models;
 
@@ -12,6 +13,29 @@ public interface IClientService
         int sessionId,
         string? searchTerm,
         CancellationToken cancellationToken = default);
+
+    Task<int> AddNewClientAsync(
+        byte[] token,
+        string secretKey,
+        Client client,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> UpdateClientAsync(
+        byte[] token,
+        string secretKey,
+        Client client,
+        CancellationToken cancellationToken = default);
+
+    Task<Client_GetResult?> GetByIdAsync(
+        byte[] token,
+        string secretKey,
+        int clientId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ClientStatus>> GetClientStatusesAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Profession>> GetProfessionsAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<District>> GetDistrictsAsync(CancellationToken cancellationToken = default);
 }
 
 public sealed class ClientService : IClientService
@@ -22,6 +46,52 @@ public sealed class ClientService : IClientService
     {
         _clientRepository = clientRepository;
     }
+
+    public async Task<int> AddNewClientAsync(
+        byte[] token,
+        string secretKey,
+        Client client,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateClient(client, requireId: false);
+        return await _clientRepository.AddAsync(token, secretKey, client, cancellationToken);
+    }
+
+    public async Task<bool> UpdateClientAsync(
+        byte[] token,
+        string secretKey,
+        Client client,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateClient(client, requireId: true);
+        return await _clientRepository.UpdateAsync(token, secretKey, client, cancellationToken);
+    }
+
+    public Task<Client_GetResult?> GetByIdAsync(
+        byte[] token,
+        string secretKey,
+        int clientId,
+        CancellationToken cancellationToken = default)
+    {
+        if (clientId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+        }
+
+        return _clientRepository.GetByIdAsync(token, secretKey, clientId, cancellationToken);
+    }
+
+    public Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default)
+        => _clientRepository.GetSubscriptionTypesAsync(cancellationToken);
+
+    public Task<IReadOnlyList<ClientStatus>> GetClientStatusesAsync(CancellationToken cancellationToken = default)
+        => _clientRepository.GetClientStatusesAsync(cancellationToken);
+
+    public Task<IReadOnlyList<Profession>> GetProfessionsAsync(CancellationToken cancellationToken = default)
+        => _clientRepository.GetProfessionsAsync(cancellationToken);
+
+    public Task<IReadOnlyList<District>> GetDistrictsAsync(CancellationToken cancellationToken = default)
+        => _clientRepository.GetDistrictsAsync(cancellationToken);
 
     public async Task<IReadOnlyList<Client_GetResult>> GetClientsAsync(
         byte[] token,
@@ -52,6 +122,25 @@ public sealed class ClientService : IClientService
             .ThenBy(client => client.ClientLastName)
             .ThenBy(client => client.ID)
             .ToArray();
+    }
+
+    private static void ValidateClient(Client client, bool requireId)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        if (requireId && client.ID <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(client.ID), "A valid client ID is required.");
+        }
+
+        if (client.IsInstitute is null)
+        {
+            throw new ArgumentException("The client type is required.", nameof(client));
+        }
+
+        if (string.IsNullOrWhiteSpace(client.ClientName))
+        {
+            throw new ArgumentException("The client name is required.", nameof(client));
+        }
     }
 
     private static bool Matches(Client_GetResult client, string filter)

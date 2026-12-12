@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Banyan.Data\Banyan.Data.csproj" />
+    <ProjectReference Include="..\Banyan.Utiltiy\Banyan.Utiltiy.csproj" />
   </ItemGroup>
 
 </Project>

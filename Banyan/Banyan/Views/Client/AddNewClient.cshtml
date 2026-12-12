@@ -1,0 +1,188 @@
+@model Banyan.Entities.viewModel.ClientFormViewModel
+
+@{
+    var isEdit = Model.Client.ID > 0;
+    ViewData["Title"] = isEdit ? "Edit Client" : "Add New Client";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">@ViewData["Title"]</h1>
+</div>
+
+<form asp-controller="Client" asp-action="@(isEdit ? "EditClient" : "AddNewClient")" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Client.ID" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">Client Type</div>
+        <div class="card-body">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="Client.IsInstitute" value="false" id="clientIndividual" />
+                <label class="form-check-label" for="clientIndividual">Individual</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="Client.IsInstitute" value="true" id="clientInstitution" />
+                <label class="form-check-label" for="clientInstitution">Institution</label>
+            </div>
+            <span asp-validation-for="Client.IsInstitute" class="text-danger d-block"></span>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">Basic Information</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Client.ClientName" class="form-label" id="clientNameLabel">Client Name</label>
+                    <input asp-for="Client.ClientName" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Client.ClientName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Client.ClientNameBangla" class="form-label">Name in Bangla</label>
+                    <input asp-for="Client.ClientNameBangla" class="form-control" maxlength="100" />
+                </div>
+                <div class="col-md-6 individual-field">
+                    <label asp-for="Client.ClientLastName" class="form-label">Last Name</label>
+                    <input asp-for="Client.ClientLastName" class="form-control" maxlength="50" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.MobileNo" class="form-label">Mobile Number</label>
+                    <input asp-for="Client.MobileNo" class="form-control" maxlength="20" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.EmailID" class="form-label">Email</label>
+                    <input asp-for="Client.EmailID" type="email" class="form-control" maxlength="50" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.SubscriptionTypeID" class="form-label">Subscription Type</label>
+                    <select asp-for="Client.SubscriptionTypeID" class="form-select">
+                        <option value="">Select subscription type</option>
+                        @foreach (var item in Model.SubscriptionTypes)
+                        {
+                            <option value="@item.ID">@item.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.SubscriptionTypeEffectiveDate" class="form-label">Subscription Effective Date</label>
+                    <input asp-for="Client.SubscriptionTypeEffectiveDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.MemberNo" class="form-label">Member Number</label>
+                    <input asp-for="Client.MemberNo" type="number" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.IntroducerMemNo" class="form-label">Introducer Member Number</label>
+                    <input asp-for="Client.IntroducerMemNo" type="number" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.ClientStatusID" class="form-label">Client Status</label>
+                    <select asp-for="Client.ClientStatusID" class="form-select">
+                        <option value="">Select status</option>
+                        @foreach (var item in Model.ClientStatuses)
+                        {
+                            <option value="@item.ID">@item.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.ClientStatusEffectiveDate" class="form-label">Status Effective Date</label>
+                    <input asp-for="Client.ClientStatusEffectiveDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Client.IDIssueDate" class="form-label">ID Issue Date</label>
+                    <input asp-for="Client.IDIssueDate" type="date" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="individualFields" class="individual-field">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white fw-semibold">Personal Information</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.FatherName" class="form-label">Father Name</label><input asp-for="Client.IndividualDetails.FatherName" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.FatherNameBang" class="form-label">Father Name Bangla</label><input asp-for="Client.IndividualDetails.FatherNameBang" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.FatherClientNo" class="form-label">Father Client Number</label><input asp-for="Client.IndividualDetails.FatherClientNo" type="number" class="form-control" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.MotherName" class="form-label">Mother Name</label><input asp-for="Client.IndividualDetails.MotherName" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.MotherNameBang" class="form-label">Mother Name Bangla</label><input asp-for="Client.IndividualDetails.MotherNameBang" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.MotherClientNo" class="form-label">Mother Client Number</label><input asp-for="Client.IndividualDetails.MotherClientNo" type="number" class="form-control" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.SpouseName" class="form-label">Spouse Name</label><input asp-for="Client.IndividualDetails.SpouseName" class="form-control" maxlength="150" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.SpouseNameBang" class="form-label">Spouse Name Bangla</label><input asp-for="Client.IndividualDetails.SpouseNameBang" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.SpouseClientNo" class="form-label">Spouse Client Number</label><input asp-for="Client.IndividualDetails.SpouseClientNo" type="number" class="form-control" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.ProfessionID" class="form-label">Profession</label><select asp-for="Client.IndividualDetails.ProfessionID" class="form-select"><option value="">Select profession</option>@foreach (var item in Model.Professions) { <option value="@item.ID">@item.Name</option> }</select></div>
+                    <div class="col-md-2"><label asp-for="Client.IndividualDetails.Gender" class="form-label">Gender</label><select asp-for="Client.IndividualDetails.Gender" class="form-select"><option value="">Select</option><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select></div>
+                    <div class="col-md-2"><label asp-for="Client.IndividualDetails.Religion" class="form-label">Religion</label><input asp-for="Client.IndividualDetails.Religion" class="form-control" maxlength="1" /></div>
+                    <div class="col-md-2"><label asp-for="Client.IndividualDetails.MaritalStatus" class="form-label">Marital Status</label><input asp-for="Client.IndividualDetails.MaritalStatus" class="form-control" maxlength="1" /></div>
+                    <div class="col-md-2"><label asp-for="Client.IndividualDetails.BloodGroup" class="form-label">Blood Group</label><input asp-for="Client.IndividualDetails.BloodGroup" class="form-control" maxlength="3" /></div>
+                    <div class="col-md-3"><label asp-for="Client.IndividualDetails.DateOfBirth" class="form-label">Date of Birth</label><input asp-for="Client.IndividualDetails.DateOfBirth" type="date" class="form-control" /></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white fw-semibold">Address and Identification</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.PresentAddressID" class="form-label">Present Address ID</label><input asp-for="Client.IndividualDetails.PresentAddressID" type="number" class="form-control" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.PermanentAddressID" class="form-label">Permanent Address ID</label><input asp-for="Client.IndividualDetails.PermanentAddressID" type="number" class="form-control" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.EmployerName" class="form-label">Employer Name</label><input asp-for="Client.IndividualDetails.EmployerName" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.EmployerAddressID" class="form-label">Employer Address ID</label><input asp-for="Client.IndividualDetails.EmployerAddressID" type="number" class="form-control" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.NID" class="form-label">NID</label><input asp-for="Client.IndividualDetails.NID" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.PassportNo" class="form-label">Passport Number</label><input asp-for="Client.IndividualDetails.PassportNo" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.TIN" class="form-label">TIN</label><input asp-for="Client.IndividualDetails.TIN" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.BirthPlaceDistrictID" class="form-label">Birthplace District</label><select asp-for="Client.IndividualDetails.BirthPlaceDistrictID" class="form-select"><option value="">Select district</option>@foreach (var item in Model.Districts) { <option value="@item.ID">@item.DistrictName</option> }</select></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.EducationalQualification" class="form-label">Educational Qualification</label><input asp-for="Client.IndividualDetails.EducationalQualification" class="form-control" maxlength="100" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.BirthCertificateNo" class="form-label">Birth Certificate Number</label><input asp-for="Client.IndividualDetails.BirthCertificateNo" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.IndividualDetails.GuardianClientIDIfAssociate" class="form-label">Guardian Client ID (Associate)</label><input asp-for="Client.IndividualDetails.GuardianClientIDIfAssociate" type="number" class="form-control" /></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="institutionFields" class="institution-field" style="display:none">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white fw-semibold">Institution Details</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6"><label asp-for="Client.InstitutionDetails.SignatoryName1" class="form-label">Signatory Name 1</label><input asp-for="Client.InstitutionDetails.SignatoryName1" class="form-control" maxlength="100" /></div>
+                    <div class="col-md-6"><label asp-for="Client.InstitutionDetails.SignatoryName2" class="form-label">Signatory Name 2</label><input asp-for="Client.InstitutionDetails.SignatoryName2" class="form-control" maxlength="100" /></div>
+                    <div class="col-md-4"><label asp-for="Client.InstitutionDetails.AddressID" class="form-label">Address ID</label><input asp-for="Client.InstitutionDetails.AddressID" type="number" class="form-control" /></div>
+                    <div class="col-md-4"><label asp-for="Client.InstitutionDetails.TradelicenseNo" class="form-label">Trade License Number</label><input asp-for="Client.InstitutionDetails.TradelicenseNo" class="form-control" maxlength="50" /></div>
+                    <div class="col-md-4"><label asp-for="Client.InstitutionDetails.RegNo" class="form-label">Registration Number</label><input asp-for="Client.InstitutionDetails.RegNo" class="form-control" maxlength="50" /></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-controller="Client" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        (function () {
+            const individual = document.getElementById('clientIndividual');
+            const institution = document.getElementById('clientInstitution');
+
+            function toggleClientType() {
+                const isInstitution = institution.checked;
+                document.querySelectorAll('.individual-field').forEach(function (element) {
+                    element.style.display = isInstitution ? 'none' : '';
+                });
+                document.querySelectorAll('.institution-field').forEach(function (element) {
+                    element.style.display = isInstitution ? '' : 'none';
+                });
+                document.getElementById('clientNameLabel').textContent = isInstitution ? 'Institution Name' : 'Client Name';
+            }
+
+            individual.addEventListener('change', toggleClientType);
+            institution.addEventListener('change', toggleClientType);
+            toggleClientType();
+        })();
+    </script>
+}
