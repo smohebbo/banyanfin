@@ -3,20 +3,31 @@
   "WorkspaceRootPath": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|solutionrelative:banyan\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan\\controllers\\applicationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|solutionrelative:banyan\\controllers\\applicationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Development\\C sharp\\Mothbari\\BanyanFin\\deploy\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB230037-9C70-4003-A990-CF2D43D3263B}|Banyan.Data\\Banyan.Data.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan.data\\models\\dbcontextextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FB230037-9C70-4003-A990-CF2D43D3263B}|Banyan.Data\\Banyan.Data.csproj|solutionrelative:banyan.data\\models\\dbcontextextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan\\controllers\\addresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|solutionrelative:banyan\\controllers\\addresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan\\controllers\\authenticationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|solutionrelative:banyan\\controllers\\authenticationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34F553EE-A3EA-6968-5FFD-BA6601D33515}|Banyan.Entities\\Banyan.Entities.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan.entities\\models\\ln\\employeeroles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34F553EE-A3EA-6968-5FFD-BA6601D33515}|Banyan.Entities\\Banyan.Entities.csproj|solutionrelative:banyan.entities\\models\\ln\\employeeroles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3E34AA61-2805-A170-6C7E-22459784E569}|Banyan\\Banyan.csproj|solutionrelative:banyan\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FB230037-9C70-4003-A990-CF2D43D3263B}|Banyan.Data\\Banyan.Data.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan.data\\models\\dbcontextextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FB230037-9C70-4003-A990-CF2D43D3263B}|Banyan.Data\\Banyan.Data.csproj|solutionrelative:banyan.data\\models\\dbcontextextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{34F553EE-A3EA-6968-5FFD-BA6601D33515}|Banyan.Entities\\Banyan.Entities.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan.entities\\models\\ln\\employeeroles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34F553EE-A3EA-6968-5FFD-BA6601D33515}|Banyan.Entities\\Banyan.Entities.csproj|solutionrelative:banyan.entities\\models\\ln\\employeeroles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FB230037-9C70-4003-A990-CF2D43D3263B}|Banyan.Data\\Banyan.Data.csproj|d:\\development\\c sharp\\mothbari\\banyanfin\\source\\banyanfingitlatest\\banyanfin\\banyan\\banyan.data\\models\\banyanfincontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -71,8 +82,8 @@
           ]
         },
         {
-          "DockedHeight": 58,
-          "SelectedChildIndex": 4,
+          "DockedHeight": 92,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -80,20 +91,57 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ApplicationController.cs",
+              "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\Controllers\\ApplicationController.cs",
+              "RelativeDocumentMoniker": "Banyan\\Controllers\\ApplicationController.cs",
+              "ToolTip": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\Controllers\\ApplicationController.cs",
+              "RelativeToolTip": "Banyan\\Controllers\\ApplicationController.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T16:33:04.978Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "web.config",
+              "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\deploy\\web.config",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\deploy\\web.config",
+              "ToolTip": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\deploy\\web.config",
+              "RelativeToolTip": "..\\..\\..\\..\\deploy\\web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAywAsAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-19T16:40:03.583Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "AddressController.cs",
+              "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\Controllers\\AddressController.cs",
+              "RelativeDocumentMoniker": "Banyan\\Controllers\\AddressController.cs",
+              "ToolTip": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\Controllers\\AddressController.cs",
+              "RelativeToolTip": "Banyan\\Controllers\\AddressController.cs",
+              "ViewState": "AgIAADMBAAAAAAAAAAAzwFUBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T13:53:38.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "DbContextExtensions.cs",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan.Data\\Models\\DbContextExtensions.cs",
               "RelativeDocumentMoniker": "Banyan.Data\\Models\\DbContextExtensions.cs",
               "ToolTip": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan.Data\\Models\\DbContextExtensions.cs",
               "RelativeToolTip": "Banyan.Data\\Models\\DbContextExtensions.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAgwBEAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T17:51:57.06Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:51:57.06Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "appsettings.Staging.json",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\appsettings.Staging.json",
               "RelativeDocumentMoniker": "Banyan\\appsettings.Staging.json",
@@ -101,12 +149,11 @@
               "RelativeToolTip": "Banyan\\appsettings.Staging.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-12T17:51:22.576Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:51:22.576Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "appsettings.Production.json",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\appsettings.Production.json",
               "RelativeDocumentMoniker": "Banyan\\appsettings.Production.json",
@@ -114,38 +161,35 @@
               "RelativeToolTip": "Banyan\\appsettings.Production.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-12T17:51:16.347Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:51:16.347Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\appsettings.Development.json",
               "RelativeDocumentMoniker": "Banyan\\appsettings.Development.json",
               "ToolTip": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\appsettings.Development.json",
               "RelativeToolTip": "Banyan\\appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAoAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-12T17:51:06.291Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:51:06.291Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "AuthenticationController.cs",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\Controllers\\AuthenticationController.cs",
               "RelativeDocumentMoniker": "Banyan\\Controllers\\AuthenticationController.cs",
               "ToolTip": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan\\Controllers\\AuthenticationController.cs",
               "RelativeToolTip": "Banyan\\Controllers\\AuthenticationController.cs",
-              "ViewState": "AgIAAFMAAAAAAAAAAAAYwGQAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAACIAAAAAAAAAAAAjwDYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T17:40:25.239Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:40:25.239Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 10,
               "Title": "Banks.cs",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan.Entities\\Models\\core\\Banks.cs",
               "RelativeDocumentMoniker": "Banyan.Entities\\Models\\core\\Banks.cs",
@@ -153,12 +197,11 @@
               "RelativeToolTip": "Banyan.Entities\\Models\\core\\Banks.cs",
               "ViewState": "AgIAABEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T17:26:35.042Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:26:35.042Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "EmployeeRoles.cs",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan.Entities\\Models\\ln\\EmployeeRoles.cs",
               "RelativeDocumentMoniker": "Banyan.Entities\\Models\\ln\\EmployeeRoles.cs",
@@ -166,12 +209,11 @@
               "RelativeToolTip": "Banyan.Entities\\Models\\ln\\EmployeeRoles.cs",
               "ViewState": "AgIAAB4AAAAAAAAAAAAAwCcAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T17:23:30.543Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:23:30.543Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
               "Title": "Client.cs",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan.Entities\\Models\\cl\\Client.cs",
               "RelativeDocumentMoniker": "Banyan.Entities\\Models\\cl\\Client.cs",
@@ -179,12 +221,11 @@
               "RelativeToolTip": "Banyan.Entities\\Models\\cl\\Client.cs",
               "ViewState": "AgIAABQAAAAAAAAAAAAAABgAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T17:22:08.425Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:22:08.425Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "BanyanFinContext.cs",
               "DocumentMoniker": "D:\\Development\\C sharp\\Mothbari\\BanyanFin\\source\\banyanFinGitLatest\\banyanfin\\Banyan\\Banyan.Data\\Models\\BanyanFinContext.cs",
               "RelativeDocumentMoniker": "Banyan.Data\\Models\\BanyanFinContext.cs",
@@ -192,13 +233,12 @@
               "RelativeToolTip": "Banyan.Data\\Models\\BanyanFinContext.cs",
               "ViewState": "AgIAAFgAAAAAAAAAAAAAAJABAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T17:14:53.316Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-12T17:14:53.316Z"
             }
           ]
         },
         {
-          "DockedHeight": 62,
+          "DockedHeight": 49,
           "SelectedChildIndex": -1,
           "Children": [
             {

@@ -1,0 +1,64 @@
+@model Banyan.Entities.Models.savSchema.SavingsApplication
+@using Banyan.Entities.Models.prodSchema
+
+@{
+    ViewData["Title"] = "Savings Application";
+    var products = ViewData["SavingsProducts"] as IReadOnlyList<SavingsProducts> ?? Array.Empty<SavingsProducts>();
+    var clientId = (int)(ViewData["ClientId"] ?? 0);
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h4 mb-0">Apply for Savings Account</h2>
+</div>
+
+<form asp-controller="Application" asp-action="SavingsApplication" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="ClientID" type="hidden" value="@clientId" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">Client Information</div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Client ID</dt>
+                <dd class="col-sm-9">@clientId</dd>
+                <dt class="col-sm-3">Client Name</dt>
+                <dd class="col-sm-9">@ViewData["ClientName"]</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-semibold">Savings Information</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="SavingsProductID" class="form-label">Savings Product</label>
+                    <select asp-for="SavingsProductID" class="form-select" required>
+                        <option value="">Select savings product</option>
+                        @foreach (var item in products)
+                        {
+                            <option value="@item.ProductID">@item.Product.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="SavingsProductID" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="ApplicationDate" class="form-label">Application Date</label>
+                    <input asp-for="ApplicationDate" type="date" class="form-control" required />
+                    <span asp-validation-for="ApplicationDate" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Amount" class="form-label">Application Amount</label>
+                    <input asp-for="Amount" type="number" min="0.01" step="0.01" class="form-control" required />
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <a asp-controller="Client" asp-action="Index" class="btn btn-outline-secondary">Back</a>
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+    </div>
+</form>
