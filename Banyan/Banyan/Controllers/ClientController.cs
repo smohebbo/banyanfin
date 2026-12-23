@@ -22,8 +22,11 @@ namespace Banyan.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(string? searchTerm, CancellationToken cancellationToken)
+        public async Task<IActionResult> Index(string? searchTerm, int rows, CancellationToken cancellationToken)
         {
+
+            rows = rows <= 0 ? 20 : rows;
+
             var serializedSession = HttpContext.Session.GetString(UserSessionKey);
             if (string.IsNullOrWhiteSpace(serializedSession))
             {
@@ -84,6 +87,7 @@ namespace Banyan.Controllers
                         userSession.SecretKey,
                         userSession.ID,
                         searchTerm,
+                        rows,
                         cancellationToken)
                 };
             }

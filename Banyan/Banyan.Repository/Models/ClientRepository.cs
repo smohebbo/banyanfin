@@ -5,13 +5,14 @@ using Banyan.Entities.Models.clSchema;
 using Banyan.Utiltiy;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Banyan.Repository.Models;
 
 public interface IClientRepository
 {
-    Task<IReadOnlyList<Client_GetResult>> GetAllAsync(byte[] token, string secretKey, int sessionId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Client_GetResult>> GetAllAsync(byte[] token, string secretKey, int sessionId,string searchTerm, int rows, CancellationToken cancellationToken = default);
     Task<int> AddAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default);
     Task<bool> UpdateAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default);
     Task<Client_GetResult?> GetByIdAsync(byte[] token, string secretKey, int clientId, CancellationToken cancellationToken = default);
@@ -34,7 +35,10 @@ public sealed class ClientRepository : IClientRepository
         byte[] token,
         string secretKey,
         int sessionId,
-        CancellationToken cancellationToken = default)
+        string searchTerm,
+        int rows,
+        CancellationToken cancellationToken = default
+        )
     {
         ArgumentNullException.ThrowIfNull(token);
         ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
@@ -49,6 +53,7 @@ public sealed class ClientRepository : IClientRepository
         }
 
         var clients = new List<Client_GetResult>();
+
         var connection = _context.Database.GetDbConnection();
         var openedHere = connection.State == ConnectionState.Closed;
         if (openedHere)
@@ -58,9 +63,7 @@ public sealed class ClientRepository : IClientRepository
 
         try
         {
-            // Client_Get uses @ID only to infer @IsInstitute when it is null; the explicit type selects the full list.
-            await ReadClientTypeAsync(isInstitute: false);
-            await ReadClientTypeAsync(isInstitute: true);
+            await SearchAsync(searchTerm, rows);
         }
         finally
         {
@@ -71,8 +74,34 @@ public sealed class ClientRepository : IClientRepository
         }
 
         return clients;
+        //MCG:22-dec-2026: renamed from ReadClientTypeAsync. Changed it for it is now a client search function, calls cl.Client_Search procedure. it's name should also be changed
+        async Task SearchAsync(string searchTerm, int maxRows)
+        {
+            //await using var command = new SqlCommand("[cl].[Client_Get]", (SqlConnection)connection)
+            await using var command = new SqlCommand("[cl].[Client_Search]", (SqlConnection)connection)
+            {
+                CommandType = CommandType.StoredProcedure,
+                Transaction = _context.Database.CurrentTransaction?.GetDbTransaction() as SqlTransaction
+            };
 
-        async Task ReadClientTypeAsync(bool isInstitute)
+            command.Parameters.Add("@Token", SqlDbType.VarBinary, 256).Value = token;
+            command.Parameters.Add("@SecretKey", SqlDbType.VarChar, 100).Value = secretKey;
+            command.Parameters.Add("@Search", SqlDbType.NVarChar).Value = (object?)searchTerm ?? DBNull.Value; ;
+            command.Parameters.Add("@MaxRows", SqlDbType.Int).Value = maxRows;
+            
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            var ordinals = Enumerable.Range(0, reader.FieldCount)
+                .ToDictionary(reader.GetName, ordinal => ordinal, StringComparer.OrdinalIgnoreCase);
+
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                clients.Add(MapClient(reader, ordinals));
+            }
+            
+        }
+
+        //MCG:22-dec-2026: New function for cl.Client_Get as Client ID (@ID) is mandatory now.
+        async Task ReadClientByIDAsync(int ClientID,bool isInstitute)
         {
             await using var command = new SqlCommand("[cl].[Client_Get]", (SqlConnection)connection)
             {
@@ -82,7 +111,7 @@ public sealed class ClientRepository : IClientRepository
 
             command.Parameters.Add("@Token", SqlDbType.VarBinary, 256).Value = token;
             command.Parameters.Add("@SecretKey", SqlDbType.VarChar, 100).Value = secretKey;
-            command.Parameters.Add("@ID", SqlDbType.Int).Value = sessionId;
+            command.Parameters.Add("@ID", SqlDbType.Int).Value = ClientID;
             command.Parameters.Add("@IsInstitute", SqlDbType.Bit).Value = isInstitute;
 
             await using var reader = await command.ExecuteReaderAsync(cancellationToken);
@@ -207,13 +236,16 @@ public sealed class ClientRepository : IClientRepository
             ID = ReadRequired<int>(reader, ordinals, nameof(Client_GetResult.ID)),
             ClientName = ReadNullableString(reader, ordinals, nameof(Client_GetResult.ClientName)),
             ClientNameBangla = ReadNullableString(reader, ordinals, nameof(Client_GetResult.ClientNameBangla)),
-            ClientLastName = ReadNullableString(reader, ordinals, nameof(Client_GetResult.ClientLastName)),
+            IsInstitute = ReadNullable<bool>(reader, ordinals, nameof(Client_GetResult.IsInstitute)),
+            MemberNo = ReadNullable<int>(reader, ordinals, nameof(Client_GetResult.MemberNo)),
             MobileNo = ReadNullableString(reader, ordinals, nameof(Client_GetResult.MobileNo)),
             EmailID = ReadNullableString(reader, ordinals, nameof(Client_GetResult.EmailID)),
-            IsInstitute = ReadNullable<bool>(reader, ordinals, nameof(Client_GetResult.IsInstitute)),
+            SubscriptionType = ReadNullableString(reader, ordinals, nameof(Client_GetResult.SubscriptionType)),
+            ClientStatus = ReadNullableString(reader, ordinals, nameof(Client_GetResult.ClientStatus))
+            /*
+            ClientLastName = ReadNullableString(reader, ordinals, nameof(Client_GetResult.ClientLastName)),
             SubscriptionTypeID = ReadNullable<byte>(reader, ordinals, nameof(Client_GetResult.SubscriptionTypeID)),
             SubscriptionTypeEffectiveDate = ReadNullableDate(reader, ordinals, nameof(Client_GetResult.SubscriptionTypeEffectiveDate)),
-            MemberNo = ReadNullable<int>(reader, ordinals, nameof(Client_GetResult.MemberNo)),
             IntroducerMemNo = ReadNullable<int>(reader, ordinals, nameof(Client_GetResult.IntroducerMemNo)),
             ClientStatusID = ReadNullable<byte>(reader, ordinals, nameof(Client_GetResult.ClientStatusID)),
             ClientStatusEffectiveDate = ReadNullableDate(reader, ordinals, nameof(Client_GetResult.ClientStatusEffectiveDate)),
@@ -250,6 +282,7 @@ public sealed class ClientRepository : IClientRepository
             AddressID = ReadNullable<int>(reader, ordinals, nameof(Client_GetResult.AddressID)),
             TradelicenseNo = ReadNullableString(reader, ordinals, nameof(Client_GetResult.TradelicenseNo)),
             RegNo = ReadNullableString(reader, ordinals, nameof(Client_GetResult.RegNo))
+            */
         };
     }
 

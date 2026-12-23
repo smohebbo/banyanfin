@@ -12,6 +12,7 @@ public interface IClientService
         string secretKey,
         int sessionId,
         string? searchTerm,
+        int rows,
         CancellationToken cancellationToken = default);
 
     Task<int> AddNewClientAsync(
@@ -98,12 +99,15 @@ public sealed class ClientService : IClientService
         string secretKey,
         int sessionId,
         string? searchTerm,
+        int rows,
         CancellationToken cancellationToken = default)
     {
         var clients = await _clientRepository.GetAllAsync(
             token,
             secretKey,
             sessionId,
+            searchTerm,
+            rows,
             cancellationToken);
 
         var filter = searchTerm?.Trim();

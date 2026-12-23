@@ -14,12 +14,17 @@ namespace Banyan.Entities.Models.clSchema
         [StringLength(100)] public string? ClientName { get; set; }
         [StringLength(100)] public string? ClientNameBangla { get; set; }
         [StringLength(50)] public string? ClientLastName { get; set; }
+        public bool? IsInstitute { get; set; }
+        public int? MemberNo { get; set; }
         [StringLength(20)] public string? MobileNo { get; set; }
         [StringLength(50)] public string? EmailID { get; set; }
-        public bool? IsInstitute { get; set; }
+        [StringLength(50)] public string? SubscriptionType { get; set; }
+        [StringLength(50)] public string? ClientStatus { get; set; }
+
+//        /*
         public byte? SubscriptionTypeID { get; set; }
         public DateOnly? SubscriptionTypeEffectiveDate { get; set; }
-        public int? MemberNo { get; set; }
+        
         public int? IntroducerMemNo { get; set; }
         public byte? ClientStatusID { get; set; }
         public DateOnly? ClientStatusEffectiveDate { get; set; }
@@ -56,5 +61,7 @@ namespace Banyan.Entities.Models.clSchema
         public int? AddressID { get; set; }
         [StringLength(50)] public string? TradelicenseNo { get; set; }
         [StringLength(50)] public string? RegNo { get; set; }
+
+//        */
     }
 }
