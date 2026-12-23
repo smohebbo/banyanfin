@@ -197,6 +197,67 @@ namespace Banyan.Controllers
             }
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> VerifiedClient(int id, CancellationToken cancellationToken)
+        {
+            if (id <= 0)
+            {
+                TempData["AlertType"] = "danger";
+                TempData["AlertMessage"] = "A valid client ID is required.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            if (!TryGetSession(out var userSession, out var token))
+            {
+                return RedirectToAction("Index", "Authentication");
+            }
+
+            try
+            {
+                var client = await _clientService.GetByIdAsync(token, userSession.SecretKey, id, cancellationToken);
+                if (client is null)
+                {
+                    TempData["AlertType"] = "danger";
+                    TempData["AlertMessage"] = "The requested client could not be found.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                if (client.IsVerified)
+                {
+                    TempData["AlertType"] = "warning";
+                    TempData["AlertMessage"] = "The client is already verified.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var verified = await _clientService.VerifyClientAsync(token, userSession.SecretKey, id, cancellationToken);
+                if (!verified)
+                {
+                    TempData["AlertType"] = "danger";
+                    TempData["AlertMessage"] = "The client could not be verified.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                TempData["AlertType"] = "success";
+                TempData["AlertMessage"] = "Client verified successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (ArgumentException exception)
+            {
+                _logger.LogWarning(exception, "Invalid client verification request for client {ClientId}.", id);
+                TempData["AlertType"] = "danger";
+                TempData["AlertMessage"] = "The client could not be verified.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (SqlException exception)
+            {
+                _logger.LogError(exception, "A database error occurred while verifying client {ClientId}.", id);
+                TempData["AlertType"] = "danger";
+                TempData["AlertMessage"] = "The client could not be verified. Please try again later.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
         [HttpGet]
         public async Task<IActionResult> EditClient(int id, string? returnUrl = null, CancellationToken cancellationToken = default)
         {

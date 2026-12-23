@@ -32,6 +32,12 @@ public interface IClientService
         int clientId,
         CancellationToken cancellationToken = default);
 
+    Task<bool> VerifyClientAsync(
+        byte[] token,
+        string secretKey,
+        int clientId,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<ClientStatus>> GetClientStatusesAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Profession>> GetProfessionsAsync(CancellationToken cancellationToken = default);
@@ -79,6 +85,30 @@ public sealed class ClientService : IClientService
         }
 
         return _clientRepository.GetByIdAsync(token, secretKey, clientId, cancellationToken);
+    }
+
+    public Task<bool> VerifyClientAsync(
+        byte[] token,
+        string secretKey,
+        int clientId,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(token);
+        ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
+        if (token.Length is 0 or > 256)
+        {
+            throw new ArgumentOutOfRangeException(nameof(token), "The session token must contain between 1 and 256 bytes.");
+        }
+        if (secretKey.Length > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(secretKey), "The secret key exceeds the stored procedure limit.");
+        }
+        if (clientId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+        }
+
+        return _clientRepository.VerifyAsync(token, secretKey, clientId, cancellationToken);
     }
 
     public Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default)

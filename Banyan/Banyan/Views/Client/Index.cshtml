@@ -107,6 +107,19 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <li><a class="dropdown-item" asp-controller="Client" asp-action="EditClient" asp-route-id="@client.ID" asp-route-returnUrl="/Client/Index">Edit Client</a></li>
+                                    @if (client.IsVerified)
+                                    {
+                                        <li><span class="dropdown-item disabled" aria-disabled="true">Verify</span></li>
+                                    }
+                                    else
+                                    {
+                                        <li>
+                                            <form asp-controller="Client" asp-action="VerifiedClient" method="post">
+                                                <input type="hidden" name="id" value="@client.ID" />
+                                                <button type="submit" class="dropdown-item">Verify</button>
+                                            </form>
+                                        </li>
+                                    }
                                     <li><a class="dropdown-item" asp-controller="Application" asp-action="LoanApplication" asp-route-clientId="@client.ID">Apply Loan Application</a></li>
                                     <li><a class="dropdown-item" asp-controller="Application" asp-action="SavingsApplication" asp-route-clientId="@client.ID">Apply Saving Application</a></li>
                                     @if (client.IsInstitute == true)

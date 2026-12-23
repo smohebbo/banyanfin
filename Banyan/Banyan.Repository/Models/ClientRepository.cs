@@ -15,6 +15,7 @@ public interface IClientRepository
     Task<int> AddAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default);
     Task<bool> UpdateAsync(byte[] token, string secretKey, Client client, CancellationToken cancellationToken = default);
     Task<Client_GetResult?> GetByIdAsync(byte[] token, string secretKey, int clientId, CancellationToken cancellationToken = default);
+    Task<bool> VerifyAsync(byte[] token, string secretKey, int clientId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<ClientStatus>> GetClientStatusesAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Profession>> GetProfessionsAsync(CancellationToken cancellationToken = default);
@@ -138,6 +139,27 @@ public sealed class ClientRepository : IClientRepository
 
         var institution = await _context.Procedures.Client_GetAsync(token, secretKey, clientId, isInstitute: true, cancellationToken: cancellationToken);
         return institution.FirstOrDefault(client => client.ID == clientId);
+    }
+
+    public async Task<bool> VerifyAsync(byte[] token, string secretKey, int clientId, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(token);
+        ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
+        if (token.Length is 0 or > 256)
+        {
+            throw new ArgumentOutOfRangeException(nameof(token), "The session token must contain between 1 and 256 bytes.");
+        }
+        if (secretKey.Length > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(secretKey), "The secret key exceeds the stored procedure limit.");
+        }
+        if (clientId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+        }
+
+        await _context.Procedures.Client_VerifyAsync(token, secretKey, clientId, cancellationToken: cancellationToken);
+        return true;
     }
 
     public async Task<IReadOnlyList<SubscriptionType>> GetSubscriptionTypesAsync(CancellationToken cancellationToken = default)
