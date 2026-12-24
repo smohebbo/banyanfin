@@ -3,6 +3,7 @@ using Banyan.Entities.Models.lnSchema;
 using Banyan.Entities.Models.savSchema;
 using Banyan.Entities.viewModel;
 using Banyan.Service;
+using Banyan.Utiltiy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 
@@ -42,7 +43,7 @@ public class ApplicationController : Controller
             if (client is null)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The selected client could not be found.";
+                TempData["AlertMessage"] = Constant.APPLICATION_CLIENT_NOT_FOUND_ERROR;
                 return RedirectToAction("Index", "Client");
             }
 
@@ -64,7 +65,7 @@ public class ApplicationController : Controller
         {
             _logger.LogError(exception, "A database error occurred while loading the loan application form.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The loan application form is temporarily unavailable.";
+            TempData["AlertMessage"] = Constant.APPLICATION_LOAN_FORM_DBERROR;
             return RedirectToAction("Index", "Client");
         }
     }
@@ -97,7 +98,7 @@ public class ApplicationController : Controller
             if (client is null)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The selected client could not be found.";
+                TempData["AlertMessage"] = Constant.APPLICATION_CLIENT_NOT_FOUND_ERROR;
                 return RedirectToAction("Index", "Client");
             }
 
@@ -111,13 +112,13 @@ public class ApplicationController : Controller
             if (id <= 0)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The loan application could not be created.";
+                TempData["AlertMessage"] = Constant.APPLICATION_LOAN_ADD_FAILURE_ERROR;
                 return RedirectToAction("Index", "Client");
             }
 
             HttpContext.Session.Remove(SelectedClientKey);
             TempData["AlertType"] = "success";
-            TempData["AlertMessage"] = $"Loan application #{id} created successfully.";
+            TempData["AlertMessage"] = string.Format(Constant.APPLICATION_LOAN_ADD_SUCCESS, id);
             return RedirectToAction("Index", "Client");
         }
         catch (ArgumentException exception)
@@ -129,7 +130,7 @@ public class ApplicationController : Controller
         {
             _logger.LogError(exception, "A database error occurred while creating a loan application.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The loan application could not be created. Please try again later.";
+            TempData["AlertMessage"] = Constant.APPLICATION_LOAN_ADD_DBERROR;
             return await InvalidLoanViewAsync(application, clientId, userSession, token, cancellationToken);
         }
     }
@@ -150,7 +151,7 @@ public class ApplicationController : Controller
             if (client is null)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The selected client could not be found.";
+                TempData["AlertMessage"] = Constant.APPLICATION_CLIENT_NOT_FOUND_ERROR;
                 return RedirectToAction("Index", "Client");
             }
 
@@ -169,7 +170,7 @@ public class ApplicationController : Controller
         {
             _logger.LogError(exception, "A database error occurred while loading the savings application form.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The savings application form is temporarily unavailable.";
+            TempData["AlertMessage"] = Constant.APPLICATION_SAVING_FORM_DBERROR;
             return RedirectToAction("Index", "Client");
         }
     }
@@ -200,7 +201,7 @@ public class ApplicationController : Controller
             if (client is null)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The selected client could not be found.";
+                TempData["AlertMessage"] = Constant.APPLICATION_CLIENT_NOT_FOUND_ERROR;
                 return RedirectToAction("Index", "Client");
             }
 
@@ -213,13 +214,13 @@ public class ApplicationController : Controller
             if (id <= 0)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The savings application could not be created.";
+                TempData["AlertMessage"] = Constant.APPLICATION_SAVING_ADD_FAILURE_ERROR;
                 return RedirectToAction("Index", "Client");
             }
 
             HttpContext.Session.Remove(SelectedClientKey);
             TempData["AlertType"] = "success";
-            TempData["AlertMessage"] = $"Savings application #{id} created successfully.";
+            TempData["AlertMessage"] = string.Format(Constant.APPLICATION_SAVING_ADD_SUCCESS, id);
             return RedirectToAction("Index", "Client");
         }
         catch (ArgumentException exception)
@@ -231,7 +232,7 @@ public class ApplicationController : Controller
         {
             _logger.LogError(exception, "A database error occurred while creating a savings application.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The savings application could not be created. Please try again later.";
+            TempData["AlertMessage"] = Constant.APPLICATION_SAVING_ADD_DBERROR;
             return await InvalidSavingsViewAsync(application, clientId, userSession, token, cancellationToken);
         }
     }

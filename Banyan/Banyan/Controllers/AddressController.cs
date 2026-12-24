@@ -4,6 +4,7 @@ using Banyan.Entities.Models.adSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.viewModel;
 using Banyan.Service;
+using Banyan.Utiltiy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 
@@ -46,7 +47,7 @@ public sealed class AddressController : Controller
         {
             _logger.LogError(exception, "A database error occurred while retrieving the address directory.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The address list is temporarily unavailable. Please try again later.";
+            TempData["AlertMessage"] = Constant.ADDRESS_INDEX_DBERROR;
         }
 
         return View(model);
@@ -91,7 +92,7 @@ public sealed class AddressController : Controller
             if (addressId <= 0)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The address could not be created.";
+                TempData["AlertMessage"] = Constant.ADDRESS_ADD_FAILURE_ERROR;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -101,7 +102,7 @@ public sealed class AddressController : Controller
             }
 
             TempData["AlertType"] = "success";
-            TempData["AlertMessage"] = "Address created successfully.";
+            TempData["AlertMessage"] = Constant.ADDRESS_ADD_SUCCESS;
             model.ReturnUrl = NormalizeAddressReturnUrl(model.ReturnUrl, model.ClientId);
             return RedirectToSafeAddressUrl(model.ReturnUrl);
         }
@@ -115,7 +116,7 @@ public sealed class AddressController : Controller
         {
             _logger.LogError(exception, "A database error occurred while creating an address.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The address could not be created. Please try again later.";
+            TempData["AlertMessage"] = Constant.ADDRESS_ADD_DBERROR;
             return RedirectToAction(nameof(Index));
         }
     }
@@ -126,7 +127,7 @@ public sealed class AddressController : Controller
         if (id <= 0)
         {
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "A valid address ID is required.";
+            TempData["AlertMessage"] = Constant.COMMON_ADDRESS_ID_INVALID_ERROR;
             return RedirectToAction(nameof(Index));
         }
 
@@ -141,7 +142,7 @@ public sealed class AddressController : Controller
             if (address is null)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The requested address could not be found.";
+                TempData["AlertMessage"] = Constant.ADDRESS_NOT_FOUND_ERROR;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -153,7 +154,7 @@ public sealed class AddressController : Controller
         {
             _logger.LogError(exception, "A database error occurred while retrieving address {AddressId}.", id);
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The address could not be loaded. Please try again later.";
+            TempData["AlertMessage"] = Constant.ADDRESS_EDIT_LOAD_DBERROR;
             return RedirectToAction(nameof(Index));
         }
     }
@@ -165,7 +166,7 @@ public sealed class AddressController : Controller
         if (model.Address.ID <= 0)
         {
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "A valid address ID is required.";
+            TempData["AlertMessage"] = Constant.COMMON_ADDRESS_ID_INVALID_ERROR;
             return RedirectToAction(nameof(Index));
         }
 
@@ -187,12 +188,12 @@ public sealed class AddressController : Controller
             if (updated is null)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The requested address could not be found.";
+                TempData["AlertMessage"] = Constant.ADDRESS_NOT_FOUND_ERROR;
                 return RedirectToAction(nameof(Index));
             }
 
             TempData["AlertType"] = "success";
-            TempData["AlertMessage"] = "Address updated successfully.";
+            TempData["AlertMessage"] = Constant.ADDRESS_EDIT_SUCCESS;
             return RedirectToSafeAddressUrl(model.ReturnUrl);
         }
         catch (ValidationException exception)
@@ -205,7 +206,7 @@ public sealed class AddressController : Controller
         {
             _logger.LogError(exception, "A database error occurred while updating address {AddressId}.", model.Address.ID);
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The address could not be updated. Please try again later.";
+            TempData["AlertMessage"] = Constant.ADDRESS_EDIT_DBERROR;
             return RedirectToAction(nameof(Index));
         }
     }
@@ -217,7 +218,7 @@ public sealed class AddressController : Controller
         if (id <= 0)
         {
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "A valid address ID is required.";
+            TempData["AlertMessage"] = Constant.COMMON_ADDRESS_ID_INVALID_ERROR;
             return RedirectToAction(nameof(Index));
         }
 
@@ -231,14 +232,14 @@ public sealed class AddressController : Controller
             var deleted = await _addressService.DeleteAddressAsync(id, cancellationToken);
             TempData["AlertType"] = deleted ? "success" : "warning";
             TempData["AlertMessage"] = deleted
-                ? "Address deleted successfully."
-                : "The address could not be deleted.";
+                ? Constant.ADDRESS_DELETE_SUCCESS
+                : Constant.ADDRESS_DELETE_FAILURE_ERROR;
         }
         catch (SqlException exception)
         {
             _logger.LogError(exception, "A database error occurred while deleting address {AddressId}.", id);
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "The address could not be deleted because it is in use or unavailable.";
+            TempData["AlertMessage"] = Constant.ADDRESS_DELETE_DBERROR;
         }
 
         return RedirectToAction(nameof(Index));

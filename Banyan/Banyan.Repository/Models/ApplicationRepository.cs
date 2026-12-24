@@ -3,6 +3,7 @@ using Banyan.Entities.Models;
 using Banyan.Entities.Models.lnSchema;
 using Banyan.Entities.Models.prodSchema;
 using Banyan.Entities.Models.savSchema;
+using Banyan.Utiltiy;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -80,15 +81,15 @@ public sealed class ApplicationRepository : IApplicationRepository
         ArgumentNullException.ThrowIfNull(application);
         if (token.Length is 0 or > 256)
         {
-            throw new ArgumentOutOfRangeException(nameof(token), "The session token must contain between 1 and 256 bytes.");
+            throw new ArgumentOutOfRangeException(nameof(token), Constant.COMMON_SESSION_TOKEN_LENGTH_ERROR);
         }
         if (secretKey.Length > 100)
         {
-            throw new ArgumentOutOfRangeException(nameof(secretKey), "The configured secret key exceeds the stored procedure limit.");
+            throw new ArgumentOutOfRangeException(nameof(secretKey), Constant.COMMON_CONFIGURED_SECRET_KEY_LENGTH_ERROR);
         }
         if (clientId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(clientId), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
 
         var status = await _context.ApplicationStatus
@@ -191,15 +192,15 @@ public sealed class ApplicationRepository : IApplicationRepository
         ArgumentNullException.ThrowIfNull(application);
         if (token.Length is 0 or > 256)
         {
-            throw new ArgumentOutOfRangeException(nameof(token), "The session token must contain between 1 and 256 bytes.");
+            throw new ArgumentOutOfRangeException(nameof(token), Constant.COMMON_SESSION_TOKEN_LENGTH_ERROR);
         }
         if (secretKey.Length > 100)
         {
-            throw new ArgumentOutOfRangeException(nameof(secretKey), "The configured secret key exceeds the stored procedure limit.");
+            throw new ArgumentOutOfRangeException(nameof(secretKey), Constant.COMMON_CONFIGURED_SECRET_KEY_LENGTH_ERROR);
         }
         if (clientId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(clientId), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
 
         var table = new DataTable();

@@ -101,6 +101,12 @@
 @section Scripts {
     <script>
         (() => {
+            const lookupMessages = {
+                loadingFailed: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Constant.ADDRESS_LOOKUP_LOAD_FAILED_ERROR)),
+                loading: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Constant.ADDRESS_LOOKUP_LOADING_INFO)),
+                noRecords: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Constant.ADDRESS_LOOKUP_NO_RECORDS_INFO)),
+                retry: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Constant.ADDRESS_LOOKUP_RETRY_INFO))
+            };
             const district = document.getElementById('districtId');
             const upazila = document.getElementById('upazilaId');
             const union = document.getElementById('unionId');
@@ -131,16 +137,16 @@
             function setRetryOption(select, status, message) {
                 select.replaceChildren(new Option(message, '__retry'));
                 select.disabled = false;
-                status.textContent = 'Loading failed. Choose Retry to try again.';
+                status.textContent = lookupMessages.loadingFailed;
             }
 
             async function loadOptions(url, select, status, level, placeholder, selectedId = '') {
                 const requestGeneration = abortLevel(level);
                 controllers[level] = new AbortController();
 
-                select.replaceChildren(new Option('Loading...', ''));
+                select.replaceChildren(new Option(lookupMessages.loading, ''));
                 select.disabled = true;
-                status.textContent = 'Loading...';
+                status.textContent = lookupMessages.loading;
 
                 try {
                     const response = await fetch(url, {
@@ -157,7 +163,7 @@
                     select.replaceChildren(new Option(placeholder, ''));
 
                     if (!Array.isArray(items) || items.length === 0) {
-                        status.textContent = 'No records found.';
+                        status.textContent = lookupMessages.noRecords;
                         select.disabled = true;
                         return false;
                     }
@@ -182,7 +188,7 @@
                 catch (error) {
                     if (error.name === 'AbortError') return false;
                     if (generations[level] !== requestGeneration) return false;
-                    setRetryOption(select, status, 'Retry loading');
+                    setRetryOption(select, status, lookupMessages.retry);
                     return false;
                 }
                 finally {

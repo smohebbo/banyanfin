@@ -45,8 +45,8 @@
         {
             <tr>
                 <td colspan="7" class="text-center py-5">
-                    <p class="fw-semibold mb-1">No addresses found</p>
-                    <p class="text-muted mb-0">Try a different search term or add a new address.</p>
+                    <p class="fw-semibold mb-1">@Constant.ADDRESS_INDEX_EMPTY_INFO</p>
+                    <p class="text-muted mb-0">@Constant.ADDRESS_INDEX_EMPTY_HELP_INFO</p>
                 </td>
             </tr>
         }
@@ -72,7 +72,7 @@
                                     <form asp-controller="Address" asp-action="Delete" method="post">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@address.ID" />
-                                        <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Delete this address?');">Delete Address</button>
+                                        <button type="submit" class="dropdown-item text-danger" onclick="return confirm('@Constant.ADDRESS_DELETE_CONFIRMATION');">Delete Address</button>
                                     </form>
                                 </li>
                             </ul>

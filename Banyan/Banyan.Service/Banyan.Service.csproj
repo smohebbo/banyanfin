@@ -7,12 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0-rc.3.26522.148" />
     <PackageReference Include="URF.Core.Services" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Banyan.Entities\Banyan.Entities.csproj" />
     <ProjectReference Include="..\Banyan.Repository\Banyan.Repository.csproj" />
+    <ProjectReference Include="..\Banyan.Utiltiy\Banyan.Utiltiy.csproj" />
   </ItemGroup>
 
 </Project>

@@ -2,6 +2,7 @@ using System.Globalization;
 using Banyan.Entities.Models.adSchema;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Repository.Models;
+using Banyan.Utiltiy;
 
 namespace Banyan.Service;
 
@@ -81,7 +82,7 @@ public sealed class ClientService : IClientService
     {
         if (clientId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(clientId), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
 
         return _clientRepository.GetByIdAsync(token, secretKey, clientId, cancellationToken);
@@ -97,15 +98,15 @@ public sealed class ClientService : IClientService
         ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
         if (token.Length is 0 or > 256)
         {
-            throw new ArgumentOutOfRangeException(nameof(token), "The session token must contain between 1 and 256 bytes.");
+            throw new ArgumentOutOfRangeException(nameof(token), Constant.COMMON_SESSION_TOKEN_LENGTH_ERROR);
         }
         if (secretKey.Length > 100)
         {
-            throw new ArgumentOutOfRangeException(nameof(secretKey), "The secret key exceeds the stored procedure limit.");
+            throw new ArgumentOutOfRangeException(nameof(secretKey), Constant.COMMON_SECRET_KEY_LENGTH_ERROR);
         }
         if (clientId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(clientId), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
 
         return _clientRepository.VerifyAsync(token, secretKey, clientId, cancellationToken);
@@ -159,17 +160,17 @@ public sealed class ClientService : IClientService
         ArgumentNullException.ThrowIfNull(client);
         if (requireId && client.ID <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(client.ID), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(client.ID), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
 
         if (client.IsInstitute is null)
         {
-            throw new ArgumentException("The client type is required.", nameof(client));
+            throw new ArgumentException(Constant.CLIENT_TYPE_REQUIRED_ERROR, nameof(client));
         }
 
         if (string.IsNullOrWhiteSpace(client.ClientName))
         {
-            throw new ArgumentException("The client name is required.", nameof(client));
+            throw new ArgumentException(Constant.CLIENT_NAME_REQUIRED_ERROR, nameof(client));
         }
     }
 

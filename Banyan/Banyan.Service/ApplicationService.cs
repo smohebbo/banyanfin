@@ -2,6 +2,7 @@ using Banyan.Entities.Models.lnSchema;
 using Banyan.Entities.Models.prodSchema;
 using Banyan.Entities.Models.savSchema;
 using Banyan.Repository.Models;
+using Banyan.Utiltiy;
 
 namespace Banyan.Service;
 
@@ -54,19 +55,19 @@ public sealed class ApplicationService : IApplicationService
         ArgumentNullException.ThrowIfNull(application);
         if (clientId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(clientId), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
         if (application.LoanProductID <= 0)
         {
-            throw new ArgumentException("Select a loan product.", nameof(application));
+            throw new ArgumentException(Constant.LOAN_PRODUCT_REQUIRED_ERROR, nameof(application));
         }
         if (application.PurposeID == 0)
         {
-            throw new ArgumentException("Select an application purpose.", nameof(application));
+            throw new ArgumentException(Constant.LOAN_PURPOSE_REQUIRED_ERROR, nameof(application));
         }
         if (application.ApplicationDate == default)
         {
-            throw new ArgumentException("Enter the application date.", nameof(application));
+            throw new ArgumentException(Constant.APPLICATION_DATE_REQUIRED_ERROR, nameof(application));
         }
         if (application.TotalMonthlyIncomeShown < 0
             || application.TotalMonthlyExpenditureShown < 0
@@ -75,7 +76,7 @@ public sealed class ApplicationService : IApplicationService
             || application.NoOfInstallment == 0
             || application.FirstInstallmentYM == default)
         {
-            throw new ArgumentException("Enter valid loan application amounts and installment details.", nameof(application));
+            throw new ArgumentException(Constant.LOAN_DETAILS_INVALID_ERROR, nameof(application));
         }
 
         application.ID = 0;
@@ -108,19 +109,19 @@ public sealed class ApplicationService : IApplicationService
         ArgumentNullException.ThrowIfNull(application);
         if (clientId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(clientId), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
         if (application.SavingsProductID <= 0)
         {
-            throw new ArgumentException("Select a savings product.", nameof(application));
+            throw new ArgumentException(Constant.SAVING_PRODUCT_REQUIRED_ERROR, nameof(application));
         }
         if (application.ApplicationDate == default)
         {
-            throw new ArgumentException("Enter the application date.", nameof(application));
+            throw new ArgumentException(Constant.APPLICATION_DATE_REQUIRED_ERROR, nameof(application));
         }
         if (application.Amount is null or <= 0)
         {
-            throw new ArgumentException("Enter a valid application amount.", nameof(application));
+            throw new ArgumentException(Constant.SAVING_AMOUNT_INVALID_ERROR, nameof(application));
         }
 
         application.ID = 0;

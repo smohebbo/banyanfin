@@ -1,5 +1,6 @@
 using Banyan.Entities.viewModel;
 using Banyan.Service;
+using Banyan.Utiltiy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using System.Text.Json;
@@ -41,7 +42,7 @@ public class AuthenticationController : Controller
         }
 
         TempData["AlertType"] = "success";
-        TempData["AlertMessage"] = "You have been logged out successfully.";
+        TempData["AlertMessage"] = Constant.AUTHENTICATION_LOGOUT_SUCCESS;
         return RedirectToAction(nameof(Index));
     }
 
@@ -66,7 +67,7 @@ public class AuthenticationController : Controller
         {
             _logger.LogError("Authentication cannot run because SecretKey configuration is missing.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "Sign-in is temporarily unavailable. Please try again later.";
+            TempData["AlertMessage"] = Constant.AUTHENTICATION_AUTHENTICATE_UNAVAILABLE_ERROR;
             return View("~/Views/Home/Index.cshtml", loginInfo);
         }
 
@@ -78,20 +79,20 @@ public class AuthenticationController : Controller
             if (userSession is null)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "Invalid user ID or password.";
+                TempData["AlertMessage"] = Constant.AUTHENTICATION_AUTHENTICATE_INVALID_CREDENTIALS_ERROR;
                 return View("~/Views/Home/Index.cshtml", loginInfo);
             }
 
             HttpContext.Session.SetString(UserSessionKey, JsonSerializer.Serialize(userSession));
             TempData["AlertType"] = "success";
-            TempData["AlertMessage"] = "Sign-in successful.";
+            TempData["AlertMessage"] = Constant.AUTHENTICATION_AUTHENTICATE_SUCCESS;
             return RedirectToAction("Index", "Dashboard");
         }
         catch (SqlException exception)
         {
             _logger.LogError(exception, "A database error occurred while authenticating a user.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "Sign-in is temporarily unavailable. Please try again later.";
+            TempData["AlertMessage"] = Constant.AUTHENTICATION_AUTHENTICATE_DBERROR;
             return View("~/Views/Home/Index.cshtml", loginInfo);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -102,7 +103,7 @@ public class AuthenticationController : Controller
         {
             _logger.LogError(exception, "An unexpected error occurred while authenticating a user.");
             TempData["AlertType"] = "danger";
-            TempData["AlertMessage"] = "Sign-in is temporarily unavailable. Please try again later.";
+            TempData["AlertMessage"] = Constant.AUTHENTICATION_AUTHENTICATE_UNAVAILABLE_ERROR;
             return View("~/Views/Home/Index.cshtml", loginInfo);
         }
     }

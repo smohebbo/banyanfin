@@ -3,6 +3,7 @@ using District = Banyan.Entities.Models.adSchema.District;
 using Upazila = Banyan.Entities.Models.adSchema.Upazila;
 using Union = Banyan.Entities.Models.adSchema.Union;
 using Village = Banyan.Entities.Models.adSchema.Village;
+using Banyan.Utiltiy;
 using Microsoft.EntityFrameworkCore;
 
 namespace Banyan.Repository.Models;
@@ -71,7 +72,7 @@ public sealed class AddressBookRepository : IAddressBookRepository
         ArgumentNullException.ThrowIfNull(address);
         if (address.ID <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(address), "A valid address ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(address), Constant.COMMON_ADDRESS_ID_INVALID_ERROR);
         }
 
         var existing = await GetByIdAsync(address.ID, cancellationToken);
@@ -90,7 +91,7 @@ public sealed class AddressBookRepository : IAddressBookRepository
     {
         if (id <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(id), "A valid address ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(id), Constant.COMMON_ADDRESS_ID_INVALID_ERROR);
         }
 
         var address = await _context.AddressBook.FirstOrDefaultAsync(item => item.ID == id, cancellationToken);

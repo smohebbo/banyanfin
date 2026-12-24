@@ -41,12 +41,12 @@ public sealed class ClientRepository : IClientRepository
         ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
         if (token.Length is 0 or > 256)
         {
-            throw new ArgumentOutOfRangeException(nameof(token), "The session token must contain between 1 and 256 bytes.");
+            throw new ArgumentOutOfRangeException(nameof(token), Constant.COMMON_SESSION_TOKEN_LENGTH_ERROR);
         }
 
         if (secretKey.Length > 100)
         {
-            throw new ArgumentOutOfRangeException(nameof(secretKey), "The configured secret key exceeds the stored procedure limit.");
+            throw new ArgumentOutOfRangeException(nameof(secretKey), Constant.COMMON_CONFIGURED_SECRET_KEY_LENGTH_ERROR);
         }
 
         var clients = new List<Client_GetResult>();
@@ -115,7 +115,7 @@ public sealed class ClientRepository : IClientRepository
     {
         if (client.ID <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(client), "A valid client ID is required for update.");
+            throw new ArgumentOutOfRangeException(nameof(client), Constant.COMMON_CLIENT_UPDATE_ID_INVALID_ERROR);
         }
 
         if (client.IsInstitute == true)
@@ -147,15 +147,15 @@ public sealed class ClientRepository : IClientRepository
         ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
         if (token.Length is 0 or > 256)
         {
-            throw new ArgumentOutOfRangeException(nameof(token), "The session token must contain between 1 and 256 bytes.");
+            throw new ArgumentOutOfRangeException(nameof(token), Constant.COMMON_SESSION_TOKEN_LENGTH_ERROR);
         }
         if (secretKey.Length > 100)
         {
-            throw new ArgumentOutOfRangeException(nameof(secretKey), "The secret key exceeds the stored procedure limit.");
+            throw new ArgumentOutOfRangeException(nameof(secretKey), Constant.COMMON_SECRET_KEY_LENGTH_ERROR);
         }
         if (clientId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(clientId), "A valid client ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(clientId), Constant.COMMON_CLIENT_ID_INVALID_ERROR);
         }
 
         await _context.Procedures.Client_VerifyAsync(token, secretKey, clientId, cancellationToken: cancellationToken);

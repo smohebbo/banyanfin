@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Banyan.Entities.Models.adSchema;
 using Banyan.Repository.Models;
+using Banyan.Utiltiy;
 
 namespace Banyan.Service;
 
@@ -34,7 +35,7 @@ public sealed class AddressService : IAddressService
     {
         if (addressId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(addressId), "A valid address ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(addressId), Constant.COMMON_ADDRESS_ID_INVALID_ERROR);
         }
         return _addressRepository.GetByIdAsync(addressId, cancellationToken);
     }
@@ -53,7 +54,7 @@ public sealed class AddressService : IAddressService
         }
         if (address.ID <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(address), "A valid address ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(address), Constant.COMMON_ADDRESS_ID_INVALID_ERROR);
         }
         ValidateAddress(address, requireExistingLine: false);
         return await _addressRepository.UpdateAsync(address, cancellationToken);
@@ -63,7 +64,7 @@ public sealed class AddressService : IAddressService
     {
         if (addressId <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(addressId), "A valid address ID is required.");
+            throw new ArgumentOutOfRangeException(nameof(addressId), Constant.COMMON_ADDRESS_ID_INVALID_ERROR);
         }
         return await _addressRepository.DeleteAsync(addressId, cancellationToken);
     }
@@ -86,7 +87,7 @@ public sealed class AddressService : IAddressService
 
         if (requireExistingLine && string.IsNullOrWhiteSpace(address.AddressLine1))
         {
-            throw new ValidationException("Address line 1 is required.");
+            throw new ValidationException(Constant.ADDRESS_LINE1_REQUIRED_ERROR);
         }
 
         if (address.AddressLine1?.Length > 100 || address.AddressLine2?.Length > 100 ||
@@ -94,13 +95,13 @@ public sealed class AddressService : IAddressService
             address.TelephoneNo?.Length > 15 || address.MobileNo?.Length > 15 ||
             address.Email?.Length > 30)
         {
-            throw new ValidationException("One or more address fields exceed the database length limit.");
+            throw new ValidationException(Constant.ADDRESS_FIELDS_LENGTH_ERROR);
         }
 
         if (!string.IsNullOrWhiteSpace(address.Email) &&
             !address.Email.Contains('@', StringComparison.Ordinal))
         {
-            throw new ValidationException("Enter a valid email address.");
+            throw new ValidationException(Constant.ADDRESS_EMAIL_INVALID_ERROR);
         }
     }
 }

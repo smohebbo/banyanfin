@@ -2,6 +2,7 @@ using System.Text.Json;
 using Banyan.Entities.Models.clSchema;
 using Banyan.Entities.viewModel;
 using Banyan.Service;
+using Banyan.Utiltiy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 
@@ -95,7 +96,7 @@ namespace Banyan.Controllers
             {
                 _logger.LogError(exception, "A database error occurred while retrieving the client directory.");
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The client list is temporarily unavailable. Please try again later.";
+                TempData["AlertMessage"] = Constant.CLIENT_INDEX_DBERROR;
             }
 
             return View(model);
@@ -131,7 +132,7 @@ namespace Banyan.Controllers
             {
                 _logger.LogError(exception, "A database error occurred while loading client form lookups.");
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "Client form data is temporarily unavailable. Please try again later.";
+                TempData["AlertMessage"] = Constant.CLIENT_ADD_FORM_DBERROR;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -154,7 +155,7 @@ namespace Banyan.Controllers
 
             if (client.IsInstitute is null)
             {
-                ModelState.AddModelError(nameof(Client.IsInstitute), "Select Individual or Institution client type.");
+                ModelState.AddModelError(nameof(Client.IsInstitute), Constant.CLIENT_TYPE_REQUIRED_ERROR);
                 var invalidModel = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(invalidModel, cancellationToken);
                 return View(invalidModel);
@@ -173,12 +174,12 @@ namespace Banyan.Controllers
                 if (clientId <= 0)
                 {
                     TempData["AlertType"] = "danger";
-                    TempData["AlertMessage"] = "The client could not be created.";
+                    TempData["AlertMessage"] = Constant.CLIENT_ADD_FAILURE_ERROR;
                     return RedirectToAction(nameof(Index));
                 }
 
                 TempData["AlertType"] = "success";
-                TempData["AlertMessage"] = "Client created successfully.";
+                TempData["AlertMessage"] = Constant.CLIENT_ADD_SUCCESS;
                 return RedirectToSafeUrl(NormalizeClientReturnUrl(returnUrl));
             }
             catch (ArgumentException exception)
@@ -192,7 +193,7 @@ namespace Banyan.Controllers
             {
                 _logger.LogError(exception, "A database error occurred while creating a client.");
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The client could not be created. Please try again later.";
+                TempData["AlertMessage"] = Constant.CLIENT_ADD_DBERROR;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -204,7 +205,7 @@ namespace Banyan.Controllers
             if (id <= 0)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "A valid client ID is required.";
+                TempData["AlertMessage"] = Constant.COMMON_CLIENT_ID_INVALID_ERROR;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -219,14 +220,14 @@ namespace Banyan.Controllers
                 if (client is null)
                 {
                     TempData["AlertType"] = "danger";
-                    TempData["AlertMessage"] = "The requested client could not be found.";
+                    TempData["AlertMessage"] = Constant.CLIENT_NOT_FOUND_ERROR;
                     return RedirectToAction(nameof(Index));
                 }
 
                 if (client.IsVerified)
                 {
                     TempData["AlertType"] = "warning";
-                    TempData["AlertMessage"] = "The client is already verified.";
+                    TempData["AlertMessage"] = Constant.CLIENT_ALREADY_VERIFIED_WARNING;
                     return RedirectToAction(nameof(Index));
                 }
 
@@ -234,26 +235,26 @@ namespace Banyan.Controllers
                 if (!verified)
                 {
                     TempData["AlertType"] = "danger";
-                    TempData["AlertMessage"] = "The client could not be verified.";
+                    TempData["AlertMessage"] = Constant.CLIENT_VERIFY_FAILURE_ERROR;
                     return RedirectToAction(nameof(Index));
                 }
 
                 TempData["AlertType"] = "success";
-                TempData["AlertMessage"] = "Client verified successfully.";
+                TempData["AlertMessage"] = Constant.CLIENT_VERIFY_SUCCESS;
                 return RedirectToAction(nameof(Index));
             }
             catch (ArgumentException exception)
             {
                 _logger.LogWarning(exception, "Invalid client verification request for client {ClientId}.", id);
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The client could not be verified.";
+                TempData["AlertMessage"] = Constant.CLIENT_VERIFY_FAILURE_ERROR;
                 return RedirectToAction(nameof(Index));
             }
             catch (SqlException exception)
             {
                 _logger.LogError(exception, "A database error occurred while verifying client {ClientId}.", id);
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The client could not be verified. Please try again later.";
+                TempData["AlertMessage"] = Constant.CLIENT_VERIFY_DBERROR;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -264,7 +265,7 @@ namespace Banyan.Controllers
             if (id <= 0)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "A valid client ID is required.";
+                TempData["AlertMessage"] = Constant.COMMON_CLIENT_ID_INVALID_ERROR;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -279,7 +280,7 @@ namespace Banyan.Controllers
                 if (result is null)
                 {
                     TempData["AlertType"] = "danger";
-                    TempData["AlertMessage"] = "The requested client could not be found.";
+                    TempData["AlertMessage"] = Constant.CLIENT_NOT_FOUND_ERROR;
                     return RedirectToAction(nameof(Index));
                 }
 
@@ -293,7 +294,7 @@ namespace Banyan.Controllers
             {
                 _logger.LogError(exception, "A database error occurred while retrieving client {ClientId}.", id);
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The client could not be loaded. Please try again later.";
+                TempData["AlertMessage"] = Constant.CLIENT_EDIT_LOAD_DBERROR;
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -305,7 +306,7 @@ namespace Banyan.Controllers
             if (client.ID <= 0)
             {
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "A valid client ID is required.";
+                TempData["AlertMessage"] = Constant.COMMON_CLIENT_ID_INVALID_ERROR;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -318,7 +319,7 @@ namespace Banyan.Controllers
             {
                 if (client.IsInstitute is null)
                 {
-                    ModelState.AddModelError(nameof(Client.IsInstitute), "Select Individual or Institution client type.");
+                    ModelState.AddModelError(nameof(Client.IsInstitute), Constant.CLIENT_TYPE_REQUIRED_ERROR);
                 }
                 var invalidModel = new ClientFormViewModel { Client = client, ReturnUrl = NormalizeClientReturnUrl(returnUrl) };
                 await LoadLookupsAsync(invalidModel, cancellationToken);
@@ -331,7 +332,7 @@ namespace Banyan.Controllers
                 if (existing is null)
                 {
                     TempData["AlertType"] = "danger";
-                    TempData["AlertMessage"] = "The requested client could not be found.";
+                    TempData["AlertMessage"] = Constant.CLIENT_NOT_FOUND_ERROR;
                     return RedirectToAction(nameof(Index));
                 }
 
@@ -340,12 +341,12 @@ namespace Banyan.Controllers
                 if (!updated)
                 {
                     TempData["AlertType"] = "danger";
-                    TempData["AlertMessage"] = "The client could not be updated.";
+                    TempData["AlertMessage"] = Constant.CLIENT_EDIT_FAILURE_ERROR;
                     return RedirectToAction(nameof(Index));
                 }
 
                 TempData["AlertType"] = "success";
-                TempData["AlertMessage"] = "Client updated successfully.";
+                TempData["AlertMessage"] = Constant.CLIENT_EDIT_SUCCESS;
                 return RedirectToSafeUrl(NormalizeClientReturnUrl(returnUrl));
             }
             catch (ArgumentException exception)
@@ -359,7 +360,7 @@ namespace Banyan.Controllers
             {
                 _logger.LogError(exception, "A database error occurred while updating client {ClientId}.", client.ID);
                 TempData["AlertType"] = "danger";
-                TempData["AlertMessage"] = "The client could not be updated. Please try again later.";
+                TempData["AlertMessage"] = Constant.CLIENT_EDIT_DBERROR;
                 return RedirectToAction(nameof(Index));
             }
         }
